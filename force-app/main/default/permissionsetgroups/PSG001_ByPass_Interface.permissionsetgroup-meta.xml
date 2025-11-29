@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission Set Group permettant de ByPasser toutes les règles de validation des objets impliqués par la synchronisation des objets ENTITE DE FACTURATION, COMPTE et INTERLOCUTEUR, d&apos;ODYSSEE vers SALESFORCE</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PSG001_ByPass_Interface</label>
+    <permissionSets>PS010_ByPass_Interlocuteur</permissionSets>
+    <permissionSets>PS011_ByPass_Compte</permissionSets>
+    <permissionSets>PS012_ByPass_EntiteFacturation</permissionSets>
+    <permissionSets>PS013_ByPass_Flow_Cust13AUEntiteFacturation</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

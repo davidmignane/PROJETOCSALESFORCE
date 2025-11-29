@@ -1,0 +1,76 @@
+<template>
+     <template if:true={isLoading}>
+        <lightning-spinner
+            alternative-text="Chargement..."
+            size="medium"
+            variant="brand">
+        </lightning-spinner>
+    </template>
+
+    <div class="form-container">
+        <template if:false={erreurTechnique}>
+            <div class="row">
+
+            <div class="column">
+                <label class="field-label" for="account-holder">Titulaire du compte</label>
+                <template lwc:if={updateMode}>
+                    <div class="input-edit">
+                        <input class={titulaireFieldClass} type="text" id="titulaireUpdate"  value={titulaire}
+                            onchange={handleTitulaireChange} />
+                    </div>
+                    <template lwc:if={isTitulaireInvalid}>
+                        <div style="color:#c23934" data-help-message="true" role="alert"
+                            class="slds-form-element__help">{titulaireErrorMessage}
+                        </div>
+                    </template>
+                </template>
+                <template lwc:else>
+                    <div class="input-wrapper">
+                        <input type="text" id="account-holder" readonly="" placeholder={titulaire} />
+                        <button type="button" title="Modifier" onclick={activateUpdate}>
+                               <img src={editbtn} alt="">
+                        </button>
+
+                    </div>
+                </template>
+
+            </div>
+
+            <div class="column">
+                <label class="field-label" for="iban">IBAN</label>
+                <template lwc:if={updateMode}>
+                    <div class="input-edit">
+                        <input class={ibanFieldClass} type="text" id="ibanUpdate" value={iban}  onchange={handleIbanChange}
+                            name="ibanUpdate" />
+                    </div>
+                    <template lwc:if={isIbanInvalid}>
+                        <div style="color:#c23934" data-help-message="true" role="alert"
+                            class="slds-form-element__help">{ibanErrorMessage}
+                        </div>
+                    </template>
+                </template>
+                <template lwc:else>
+                    <div class="input-wrapper">
+                        <input type="text" id="iban" readonly placeholder={iban} />
+                        <button type="button" title="Modifier" onclick={activateUpdate}>
+                            <img src={editbtn} alt="">
+                        </button>
+                    </div>
+                </template>
+            </div>
+
+        </div>
+       </template>
+         <template if:true={erreurTechnique}>
+            <c-ppro-lcp-msg-error-p-d-s message={errorMessage}></c-ppro-lcp-msg-error-p-d-s>
+        </template>
+    </div>
+
+    <!-- Button group -->
+    <template lwc:if={updateMode}>
+        <div class="button-group">
+            <button type="button" class="btn-cancel" onclick={cancelUpdate}>Annuler</button>
+            <button type="button" class="btn-validate" onclick={handleValidation}>Enregistrer</button>
+        </div>
+    </template>
+</template>

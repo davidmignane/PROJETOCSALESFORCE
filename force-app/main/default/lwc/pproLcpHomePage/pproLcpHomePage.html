@@ -1,0 +1,64 @@
+<!--
+  @description       : 
+  @author            : david.diop.ext@suez.com
+  @group             : 
+  @last modified on  : 09-26-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   09-25-2025   david.diop.ext@suez.com   Initial Version
+-->
+<template>
+  <div class="container">
+    <div class="bannier" style={backgroundStyle}>
+      <div class="container-bannier">
+        <div class="welcome">
+            <h1>Bienvenue sur votre portail entreprises & administrations</h1>
+        </div>
+        <div class="description">
+            <h1>Simplifiez la gestion de votre eau avec l'Espace Pro SUEZ : suivi des 
+                consommations et factures, gestion multi-contrats et multi-compteurs, 
+                administration des équipes et centre d'aide dédié.</h1>
+        </div>
+        <div class="content-block">
+            <div class="bloc">
+                <div class="bloc-layout">
+                    <div class="icon"><img src={pictoFactureHome} alt="" class=""/></div>
+                    <div class="label">Mes factures</div>
+                    <div class="description-bloc">(Consulter et télécharger toutes mes factures)</div>
+                </div>
+                <div class="button-layout">
+                    <div class="button" onclick={handleClick} data-id="factures">
+                        <div class="button-text">Consulter mes factures</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bloc">
+                <div class="bloc-layout">
+                    <div class="icon"><img src={pictoConsoHome} alt="" class=""/></div>
+                    <div class="label">Ma consommation</div>
+                    <div class="description-bloc">(Suivre le détail de ma consommation)</div>
+                </div>
+                <div class="button-layout">
+                    <div class="button" onclick={handleClick} data-id="consommations">
+                        <div class="button-text">Suivre ma consommation</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bloc">
+                <div class="bloc-layout">
+                    <div class="icon"><img src={pictoContratHome} alt="" class=""/></div>
+                    <div class="label">Mes contrats</div>
+                    <div class="description-bloc">(Gérer mes contrats)</div>
+                </div>
+                <div class="button-layout">
+                    <div class="button"  onclick={handleClick} data-id="contrats" >
+                        <div class="button-text">Gérer mes contrats</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

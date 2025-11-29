@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_Interlocuteur_Bypass_VR</name>
+    </customPermissions>
+    <description>Permission permettant de contourner les VR sur Interlocuteur</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS_Interlocuteur_Bypass_VR</label>
+</PermissionSet>

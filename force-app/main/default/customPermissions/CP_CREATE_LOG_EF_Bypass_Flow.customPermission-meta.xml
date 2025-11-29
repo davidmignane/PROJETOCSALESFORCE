@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission permettant de contourner les flows sur l&apos;EF lors de la création des logs et mise à jour du champ tech_synchro_ statut</description>
+    <isLicensed>false</isLicensed>
+    <label>CP CREATE LOG EF Bypass Flow</label>
+</CustomPermission>

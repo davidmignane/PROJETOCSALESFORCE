@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <choices>
+        <name>Assainissement_collectif</name>
+        <choiceText>Assainissement collectif</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Assainissement collectif</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Assainissement_individuel</name>
+        <choiceText>Assainissement individuel</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Assainissement individuel</stringValue>
+        </value>
+    </choices>
+    <environments>Default</environments>
+    <interviewLabel>ScreenFlow_Eligibilité {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Diagnostic Assainissement</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>ECR_Eligibilite</name>
+        <label>ECR_Eligibilité</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>AdressEligibilite</name>
+            <extensionName>flowruntime:address</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>addressLabel</name>
+                <value>
+                    <stringValue>Adresse du diagnostic</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>TypeAssainissement</name>
+            <choiceReferences>Assainissement_collectif</choiceReferences>
+            <choiceReferences>Assainissement_individuel</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Type d&apos;assainissement</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>ECR_Eligibilite</targetReference>
+        </connector>
+    </start>
+    <status>Obsolete</status>
+</Flow>

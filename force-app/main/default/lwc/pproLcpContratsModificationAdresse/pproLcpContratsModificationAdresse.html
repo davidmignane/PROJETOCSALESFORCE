@@ -1,0 +1,46 @@
+<!--
+   @description       : 
+   @author            : Aymen MTIR
+   @group             : 
+   @last modified on  : 10-14-2025
+   @last modified by  : Aymen MTIR
+   -->
+<template>
+   <template if:true={isLoading}>
+      <lightning-spinner
+         alternative-text="Chargement..."
+         size="medium"
+         variant="brand">
+      </lightning-spinner>
+   </template>
+   <div class="container">
+      <div class="main">
+         <h3 class="subTitle">Addresse de facturation</h3>
+         <div class="form-container">
+            <span class="requireField">*champs obligatoires</span>
+            <div class="row">
+               <div class="column">
+                  <label class="field-label">Pays</label>
+                  <template lwc:if={coordUpdateMode}>
+                     <div class="input-edit">
+                        <lightning-combobox name="pays-input" value={recordToUpdate.pays} label="Pays" options={countryList}
+                           required class="requiredinput"
+                           onchange={handleCountryChange}></lightning-combobox>
+                     </div>
+                  </template>
+                  <template lwc:else>
+                     <div class="input-wrapper">
+                        <input type="text" readonly class='input-edit-field' 
+                           placeholder={mobilePlaceholder} value={recordData.pays} />
+                        <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                           aria-label="Modifier mobile">
+                        <img src={editbtn} alt="">
+                        </button>
+                     </div>
+                  </template>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</template>

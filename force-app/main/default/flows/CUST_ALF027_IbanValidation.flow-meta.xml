@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assignment_1</name>
+        <label>Assignment 1</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignmentItems>
+            <assignToReference>processed_iban</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>step1_Spaces</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>processed_iban</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Step2_3_First4Char</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>processed_iban</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Step4_ReplaceLetters</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>mod_part_1</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Mod97_First14Char</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>mod_part_2</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Mod97_Following12_1</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>mod_part_3</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Mod97_Following12_2</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>mod_part_4</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Mod97_LastChar</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>output_isIbanValidated</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Validation</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <environments>Default</environments>
+    <formulas>
+        <name>Mod97_First14Char</name>
+        <dataType>String</dataType>
+        <expression>TEXT(MOD(VALUE(LEFT({!processed_iban},14)),97))</expression>
+    </formulas>
+    <formulas>
+        <name>Mod97_Following12_1</name>
+        <dataType>String</dataType>
+        <expression>TEXT(MOD(VALUE({!mod_part_1} &amp; NULLVALUE(LEFT(RIGHT({!processed_iban}, LEN({!processed_iban})-14),12),&apos;&apos;)),97))</expression>
+    </formulas>
+    <formulas>
+        <name>Mod97_Following12_2</name>
+        <dataType>String</dataType>
+        <expression>TEXT(MOD(VALUE({!mod_part_2} &amp; NULLVALUE(LEFT(RIGHT({!processed_iban}, LEN({!processed_iban})-26),12),&apos;&apos;)),97))</expression>
+    </formulas>
+    <formulas>
+        <name>Mod97_LastChar</name>
+        <dataType>String</dataType>
+        <expression>TEXT(MOD(VALUE({!mod_part_3} &amp; NULLVALUE(RIGHT({!processed_iban}, LEN({!processed_iban})-38),&apos;&apos;)),97))</expression>
+    </formulas>
+    <formulas>
+        <name>step1_Spaces</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE({!input_iban}, &apos; &apos;, &apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>Step2_3_First4Char</name>
+        <dataType>String</dataType>
+        <expression>RIGHT({!processed_iban},LEN({!processed_iban})-4) &amp; LEFT({!processed_iban}, 4)</expression>
+    </formulas>
+    <formulas>
+        <name>Step4_ReplaceLetters</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!processed_iban} 
+, &apos;A&apos;, &apos;10&apos;) 
+, &apos;B&apos;, &apos;11&apos;)
+, &apos;C&apos;, &apos;12&apos;)
+, &apos;D&apos;, &apos;13&apos;)
+, &apos;E&apos;, &apos;14&apos;)
+, &apos;F&apos;, &apos;15&apos;)
+, &apos;G&apos;, &apos;16&apos;)
+, &apos;H&apos;, &apos;17&apos;)
+, &apos;I&apos;, &apos;18&apos;)
+, &apos;J&apos;, &apos;19&apos;)
+, &apos;K&apos;, &apos;20&apos;)
+, &apos;L&apos;, &apos;21&apos;)
+, &apos;M&apos;, &apos;22&apos;)
+, &apos;N&apos;, &apos;23&apos;)
+, &apos;O&apos;, &apos;24&apos;)
+, &apos;P&apos;, &apos;25&apos;)
+, &apos;Q&apos;, &apos;26&apos;)
+, &apos;R&apos;, &apos;27&apos;)
+, &apos;S&apos;, &apos;28&apos;)
+, &apos;T&apos;, &apos;29&apos;)
+, &apos;U&apos;, &apos;30&apos;)
+, &apos;V&apos;, &apos;31&apos;)
+, &apos;W&apos;, &apos;32&apos;)
+, &apos;X&apos;, &apos;33&apos;)
+, &apos;Y&apos;, &apos;34&apos;)
+, &apos;Z&apos;, &apos;35&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>Validation</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(VALUE({!mod_part_4}) = 1 , true , false)</expression>
+    </formulas>
+    <interviewLabel>CUST_ALF027_ValidateIban {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CUST_ALF027_IbanValidation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assignment_1</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>input_iban</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>mod_part_1</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>mod_part_2</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>mod_part_3</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>mod_part_4</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>output_isIbanValidated</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>processed_iban</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

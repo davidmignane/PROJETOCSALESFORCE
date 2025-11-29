@@ -1,0 +1,13 @@
+.box1{
+    display: flex;
+    align-items: stretch;
+    border: 50px solid;
+    color:green;
+}
+.wrapped-content{
+    overflow-wrap: break-word;
+}
+.slds-visual-picker_small .slds-visual-picker__figure{
+    width: 10.5em;
+    height: 10.5em;
+}

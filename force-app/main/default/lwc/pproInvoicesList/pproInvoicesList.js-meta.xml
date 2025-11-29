@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+ <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="pageSize" type="Integer" label="Taille de page"
+                description="Nombre d'éléments à afficher par page" default="4" />
+            <property name="pageTitle" type="String" label="Titre du tableau"
+                description="Entête à afficher" />
+            <property name="targetObjectName" type="String" label="API name de l'objet"
+                description="Nom de l'objet qui utilise le composant"/>
+            <property name="targetPageName" type="String" label="API Name de la page"
+                description="Nom de la page" />
+   <property name="baseUrl" type="String" label="Url de base"
+                description="URL de base " />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

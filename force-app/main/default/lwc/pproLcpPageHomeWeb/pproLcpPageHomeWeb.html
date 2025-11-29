@@ -1,0 +1,531 @@
+<!--
+  @description       : 
+  @author            : david.diop.ext@suez.com
+  @group             : 
+  @last modified on  : 09-23-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   06-09-2025   david.diop.ext@suez.com   Initial Version
+-->
+<template>
+    
+    <div class="page">
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Chargement..." size="medium"></lightning-spinner>
+    </template>
+        <div class="headerTopBar" id="headerTopBar">
+            <header class="topbar" id="topbar">
+                <div class="left-section">
+                    <img src={LogoSuez} alt="Logo Suez" class="logo-Suez" onclick={handleRefresh} data-id="logo-header"/>
+                    <img src={IframeBarHeader} alt="Logo Suez"  />
+                    <span class="subtitle">Entreprises & Administrations </span>
+                </div>
+                <div class="right-section">
+                    <a href={lien_particuliers} class="link">Particuliers <img src={IconArraw}  class="iconArraw"/>
+                        <!--<lightning-icon icon-name='utility:forward_up'  size="xx-small" class="slds-m-left_small slds-icon-text-default"  alternative-text="Toggle"></lightning-icon>-->
+                    </a>
+                    <!--forward_up-->
+                  <!--   <button class="espace-client-button">   
+                        <img src={pictoUser}  class="iconUser"/> Espace client
+                    </button> -->
+                </div>
+                <div class="right-section-replace">
+                    <template if:false={iconMenuReplaceCross}>
+                        <img src={IconburgerMenu} alt="Icône Data Transfer" data-id="1"  onclick={handleToggleMenu} class="iconMenuReplace" />
+                        <!--<lightning-icon icon-name='utility:rows' data-id="1" size="small" class="slds-m-left_small iconMenuReplace" onclick={handleToggleMenu} alternative-text="Toggle"></lightning-icon>-->
+                    </template>
+                    <template if:true={iconMenuReplaceCross}>
+                        <img src={IconCrossMenu} alt="Icône Data Transfer" data-id="2"  onclick={handleToggleMenu} class="iconMenuReplaceCross" />
+                    </template>
+                </div>
+                
+            </header>
+        </div>
+        <template if:true={iconMenuReplaceCross}>
+                <div class="right-sectionReplace">
+                    <a href={lien_particuliers} class="link">Particuliers <img src={IconArraw}  class="iconArraw"/>
+                        <!--<lightning-icon icon-name='utility:forward_up'  size="xx-small" class="slds-m-left_small slds-icon-text-default"  alternative-text="Toggle"></lightning-icon>-->
+                    </a>
+                    <!--forward_up-->
+                 <!--    <button class="espace-client-button">
+                        <img src={pictoUser}  class="iconUser"/> Espace client
+                    </button> -->
+                </div>
+        </template>
+   <!-- </div> -->
+    <!-- Bloc principal dynamique -->
+    <template if:true={isPrincipal}>
+        <div class="container" data-id="container">
+            <div class="text-block1">
+                <div class="text-block">
+                    <h1>CHAQUE JOUR,<br/>NOUS APPORTONS L'EAU AU COEUR DE VOTRE ACTIVITÉ</h1>
+                    <p>
+                        Simplifiez la gestion de votre eau avec l'Espace Entreprise :
+                        suivi des consommations et factures, gestion multi-contrats
+                        et multi-compteurs, administration des équipes et centre d’aide dédié.
+                    </p>
+<!--                     <button class="client-button" aria-label="Connexion à l'espace client">Me connecter à mon espace client <img src={ArrowRight}/></button>
+ -->                </div>
+            </div>
+            <div class="image-block">
+                <!--<img src={imageUrl} alt="Suez entreprise" />-->
+                <video src={montageMp4} autoplay loop muted playsinline  class="blockVideo" ></video>
+            </div>
+        </div>
+    </template>
+    <template if:true={isAllChild}>
+        <template for:each={servicesFilteredHeader} for:item="item">
+            <div class="container3"  key={item.id} style={item.backgroundStyleheaderMobile} >
+                <div class="tech-card-container2">
+                    <img src={item.icon2}  srcset={item.srcset}  alt="Icône Data Transfer" class="tech-icon-container2" />
+                    <!--srcset={srcset} -->
+                    <h3>{item.name}</h3>
+                    <div class="tech-card-container2-text">
+                        
+                        <h2 class="container2block1">{item.headerH1}</h2>
+                        <h2 class="container2block2">{item.descriptionHeader}</h2>
+                        
+                    </div>
+                    <div class="container2-allButton">
+<!--                             <button  aria-label="Contactez-nous" class="container2-button">Contactez-nous <img  src={EnvelopeIcon} class="iconContacterNous"/></button>
+ -->                            <button  aria-label="Contactez-nous" class="learn-more-container2" data-id={item.id} onclick={telechargerPDF}>Télécharger la brochure<img class="iconContacterNous" src={DownloadBottom}/></button>
+                           <!-- <a href="#" class="learn-more-container2"  data-id={item.id}>Télecharger la brochure <img  src={DownloadBottom}/></a>-->
+                    </div>
+                </div>
+            </div>
+            <div class="container2"  key={item.id}   style={item.backgroundStyleheader} >
+                <div class="tech-card-container-block">
+                    <div class="tech-card-container2">
+                        <img src={item.icon} alt="Icône Data Transfer" class="tech-icon-container2" />
+                        <h3>{item.name}</h3>
+                        <div class="tech-card-container2-text">
+                            
+                            <h2 class="container2block1">{item.headerH1}</h2>
+                            <h2 class="container2block2">{item.descriptionHeader}</h2>
+                            
+                        </div>
+                        <template if:true={showExtraButtons}>
+                            <div class="container2-allButton">
+                                <button  aria-label="Contactez-nous" class="container2-button">Contactez-nous <img  src={EnvelopeIcon} class="iconContacterNous"/></button>
+                                <button  aria-label="Contactez-nous" class="learn-more-container2" data-id={item.id} onclick={telechargerPDF}>Télécharger la brochure<img class="iconContacterNous" src={DownloadBottom}/></button>
+                                <!-- <a href="#" class="learn-more-container2"  data-id={item.id}>Télecharger la brochure <img  src={DownloadBottom}/></a>-->
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </template>
+    <!-- Sous-section -->
+     <template if:false={isAllChild}>
+        <div class="suez-subsection">
+            <h2>Nos réponses adaptées aux enjeux de toutes les entreprises</h2>
+            
+            <div class="suez-solutions">
+                <div class="solution-card">
+                    <div class="overlayCard"></div>
+                    <div class="image-container">
+                    <img src={CardProfileCollectivites} alt="Collectivités & Administrations" class="solution-image" />
+                    <h3 class="image-title">COLLECTIVITES & ADMINISTRATIONS</h3>
+                    </div>
+                    <div class="divUl">
+                        <ul>
+                            <li>Gestion multi-sites simplifiée</li>
+                            <li>Collecte automatique des données</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="solution-card">
+                    <div class="overlayCard"></div>
+                    <div class="image-container">
+                        <img src={CardProfileEntreprise} alt="Grandes entreprises" class="solution-image" />
+                        <h3 class="image-title">Grandes entreprises</h3>
+                    </div>
+                    <div class="divUl">
+                        <ul>
+                            <li>Respect des normes environnementales</li>
+                            <li>Regroupement national des abonnements</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="solution-card">
+                    <div class="overlayCard"></div>
+                    <div class="image-container">
+                        <img src={CardProfileGestionnaire} alt="Gestionnaires de logements" class="solution-image" />
+                        <h3 class="image-title">Gestionnaires de logements</h3>
+                    </div>
+                    <div class="divUl">
+                        <ul>
+                            <li>Réduction des pertes d'eau</li>
+                            <li>Suivi des budgets</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="solution-card">
+                    <div class="overlayCard"></div>
+                    <div class="image-container">
+                        <img src={CardProfilePME} alt="Professionnels & PME" class="solution-image" />
+                        <h3 class="image-title">Professionnels & PME</h3>
+                    </div>
+                    <div class="divUl">
+                        <ul>
+                            <li>Efficacité opérationnelle</li>
+                            <li>Maîtrise budgétaire</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>    
+    <template if:true={isAllChild}>
+        <div class="suez-subsectionTop">
+        <div class="suez-subsection2">
+            <div class="suez-solutions2">
+                <template for:each={subsectionFilteredWaterData} for:item="item">
+                    <div class="solution-card2" key={item.id}  data-id={item.id}>
+                        <div class="text-container">
+                            <h3 class="card-title">{item.name}</h3>
+                            <ul>
+                                <template for:each={item.desciption} for:item="desc">
+                                    <li key={desc.id}>{desc.descriptionValue}</li>
+                                </template>
+                            </ul>
+                        </div>
+                        <div class="image-container2">
+                            <img src={item.backgroundStyle} alt="Collectivités & Administrations" class="solution-image2" />
+                        </div>
+                    </div>
+                </template>
+                <template if:true={isWaterAndConnectFluids}>
+                    <template for:each={subsectionFilteredTwoWaterData} for:item="item">
+                        <div class="solution-cardRow" key={item.id}  data-id={item.id}>
+                            <div class="text-container">
+                                <h3 class="card-title">{item.name}</h3>
+                                <ul>
+                                    <template for:each={item.desciption} for:item="desc">
+                                        <li key={desc.id}>{desc.descriptionValue}</li>
+                                    </template>
+                                </ul>
+                            </div>
+                            <div class="image-container2">
+                                <img src={item.backgroundStyle} alt="Collectivités & Administrations" class="solution-image2" />
+                            </div>
+                        </div>
+                    </template>
+                </template>
+               <!-- <div class="solution-card2">
+                    <div class="text-container">
+                        <h3 class="card-title">Collectivités & Administrations</h3>
+                        <ul>
+                            <li>Gestion multi-sites simplifiée</li>
+                            <li>Collecte automatique des données</li>
+                        </ul>
+                    </div>
+                    <div class="image-container2">
+                        <img src={SuezWaterCard1} alt="Collectivités & Administrations" class="solution-image2" />
+                    </div>
+                </div>
+                <div class="solution-card2">
+                    <div class="text-container">
+                        <h3 class="card-title">Collectivités & Administrations</h3>
+                        <ul>
+                            <li>Gestion multi-sites simplifiée</li>
+                            <li>Collecte automatique des données</li>
+                        </ul>
+                    </div>  
+                    <div class="image-container2">  
+                        <img src={SuezWaterCard1} alt="Collectivités & Administrations" class="solution-image2" />
+                    </div>    
+                </div>
+                <div class="solution-cardRow">
+                    <div class="text-container">
+                        <h3 class="card-title">Collectivités & Administrations</h3>
+                        <ul>
+                            <li>Gestion multi-sites simplifiée</li>
+                            <li>Collecte automatique des données</li>
+                        </ul>
+                    </div>   
+                    <div class="image-container2">  
+                        <img src={SuezWaterCard1} alt="Collectivités & Administrations" class="solution-image2" />
+                    </div>    
+                </div>-->
+            </div> 
+        </div> 
+        </div> 
+    </template>
+    <!--on'connect fuids-->
+    <template if:true={isConnectFuids}>
+        <div class="boxConnect">
+            <div class="info-boxConnect">
+                <div class="info-boxConnect2">
+                <div class="icon-sectionConnect">
+                    <!--<img src="lightbulb_icon.png" alt="Ampoule" class="iconConnect" />-->
+                    <img class="boxIcon" src={BonSavoirIcon}/>
+                    <p class="label"> Bon à savoir</p>
+                    <div class="Horizontal-separator"></div>
+                </div>
+                <div class="vertical-separator"></div>
+                <div class="text-sectionConnect">
+                    <p>
+                        Pour une analyse précise et pertinente, ON'connect™ fluids croise les données de consommations avec d'autres données et facteurs d'influence : météo, nombre d'occupants dans le bâtiment, horaires d'accès au site, etc.
+                    </p>
+                </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template if:true={isAllConnect}>
+        <div class="boxConnectYoutube">
+            <!--<div class="info-boxConnectYoutube">-->
+                <div class="text-sectionConnectYoutube">
+                    <p>Tout comprendre en moins de deux minutes</p>
+                    <template if:true={isConnectFuids}>
+                    <iframe  class="iframeYoutube" src="https://www.youtube.com/embed/z_Y_kmAGwmU" title="Optimisez la performance environnementale de votre patrimoine immobilier avec ON’connect™ fluids." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </template>
+                    <template if:true={isConnect}>
+                    <iframe  class="iframeYoutube" src="https://www.youtube.com/embed/2QS32xLKNwA" title="ON’connect™ switch (version française) - SUEZ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </template>                    
+                </div>
+            <!--</div>-->
+        </div>
+        <template if:true={isConnect}>
+            <div class="switchConnect">
+                    <div class="card-title_Connect">
+                        <h2 class="card-title_SwitchConnect">ON’connect™ switch s’adapte à tous les bâtiments et les sites</h2>
+                    </div>
+                    <div class="SwitchConnect-allCard"> 
+                        <div class="card">
+                                <img src={switchCard1Actu} alt="" />
+                                <div class="cardItemSwitch">
+                                    <h3>Collèges</h3>         
+                                    <ul>
+                                        <li>10 collèges suivis pendant 3 ans</li>
+                                        <li>6 fuites détectées</li>
+                                        <li>+2500 m³/an d'eau économisés</li>
+                                        <li>Dispositif remboursable en moins de 1 mois</li>
+                                    </ul>
+                                </div>
+                        </div>
+                        <div class="card">
+                                <img src={switchCard2Actu} alt="" />
+                                <div class="cardItemSwitch">
+                                    <h3>Gares</h3>         
+                                    <ul>
+                                        <li>10 gares suivies pendant 18 mois</li>
+                                        <li>18 fuites importantes détectées</li>
+                                        <li>34000 m³/an d'eau économisés</li>
+                                        <li>Dispositif rentabilisé en moins de 4 mois</li>
+                                    </ul>
+                                </div>
+                        </div>
+                    </div>
+            </div>
+        </template>
+        <div class="brochuresConnect">
+            <div class="principalDivConnect">
+                <h2 class="card-titleBox">Vous êtes intéressé(e) par cette solution ?</h2>
+                <h3>Cliquez pour télécharger notre brochure</h3>
+                <div class="brochures-allButtonConnect"> 
+                    <button  aria-label="Contactez-nous" class="brochures-buttonConnect">
+                        <img src={iconContacterNous} alt="listen" class="brochureIcon" />
+                        <!--<lightning-icon icon-name='utility:listen'  size="xx-small" class="slds-m-left_xx-small iconMenuReplace" alternative-text="Toggle"></lightning-icon>-->
+                        Contactez-nous</button>
+                    <button  aria-label="Télecharger la brochure"  data-id={cardDataId}  onclick={telechargerPDF} class="brochures-buttonConnect">
+                        <img src={IconTelechargementBro} alt="listen" class="brochureIcon" />
+                        <!--<lightning-icon icon-name='utility:download'  size="xx-small" class="slds-m-left_xx-small iconMenuReplace" alternative-text="Toggle"></lightning-icon>-->
+                        Télecharger la brochure</button>
+                </div>
+            </div>
+        </div>
+    </template>
+    <!--fin on connect-->
+    <template if:true={isSuezWater}>
+        <div class="brochures">
+            <div class="principalDiv">
+                <h2 class="card-title">Vous êtes intéressé(e) par cette solution ?</h2>
+                <h3>Cliquez pour télécharger notre brochure</h3>
+                <div class="brochures-allButton"> 
+                    <button  aria-label="Contactez-nous" class="brochures-button">
+                        <img src={iconContacterNousNoir} alt="listen" class="brochureIcon" />
+                        <!--<lightning-icon icon-name='utility:listen'  size="xx-small" class="slds-m-left_xx-small iconMenuReplace" alternative-text="Toggle"></lightning-icon>-->
+                        Contactez-nous</button>
+                    <button  aria-label="Télecharger la brochure" data-id={cardDataId}  onclick={telechargerPDF} class="brochures-button">
+                        <img src={IconTelechargementBroNoir} alt="listen" class="brochureIcon" />
+                        <!--<lightning-icon icon-name='utility:download'  size="xx-small" class="slds-m-left_xx-small iconMenuReplace" alternative-text="Toggle"></lightning-icon>-->
+                        Télecharger la brochure</button>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template if:true={isAllChild}>
+    <div class="suez-tech-sectionPage">
+        <h2 class="services">Nos autres services</h2>
+        <div class="tech-cardsFaq" >
+            <template for:each={servicesFiltered} for:item="item">
+                <!--<div key={item.id} >-->
+                    <div class="tech-card" key={item.id} onclick={handleLearnMoreClick} data-id={item.id} style={item.backgroundStyle}>
+                        <div class="tech-card-content">
+                            <img src={item.icon2} srcset={item.srcset}   alt="Icône Data Transfer" class="tech-icon" />
+                                <div class="tech-card-content-text">
+                                    <h3>{item.name}</h3>
+                                    <p>{item.desciption}</p>
+                                </div>
+                        </div>
+                        <div class="overlay"></div>
+                        <div class="EnSavoirPlus">
+                            <a href="#" class="learn-more"  onclick={handleLearnMoreClick} data-id={item.id}>En savoir plus <img  class="ArrowRight" src={ArrowRight}/></a>
+                        </div>
+                    </div>
+                <!--</div>-->        
+            </template>
+        </div>
+    </div>
+    </template>
+
+<template if:false={isAllChild}>
+<div class="suez-tech-section">
+    <div class="solutionTitle">
+        <h2 class="solutions">Des solutions à la hauteur de vos exigences</h2>
+    </div>
+    <div class="tech-cards">
+        <div class="tech-card" style={SuezWaterCard0} onclick={handleLearnMoreClick} data-id="1">
+            
+            <div class="tech-card-content">
+                <img src={SuezPictos1} srcset={suezSrc1Set} alt="Icône Data Transfer" class="tech-icon" />
+                <div class="tech-card-content-text">
+                    <h3>SUEZ Water Data Transfer</h3>
+                    <p>Récupérez toutes les données de consommation d’eau et vos factures de vos bâtiments</p>
+                    
+                </div>
+                
+            </div>
+            <div class="EnSavoirPlus">
+                    <a href="#topbar" class="learn-more" onclick={handleLearnMoreClick} data-id="1">En savoir plus <img class="ArrowRight" src={ArrowRight}/></a>
+            </div>
+            <div class="overlay"></div>
+        </div>
+        <div class="tech-card" style={SwitchCard0} onclick={handleLearnMoreClick} data-id="2">
+            <div class="tech-card-content">
+                <img src={SuezPictos2} srcset={suezSrc2Set}  alt="Icône Switch" class="tech-icon" />
+                <div class="tech-card-content-text">
+                    <h3>ON’Connect™ Switch</h3>
+                    <p>Pilotez à distance l’alimentation en eau de vos bâtiments en temps réel</p>
+                </div>
+            </div>
+            <div class="EnSavoirPlus">
+                    <a href="#" class="learn-more" onclick={handleLearnMoreClick} data-id="2">En savoir plus <img  class="ArrowRight" src={ArrowRight}/></a>
+            </div>
+            <div class="overlay"></div>
+        </div>
+        <div class="tech-card" style={FluidsCard0} onclick={handleLearnMoreClick} data-id="3">
+            <div class="tech-card-content">
+                <img src={SuezPictos3} srcset={suezSrc3Set}  alt="Icône Fluids" class="tech-icon" />
+                <div class="tech-card-content-text">
+                    <h3>ON’connect™ fluids</h3>
+                    <p>Suivez vos consommations d’eau et d’énergie dans un portail unique</p>
+                    
+                </div>
+            </div>
+            <div class="EnSavoirPlus">
+                    <a href="#" class="learn-more" onclick={handleLearnMoreClick} data-id="3">En savoir plus <img class="ArrowRight" src={ArrowRight}/></a>
+            </div>
+            <div class="overlay"></div>
+        </div>
+    </div>
+</div>
+</template>
+<!--debut test-->
+<template if:false={isAllChild}>
+    <div class="suez-tech-sectionFaq">
+        <div class="suez-tech-sectionFaqH2">
+            <h2>Vous avez des questions ?</h2>
+            <div class="tech-cardsfaq1">
+                <template for:each={faqItems} for:item="item">
+                        <div class="faq-item" key={item.id} data-id={item.id} onclick={handleToggle}>
+                            <div class="faq-item1">
+                                    <span class="faq">{item.question}</span>
+                                    <template if:true={item.isOpen}>
+                                        <div class="faq-answer" key={item.id} >
+                                            {item.answer}
+                                        </div>
+                                    </template>
+                            </div>        
+                                    <!--<span class="toggle-icon">-->
+                                    <!--   <lightning-icon icon-name={item.icon} size="small" class="slds-m-left_small_up" alternative-text="Toggle">
+                                    </lightning-icon>
+                                    <button class="slds-m-left_small_up" ><img src={ButtonAccordion} alt="Icône Fluids"  /></button>-->
+                                    <template if:false={item.isOpen}>
+                                        <img src={ButtonAccordion} alt="Icône Fluids"  class="slds-m-left_small_up"/>
+                                    </template>
+                                    
+                                    <template if:true={item.isOpen}>
+                                        <img src={buttonAccordionMoins} alt="Icône Fluids"  class="slds-m-left_small_up"/>
+                                    </template>
+                                    
+                                <!--</span>-->
+                        </div>
+                        
+                </template>
+                <div class="cta-button">
+                    <button>Contacter votre conseiller</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+<!--testt -->
+   <!-- <div class="faq-footer-section">
+        <template if:false={isAllChild}>
+            <div class="faq-footer-section-content">
+                <h2>Vous avez des questions ?</h2>
+                <template for:each={faqItems} for:item="item">
+                    <div class="test1" key={item.id}>
+                        <div class="faq-item" data-id={item.id} onclick={handleToggle}>
+                            <span class="faq">{item.question}</span>
+                            <span class="toggle-icon">
+                            <template if:false={item.isOpen}>
+                                <img src={ButtonAccordion} alt="Icône Fluids"  class="slds-m-left_small_up"/>
+                            </template>
+                            
+                            <template if:true={item.isOpen}>
+                                <img src={buttonAccordionMoins} alt="Icône Fluids"  class="slds-m-left_small_up"/>
+                            </template>
+                            
+                        </span>
+                        </div>
+                        <template if:true={item.isOpen}>
+                            <div class="faq-answer">
+                                {item.answer}
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <div class="cta-button">
+                    <button>Contacter votre conseiller</button>
+                </div>
+            </div>
+        </template>
+    </div>   -->
+    <div class="faq-footer-section2">
+        <div class="footer-links">
+            <div class="footer-top">
+                <img src={LogoSuezLight} alt="Logo SUEZ" class="footer-logo" onclick={handleRefresh} data-id="logo-footer" />
+                <div class="footer-text">Site de SUEZ en France</div>
+            </div>
+            <div class="footer-bottom">
+                 <div class="links">
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Politique de confidentialité</a>
+                    <a href="#">Conditions d'utilisation</a>
+                    <a href="#">Gestion des cookies</a>
+                      <template if:true={showExtraButtons}>
+                        <a href="#">Déclaration d'accessibilité</a>
+                      </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</template>

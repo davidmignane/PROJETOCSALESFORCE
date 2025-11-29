@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>PSG regroupant toutes les PS requises à l&apos;utilisation des composants marketing distribué</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PSG_EAU_Marketing_Distribue</label>
+    <permissionSets>mcdm_15__DMAdministrator</permissionSets>
+    <permissionSets>mcdm_15__DMAdministratorLicense</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission permettant de contourner la logique relative à l&apos;interlocuteur principal dans les flows sur Interlocuteur.</description>
+    <isLicensed>false</isLicensed>
+    <label>CP_InterlocuteurPrincipal_Bypass_Flow</label>
+</CustomPermission>

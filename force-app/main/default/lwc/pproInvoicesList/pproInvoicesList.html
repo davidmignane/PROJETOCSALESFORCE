@@ -1,0 +1,135 @@
+<template>
+    <div class="page-container">
+        <div class="search-bar-container">
+            <div class="historique-label">
+                <label class="historique-text">{pageTitle}</label>
+            </div>
+            <template if:true={showSearch}>
+                <div class="search-export-container">
+                    <lightning-input class="search" type="search" placeholder="Rechercher une facture" value={searchKey}
+                        onchange={handleSearch} label="">
+                    </lightning-input>
+                    <lightning-button label="Exporter mes données" icon-name="utility:download" onclick={handleDownload}
+                        class="export-button">
+                    </lightning-button>
+                </div>
+            </template>
+        </div>
+        <template if:true={isLoading}>
+            <div class="spinner-container">
+                <lightning-spinner alternative-text="Chargement..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template if:true={showMsgError}>
+            <div class='noDataClass'>
+                <c-ppro-lcp-msg-error-p-d-s class="noDataClass"></c-ppro-lcp-msg-error-p-d-s>
+            </div>
+        </template>
+        <template if:true={showSearch}>
+            <div class="table-container">
+                <table>
+                    <thead class="header">
+                        <tr>
+                            <th class="resizable thClass thClassNumFacture">
+                                <span class="numFactureTitle titleHeader">N° de facture</span>
+                                <span class="sort-arrow"  data-field="idDocument" onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+                            <th class="resizable thClass thClassMontantTTC">
+                                <span class="dateTitle titleHeader">Date de facture</span>
+                                <span class="sort-arrow"  data-field="dateFinalisation" onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+                            <th class="resizable thClass thClassMontantTTC">
+                                <span class="montantTTC titleHeader">Montant TTC</span>
+                                <span class="sort-arrow"  data-field="montantTtcFacture" onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+                            <th class="resizable thClass thClassMontantRestant">
+                                <span class="montantRestant titleHeader">Montant restant</span>
+                                <span class="sort-arrow" data-field="montantTtcRestantDu" onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+                            <th class="resizable  thClassStatus">
+                                <span class="statusTitle titleHeader">Statut</span>
+                                <span class="sort-arrow"   data-field="status" onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+                            <th class="resizable thClass thClassDateEcheance">
+                                <span class="dateEchTitle titleHeader">Date d'échéance</span>
+                                <span class="sort-arrow"  data-field="dateEcheance" onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+                            <th></th>
+                         <!--    <th></th> -->
+                        </tr>
+                    </thead>
+                    <tbody class="tableau">
+                        <template for:each={paginatedFactures} for:item="facture">
+                            <tr key={facture.Id} class={facture.rowClass}>
+                                <td class='tdClass tdClassNumFacture'>{facture.idDocument}</td>
+                                <td class='tdClass tdClassDateFacture'>
+                                    <span title={facture.dateFinalisation}>
+                                        {facture.dateFinalisation}
+                                    </span>
+                                </td>
+                                <td class='tdClass tdClassMontantTTC'>
+                                    <span>
+                                        {facture.montantTtcFacture}
+                                    </span>
+                                    <span class='classDevise'>
+                                        €
+                                    </span>
+                                </td>
+                                <td class='tdClass tdClassMontantRestant'>
+                                    <span title={facture.montantTtcRestantDu}>
+                                        {facture.montantTtcRestantDu}
+                                    </span>
+                                    <span class='classDevise'>
+                                        €
+                                    </span>
+                                </td>
+                                <td class="tdClass tdClassStatus">
+                                    <span class={facture.statusClass}>{facture.status}</span>
+                                </td>
+                                <td class='tdClass tdClassDateEcheance'>{facture.dateEcheance}</td>
+                                <td class="tdClass tdClassSelect" onclick={handleDownloadFacture}
+                                    data-id={facture.idDocument}>
+                                    <div class="download-container" data-id={facture.idDocument}>
+                                        <span class="select-action" data-id={facture.idDocument}>Télécharger</span>
+                                        <lightning-icon icon-name="utility:download" alternative-text="Télécharger"
+                                            size="x-small" class="iconClass" data-id={facture.idDocument}>
+                                        </lightning-icon>
+                                    </div>
+                                </td>
+                             <!--    <td class="tdClass tdClassSelect" onclick={handleConsulter}
+                                    data-url={facture.urlFacture}>
+                                    <span class="select-action" data-url={facture.urlFacture}> Consulter </span>
+                                    <lightning-icon icon-name="utility:preview" alternative-text="Consulter"
+                                        size="x-small" class="slds-m-right_xx-small iconClass"
+                                        data-url={facture.urlFacture}>
+                                    </lightning-icon>
+                                </td> -->
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        <div class="pagination">
+            <span class={prevArrowClass} onclick={prevPage}>
+                <img src={arrowLeft} class="arrow-icon" />
+            </span>
+            <span class="page-info">{currentPage}/{totalPages}</span>
+            <span class={nextArrowClass} onclick={nextPage}>
+                <img src={arrowRight} class="arrow-icon" />
+            </span>
+        </div>
+
+    <!--     <c-ppro-pagination data-id="pagination" records={filteredFactures} page-size={pageSize}
+            onpagechange={handlePageChange}>
+        </c-ppro-pagination> -->
+         </template>
+    </div>
+ 
+    <c-ppro-telecharger-pdf></c-ppro-telecharger-pdf>
+</template>

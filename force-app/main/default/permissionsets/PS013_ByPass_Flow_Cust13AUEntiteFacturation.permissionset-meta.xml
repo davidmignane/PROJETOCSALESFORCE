@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_FlowCust13AUEntiteFacturation</name>
+    </customPermissions>
+    <description>Permission set permettant l&apos;implémentation des by pass sur le flow &quot;Cust13AUEntiteFacturation&quot;</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS013_ByPass_Flow_Cust13AUEntiteFacturation</label>
+</PermissionSet>

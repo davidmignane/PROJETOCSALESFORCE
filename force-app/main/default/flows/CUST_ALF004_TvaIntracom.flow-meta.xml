@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_TvaIntracom</name>
+        <label>Set_TvaIntracom</label>
+        <locationX>308</locationX>
+        <locationY>278</locationY>
+        <assignmentItems>
+            <assignToReference>TvaIntracom</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Calc_TvaIntracom</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Dec</name>
+        <label>Dec CheckByPass</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <defaultConnector>
+            <targetReference>Set_TvaIntracom</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>NoByPass</defaultConnectorLabel>
+        <rules>
+            <name>ByPass</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.CP016_TvaIntraCom</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>ByPass</label>
+        </rules>
+    </decisions>
+    <description>Calcul du code TVA Intracommunautaire à partir du Siren de l&apos;entreprise</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>FR + clé TVA + Siren,
+avec clé TVA = [12 + 3 × (404 833 048 modulo 97)] modulo 97</description>
+        <name>Calc_TvaIntracom</name>
+        <dataType>String</dataType>
+        <expression>&quot;FR&quot;&amp;TEXT(MOD((12+3*MOD(VALUE({!SirenReworked}),97)),97))&amp;{!SirenReworked}</expression>
+    </formulas>
+    <formulas>
+        <description>suppresion des espaces des . des - sur l&apos;input siren</description>
+        <name>SirenReworked</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({!Siren}, &quot; &quot;, &quot;&quot;),&quot;.&quot;,&quot;&quot;),&quot;-&quot;,&quot;&quot;)</expression>
+    </formulas>
+    <interviewLabel>CUST_ALF004_TvaIntracom {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CUST_ALF004_TvaIntracom</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Dec</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Siren</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>TvaIntracom</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

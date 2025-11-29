@@ -1,0 +1,53 @@
+<template>
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h1 style="color: var(--Colors-grayscale-white, #FFF); text-align: center; font-family: 'DIN Pro'; font-size: 20px; font-style: normal; font-weight: 900; line-height: 110%; letter-spacing: -0.76px; text-transform: uppercase;">
+            Bienvenue sur votre portail<br>Entreprises & Administrations
+        </h1>
+    </div>
+    <div style="display: flex; max-width: 672px; width: 100%; margin: 0 auto; padding: 32px 40px; flex-direction: column; align-items: center; gap: 16px; border-radius: 16px; background-color: #FFF; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+        <form style="width: 100%;" onsubmit={handleLogin}>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; margin-bottom: 16px;">
+                <label for="username" style="margin-bottom: 5px;">Nom d'utilisateur</label>
+                <input type="text" id="username" name="username" placeholder="Saisissez votre nom d'utilisateur" required style="display: flex; padding: 12px 16px; align-items: flex-start; gap: 10px; align-self: stretch; border: 1px solid #ccc; border-radius: 5px; width: 100%; background: var(--Couleurs-fonctionelles-Grey-0, #F4F8FF);">
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; margin-bottom: 16px;">
+                <label for="password" style="margin-bottom: 5px;">Mot de passe</label>
+                <div style="position: relative; display: flex; align-items: flex-start; gap: 10px; align-self: stretch;">
+                    <input type="password" id="password" name="password" placeholder="Saisissez votre mot de passe" required 
+                        style="display: flex; padding: 12px 16px; align-items: flex-start; gap: 10px; align-self: stretch; border: 1px solid #ccc; border-radius: 5px; width: 100%; background: var(--Couleurs-fonctionelles-Grey-0, #F4F8FF);"
+                        lwc:ref="passwordInput">
+                    <button type="button" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;" onclick={togglePasswordVisibility}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="16" viewBox="0 0 24 16" fill="none">
+                            <path d="M12.0003 1.25102C7.96932 1.18302 3.80032 4.00002 1.17932 6.88502C0.904199 7.19045 0.751953 7.58696 0.751953 7.99802C0.751953 8.40909 0.904199 8.80559 1.17932 9.11102C3.74332 11.935 7.90032 14.817 12.0003 14.748C16.1003 14.817 20.2583 11.935 22.8243 9.11102C23.0994 8.80559 23.2517 8.40909 23.2517 7.99802C23.2517 7.58696 23.0994 7.19045 22.8243 6.88502C20.2003 4.00002 16.0313 1.18302 12.0003 1.25102Z" stroke="#3D466C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M15.75 8.00002C15.7498 8.74166 15.5297 9.46659 15.1175 10.0831C14.7054 10.6997 14.1196 11.1802 13.4344 11.4639C12.7491 11.7475 11.9952 11.8217 11.2678 11.6768C10.5404 11.532 9.87234 11.1748 9.348 10.6503C8.82365 10.1258 8.4666 9.45765 8.32198 8.73024C8.17737 8.00284 8.25169 7.2489 8.53555 6.56373C8.81941 5.87857 9.30005 5.29295 9.91672 4.88094C10.5334 4.46893 11.2584 4.24902 12 4.24902C12.4926 4.24889 12.9804 4.34583 13.4355 4.5343C13.8905 4.72277 14.304 4.99908 14.6523 5.34743C15.0006 5.69579 15.2768 6.10935 15.4651 6.5645C15.6535 7.01964 15.7503 7.50745 15.75 8.00002Z" stroke="#3D466C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="stay-connected" name="stay-connected">
+                    <label for="stay-connected">Rester connecté</label>
+                </div>
+                <a href="/ForgotPassword" style="color: var(--Text-text-base, #030F40); font-family: 'DIN Pro'; font-size: 14px; font-style: normal; font-weight: 400; line-height: 150%;">Mot de passe oublié ?</a>
+            </div>
+            <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                <button type="submit" style="display: flex; padding: 15px 16px; justify-content: center; align-items: center; gap: 10px; border-radius: 4px; background: var(--Colors-Neutral-expert-blue, #030F40); color: white; border: none; cursor: pointer;">
+                    Me connecter
+                </button>
+            </div>
+            <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                <a href="/help" style="color: var(--Text-text-base, #030F40); font-family: 'DIN Pro'; font-size: 16px; font-style: normal; font-weight: 400; line-height: 150%;">Besoin d'aide pour accéder au portail ?</a>
+            </div>
+            <hr style="width: 100%; border: none; border-top: 1px solid var(--Text-text-base, #030F40); margin-bottom: 16px;">
+            <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                <button type="button" style="display: flex; padding: 15px 16px; align-items: center; gap: 10px; border-radius: 4px; border: 1px solid var(--Colors-Neutral-expert-blue, #030F40); background: none; cursor: pointer;">
+                    Créer mon compte
+                </button>
+            </div>
+            <template if:true={showError}>
+                <div style="color: red; margin-top: 10px;">{errorMessage}</div>
+            </template>
+        </form>
+    </div>
+</template>

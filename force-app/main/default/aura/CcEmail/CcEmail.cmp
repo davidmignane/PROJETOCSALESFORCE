@@ -1,0 +1,36 @@
+<!-- CcEmail.cmp -->
+<aura:component access="GLOBAL" implements="mcdm_15:MessagePersonalizationHandler">
+    <aura:attribute access="GLOBAL" name="personalizationReadyHandler" type="Aura.Action" default="{!c.messagePersonalizationReady}"/>
+    <aura:attribute name="ccEmail" access="private" type="String" description="Adresse(s) CC"/>
+    <aura:attribute name="selectedMembers" access="private" type="Object[]" description="Membres sélectionnés"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+    <lightning:spinner variant="brand" size="large" aura:id="mySpinner"/>
+
+    <div class="slds-card">
+        <div class="slds-card__header">
+            <div class="slds-media slds-media_center">
+                <div class="slds-media__figure">
+                    <lightning:icon iconName="custom:custom24" size="large"/>
+                </div>
+                <div class="slds-media__body">
+                    <p class="slds-text-heading_small">CC Email</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <div>
+                <p class="slds-text-title slds-text-align_center">'{!v.selectedMembers.length}' utilisateur(s) sélectionné(s)</p>
+            </div>
+            <div class="slds-m-around_medium">
+                <lightning:input 
+                    class="slds-m-bottom_small" 
+                    label="Adresse(s) CC" 
+                    placeholder="john.doe@suez.com"
+                    value="{!v.ccEmail}" 
+                    onchange="{!c.handleInputChanged}"/>
+            </div>
+        </div>
+    </div>
+</aura:component>

@@ -1,0 +1,380 @@
+/*Page*/
+.page-container {
+    gap: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1440px;
+    width: 100%;
+    max-height: 904px;
+    padding-left: 90px;
+    padding-bottom: 40px;
+    padding-right: 90px;
+    padding-top: 40px;
+    margin: 0 auto;
+}
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+/*Barre de recherche*/
+.search-bar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 48px;
+    max-width: 1260px;
+    width: 100%;
+}
+.historique-label {
+    display: flex;
+    align-items: flex-end;
+    height: 36px;
+    Width: 202px;
+}
+.historique-text {
+    font-family: 'DINPro', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: -0.01em;
+    color: #030F40;
+    margin: 0;
+    border-bottom: 2px solid #030F40;
+    padding-bottom: 4px;
+    height: 24px;
+    Width: 170px;
+}
+
+.search-bar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: auto;
+    max-width: 1260px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+.noDataClass{
+    width: 1260px;
+}
+.historique-label {
+    display: flex;
+    align-items: flex-end;
+    height: 36px;
+    width: auto;
+}
+.historique-text {
+    font-family: 'DINPro', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: -0.01em;
+    color: #030F40;
+    margin: 0;
+    border-bottom: 2px solid #030F40;
+    padding-bottom: 4px;
+    height: 24px;
+    width: auto;
+}
+.search-export-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: nowrap;
+}
+.search {
+    --slds-c-input-color-background: #F4F8FF;
+    --slds-c-input-color-text: #3D466C;
+    width: 560px;
+    padding: 12px 12px 12px 16px;
+    border-radius: 4px;
+    opacity: 1;
+}
+.export-button {
+    --slds-c-button-radius-border: 0px;
+    --slds-c-button-brand-color-background: #030F40;
+    --slds-c-button-brand-color-border: #030F40;
+}
+/*Tableau*/
+.table-container {
+    display: flex;
+    justify-content: center;
+    max-width: 1260px;
+    width: 100%;
+   /* height: 680px;*/
+    gap: 24px;
+}
+/*Entete du tableau*/
+.header {
+    flex-direction: row;
+    align-items: center;
+    padding: 0px 0px 0px 16px;
+    gap: 32px;
+    width: 1260px;
+    height: 18px;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+}
+.thClass {
+    height: 18px;
+    gap: 8px;
+}
+.thClassNumFacture {
+    width: 140px;
+    padding-left: 16px;
+}
+.thClassDateFacture {
+    width: 140px;
+    padding-left: 32px;
+}
+.thClassMontantTTC {
+    width: 132px;
+   /* width: auto; */
+    padding-left: 32px;
+}
+.thClassMontantRestant {
+    width: 132px;
+    padding-left: 32px;
+}
+.thClassStatus {
+    width: 90px;
+    padding-left: 32px;
+    height: 18px;
+}
+.thClassDateEcheance {
+    width: 140px;
+    padding-left: 32px;
+}
+/*Texte des entetes */
+.titleHeader {
+    font-family: 'DINPro';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
+    color: #030F40;
+    height: 18px;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.refContratTitle {
+    max-width: 113px;
+}
+.efTitle {
+    max-width: 38px;
+}
+.siteTitle {
+    max-width: 340px;
+}
+matriculeTitle {
+    max-width: 170px;
+}
+statusTitle {
+    max-width: 90px;
+}
+/*Contenu tableau*/
+.tableau {
+    max-width: 1260px;
+    width: 100%;
+}
+table tr {
+    height: 58px;
+}
+/*Tri*/
+.sort-arrow {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+.resizable {
+    position: relative;
+    border-right: 1px solid var(--Stroke-stroke-base, #ABAFBF);
+}
+.resize-handle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 1;
+}
+/* Alterner les couleurs des lignes */
+.row-white {
+    background-color: #ffffff;
+    max-width: 1260px;
+    height: 24px;
+}
+.row-gray {
+    background-color: #F4F8FF;
+    max-width: 1260px;
+    /*max-height: 58px;*/
+   /* width: auto;*/
+    height: 24px;
+}
+/*Défintion des colonnes */
+.tdClass {
+    width: auto;
+    font-family: DINPro sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    color: #343A40;
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+}
+.tdClassNumFacture {
+    width: 140px;
+    padding-left: 16px;
+    /* height: 24px; */
+}
+.tdClassDateFacture {
+    width: 140px;
+    /*  height: 24px;*/
+    padding-left: 32px;
+}
+.classDevise{
+    color: #030F40;
+    padding-left: 3px;
+}
+.iconClass{
+    padding-left: 3.13px;
+    padding-right: 3.12px;
+}
+.tdClassMontantTTC {
+    width: 132px;
+    /* height: 24px;*/
+    padding-left: 32px;
+    width: 132px;
+    height: 24px;
+    font-family: 'DIN Pro';
+    font-style: bold;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 150%;
+    color: #030F40;
+}
+.tdClassMontantRestant {
+    width: 132px;
+    padding-left: 32px;
+    width: 132px;
+    height: 24px;
+    font-family: 'DIN Pro';
+    font-style: bold;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 150%;
+    color: #030F40;
+}
+.tdClassStatus {
+    width: 90px;
+    /* height: 26px;*/
+    padding-left: 32px;
+}
+.tdClassDateEcheance {
+    width: 140px;
+    padding-left: 32px;
+}
+.status-badge {
+    border-radius: 24px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    padding-left: 12px;
+    padding-bottom: 6px;
+    padding-right: 12px;
+    padding-top: 4px;
+    user-select: none;
+}
+/* Status badges */
+.status-actif {
+    background-color: #C0F1CC;
+    color: #030F40;
+    max-height: 26px;
+    max-width: 50px;
+}
+.status-inactif {
+    background-color: #F5C4CC;
+    color: #030F40;
+    max-height: 26px;
+    max-width: 59px;
+}
+/* Select  */
+.tdClassSelect {
+    width: 128px;
+    height: 24px;
+    padding-left: 16px;
+    gap: 32px;
+}
+.select-action {
+    font-family: DINPro sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 21px;
+    color: #030F40;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    cursor: pointer;
+    user-select: none;
+}
+/*Pagination*/
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    width: 119px;
+    height: 32px;
+}
+.page-info {
+    width: 32px;
+    height: 32px;
+}
+.arrow {
+    height: 24px;
+    width: 24px;
+    background-color: #030F40;
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+}
+.classPrevious {
+    color: white;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    padding: 0;
+}
+.disabled {
+    cursor: not-allowed;
+    background-color: #ccc;
+}
+
+.rotate {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+}
+
+@font-face {
+    font-family: 'DINPro';
+    src: url('/resource/dinProFont/DINPro/DINPro.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}

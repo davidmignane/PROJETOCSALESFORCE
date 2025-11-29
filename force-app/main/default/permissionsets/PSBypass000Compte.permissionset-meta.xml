@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_CompteRV000DisallowedRecordTypeModification</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_CompteRV001FormatTelPhoneFrance</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_CompteRV002FormatTelPhoneFrance_v2</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_CompteRV003MajusucleNomDuCompte</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_CompteRV004NomDuCompteNonModifiable</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_CompteRV005FormatNomCompte</name>
+    </customPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS Bypass 000 Compte</label>
+</PermissionSet>

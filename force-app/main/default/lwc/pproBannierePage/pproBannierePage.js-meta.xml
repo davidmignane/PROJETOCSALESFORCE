@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+     <masterLabel>PPRO Banniere component</masterLabel>
+    <description>PPRO Banniere component</description>
+    <targets>
+    <target>lightningCommunity__Page</target>
+    <target>lightningCommunity__Default</target>
+  </targets>
+  <targetConfigs>
+    <targetConfig targets="lightningCommunity__Default">
+      <property name="contentId" type="ContentReference" label="background image" description="Sélectionnez le contenu CMS à afficher dans la bannière" />
+      <property name="iconImage" type="ContentReference" label="Icône" description="Image CMS utilisée comme icône" />
+      <property name="btn1" type="String" default="Contactez-nous" label="bouton 1" description="bouton contacter Nous" />
+      <property name="titlepage" type="String" default="SUEZ Water Data Transfer" label="tittre de la baniere" description="tittre de la baniere" />
+      <property name="contenu1" type="String" default="Facilitez votre suivi d’alimentation et facturation en eau" label="tittre de la baniere" description="tittre de la baniere" />
+      <property name="contenu2" type="String" default="Facilitez votre suivi d’alimentation et facturation en eau" label="tittre de la baniere" description="tittre de la baniere" />
+      <property name="brochure" type="String" datasource="SwitchPDF, FluidsPDF, SwdtPDF" default="SwitchPDF" label="nom de la brochure de la page" description="nom de la brochure de la page" />
+    </targetConfig>
+  </targetConfigs>
+</LightningComponentBundle>

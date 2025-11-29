@@ -1,0 +1,43 @@
+<template>
+    <c-ppro-header-consommation-l-w-c diametre={diametre} recordid={recordId}></c-ppro-header-consommation-l-w-c>
+    <div class="tab-header">
+        <div class="tabs">
+            <template if:true={showComponent}>
+                <button class={tabClassSuivi} onclick={selectSuivi}>
+                    Suivi Conso
+                </button>
+            </template>
+            <button class={tabClassHistorique} onclick={selectHistorique}>
+                Historique des relevés
+            </button>
+        </div>
+        <template if:true={isHistorique}>
+            <lightning-button label="Exporter mes données" icon-name="utility:download" onclick={handleExport}
+                class="export-button">
+            </lightning-button>
+        </template>
+    </div>
+    <div class="tab-content">
+        <!-- Onglet Suivi -->
+        <template if:true={isSuivi}>
+            <div class="iframe-container">
+                <iframe 
+                    src={smartCoachHtmlUrl} 
+                    class="smartcoach" 
+                    onload={handleIframeLoad} 
+                    title="SmartCoach">
+                </iframe>
+            </div>
+        </template>
+
+        <!-- Onglet Historique -->
+        <template if:true={isHistorique}>
+            <lightning-flow 
+                flow-api-name="Historique_PDS" 
+                flow-input-variables={flowInputVariables} 
+                record-id={recordId}
+                onstatuschange={handleStatusChange}>
+            </lightning-flow>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,30 @@
+<template>
+   
+        <div class="container2"  key={item.id}   style={backgroundImg}>
+                    <div class="tech-card-container-block">
+                        <div class="tech-card-container2">
+                            <div class="tech-icon-container2">
+                                   <img src={iconBanniere} alt="Icône Data Transfer" class="tech-card-container2-img" /> 
+                                 
+                            </div>
+                             <h3 class="title-baniere">{titlepage}</h3>
+                           
+                            <div class="tech-card-container2-text">
+                                
+                                <h2 class="container2block1">{contenu1}</h2>
+                                <h2  class="container2block2">{contenu2}</h2>
+                                
+                            </div>
+                            <div class="container2-allButton">
+                                   <!--  <button  aria-label="Contactez-nous" class="container2-button">{btn1} <img  src={iconEmail} class="iconContacterNous"/></button> -->
+                                    <button  aria-label="Contactez-nous" class="learn-more-container2"  onclick={handleTelechargerPDF}>Télécharger la brochure<img class="iconContacterNous" src={iconTelechargement}/></button>
+                                <!-- <a href="#" class="learn-more-container2"  data-id={item.id}>Télecharger la brochure <img  src={DownloadBottom}/></a>-->
+                            </div>
+                        </div>
+                    </div>
+                    <c-ppro-telecharger-pdf></c-ppro-telecharger-pdf>
+        </div>
+       
+    
+    
+</template>

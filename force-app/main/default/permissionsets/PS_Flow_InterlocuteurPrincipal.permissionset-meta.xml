@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_InterlocuteurPrincipal_Bypass_Flow</name>
+    </customPermissions>
+    <description>Permission gérant le bypass des flow pour l&apos;objet Interlocuteur, en particulier pour tout ce qui touche à la logique de l&apos;interlocuteur principal</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS_Flow_InterlocuteurPrincipal</label>
+</PermissionSet>

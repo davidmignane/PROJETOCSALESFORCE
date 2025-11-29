@@ -1,0 +1,215 @@
+@font-face {
+  font-family: 'DINPro';
+  src: url('/resource/dinProFont/DINPro/DINPro.otf')format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-black';
+    src: url('/resource/dinProFont/DINPro/DINPro_Black.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-bold';
+    src: url('/resource/dinProFont/DINPro/DINPro_Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'DinPro-light';
+    src: url('/resource/dinProFont/DINPro/DINPro_Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-medium';
+    src: url('/resource/dinProFont//DINPro/DINPro_Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+*, ::after, ::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+html {
+  width: 100%;
+}
+.page{
+  width: 100%;
+}
+.hero {
+width: auto;
+height: 170px;
+display: flex;
+/* background: #030F40; */
+flex: none;
+order: 2;
+align-self: stretch;
+flex-grow: 0;
+
+}
+.content {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+gap: 24px;
+position: absolute;
+width: 282px;
+height: 42px;
+left: 90px;
+top: 40px;
+}
+
+.frame-98 {
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: flex-end;
+padding: 0px;
+gap: 32px;
+width: 1260px;
+height: 48px;
+flex: none;
+order: 1;
+align-self: stretch;
+flex-grow: 0;
+}
+
+.separateur {
+  width: 1px;
+  height: 42px;
+  background: #ABAFBF;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+  margin-left: 33px;
+  margin-right: 16px;
+}
+
+.title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 16px;
+  width: 463px;
+  height: 42px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.contrats {
+  width: 240px;
+  height: 42px;
+  font-family: 'DinPro-black';
+  font-style: normal;
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 110%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+
+
+.siteName {
+  width: auto;
+  height: 22px;
+  font-family: 'DinPro-medium';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 110%;
+  color: #FFFFFF;
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+}
+
+.frame-93 {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 24px 32px 32px;
+    gap: 40px;
+    width: 1260px;
+    background: #F4F8FF;
+    border-radius: 16px;
+}
+
+/* david add css*/
+.container{
+    display: flex;
+    flex-direction: column;
+    width: 100;
+}
+.container-bannier{
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 40px;
+    align-items: center;
+}
+.separator{
+  width: 1px;
+  height: 42px;
+  background: #ABAFBF;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+.titre{
+    font-family: "DinPro-black";
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 110.00000000000001%;
+    color: rgba(255, 255, 255, 1);
+    padding-left: 5.625rem;
+    text-transform: uppercase;
+}
+
+@media(max-width: 768px) {
+  .bannier {
+    /*height: 691px;*/
+  }
+  .container-bannier{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
+    align-items: baseline;
+  }
+  .titre{
+    font-size: 30px;
+    padding-left: 0px;
+  }
+.siteName {
+    height: auto;
+    font-weight: 500;
+    font-size: 20px;
+  }
+  .separator{
+    width: 32px;
+    height: 1px;
+  }
+}
+/*fin david*/

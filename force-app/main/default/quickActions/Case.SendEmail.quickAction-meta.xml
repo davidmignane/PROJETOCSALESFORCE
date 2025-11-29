@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldOverrides>
+        <field>Subject</field>
+        <formula>null</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>ToAddress</field>
+        <formula>Case.ContactEmail</formula>
+    </fieldOverrides>
+    <fieldOverrides>
+        <field>ValidatedFromAddress</field>
+        <formula>IF(
+  $Organization.Id = &quot;00DAY000004B7Dr&quot;, /* dev2 */
+    IF(CONTAINS($UserRole.Name, &quot;DUNKERQUE&quot;), &quot;eau.pro.hdf@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;ARA&quot;), &quot;gcara.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;EST&quot;), &quot;gcest.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;ODIVEA&quot;), &quot;uat.odivea@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;GDO&quot;), &quot;gcgdo.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;IDF&quot;), &quot;gcidfuat@gmail.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SOM&quot;), &quot;gcnaq.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SUD&quot;), &quot;gcsud.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SOEAU&quot;), &quot;soeau.pro.uat@suez.com&quot;,
+    IF($UserRole.Name = &quot;INT-ASN-MULHOUSE&quot;, &quot;assainissement.mulhouse@suez.com&quot;,
+    IF($UserRole.Name = &quot;INT-ASN-SEVESC92&quot;, &quot;seevesc.assainissement.d92@suez.com&quot;,
+    $User.Email
+    ))))))))))),
+
+IF(
+  $Organization.Id = &quot;00DAP000006O2ja&quot;, /* UAT */
+    IF(CONTAINS($UserRole.Name, &quot;DUNKERQUE&quot;), &quot;grandcompte.uat@gmail.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;ARA&quot;), &quot;gcara.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;EST&quot;), &quot;gcest.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;ODIVEA&quot;), &quot;uat.odivea@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;GDO&quot;), &quot;gcgdo.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;IDF&quot;), &quot;gcidfuat@gmail.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SOM&quot;), &quot;gcnaq.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SUD&quot;), &quot;gcsud.uat@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SOEAU&quot;), &quot;soeau.pro.uat@suez.com&quot;,
+    IF($UserRole.Name = &quot;INT-ASN-MULHOUSE&quot;, &quot;assainissement.mulhouse@suez.com&quot;,
+    IF($UserRole.Name = &quot;INT-ASN-SEVESC92&quot;, &quot;seevesc.assainissement.d92@suez.com&quot;,
+    $User.Email
+    ))))))))))),
+
+IF(
+  CONTAINS($Organization.Name, &quot;	00DAa00000GLLoD&quot;), /* Formation */
+    IF(CONTAINS($UserRole.Name, &quot;DUNKERQUE&quot;), &quot;grandcompte.formation@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;ARA&quot;), &quot;gcara.formation@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;EST&quot;), &quot;gcest.formation@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;ODIVEA&quot;), &quot;odivea.formation@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;GDO&quot;), &quot;gcgdo.formation@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;IDF&quot;), &quot;grandcompteidf.formation@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SOM&quot;), &quot;gcnaq.formation@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SUD&quot;), &quot;gcsud.formation@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SOEAU&quot;), &quot;soeau.pro.form@suez.com&quot;,
+    IF($UserRole.Name = &quot;INT-ASN-MULHOUSE&quot;, &quot;assainissement.mulhouse@suez.com&quot;,
+    IF($UserRole.Name = &quot;INT-ASN-SEVESC92&quot;, &quot;seevesc.assainissement.d92@suez.com&quot;,
+    $User.Email
+    ))))))))))),
+
+/* ELSE (PROD) */
+    IF(CONTAINS($UserRole.Name, &quot;DUNKERQUE&quot;), &quot;pro.eaufrance.region.hdf@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;ARA&quot;), &quot;eau.pro.ara@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;EST&quot;), &quot;eau.pro.est@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;ODIVEA&quot;), &quot;odivea@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;GDO&quot;), &quot;eau.pro.gdo@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;IDF&quot;), &quot;eau.pro.idf@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SOM&quot;), &quot;eau.pro.naq@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SUD&quot;), &quot;eau.pro.sud@suez.com&quot;,
+    IF(CONTAINS($UserRole.Name, &quot;SOEAU&quot;), &quot;soeau.pro@suez.com&quot;,
+    IF($UserRole.Name = &quot;INT-ASN-MULHOUSE&quot;, &quot;assainissement.mulhouse@suez.com&quot;,
+    IF($UserRole.Name = &quot;INT-ASN-SEVESC92&quot;, &quot;seevesc.assainissement.d92@suez.com&quot;,
+    $User.Email
+    )))))))))))
+)))</formula>
+    </fieldOverrides>
+    <label>Rédiger un email</label>
+    <optionsCreateFeedItem>true</optionsCreateFeedItem>
+    <quickActionLayout>
+        <layoutSectionStyle>TwoColumnsLeftToRight</layoutSectionStyle>
+        <quickActionLayoutColumns>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ToAddress</field>
+                <uiBehavior>Edit</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>ValidatedFromAddress</field>
+                <uiBehavior>Edit</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>Subject</field>
+                <uiBehavior>Edit</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>CcAddress</field>
+                <uiBehavior>Edit</uiBehavior>
+            </quickActionLayoutItems>
+            <quickActionLayoutItems>
+                <emptySpace>false</emptySpace>
+                <field>HtmlBody</field>
+                <uiBehavior>Edit</uiBehavior>
+            </quickActionLayoutItems>
+        </quickActionLayoutColumns>
+        <quickActionLayoutColumns/>
+    </quickActionLayout>
+    <quickActionSendEmailOptions>
+        <ignoreDefaultEmailTemplateSubject>false</ignoreDefaultEmailTemplateSubject>
+    </quickActionSendEmailOptions>
+    <targetObject>EmailMessage</targetObject>
+    <targetParentField>Parent</targetParentField>
+    <type>SendEmail</type>
+</QuickAction>

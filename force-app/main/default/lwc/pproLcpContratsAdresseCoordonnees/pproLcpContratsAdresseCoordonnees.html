@@ -1,0 +1,203 @@
+<!--
+   @description       : 
+   @author            : david.diop.ext@suez.com
+   @group             : 
+   @last modified on  : 10-20-2025
+   @last modified by  : Aymen MTIR
+   Modifications Log
+   Ver   Date         Author                    Modification
+   1.0   09-19-2025   david.diop.ext@suez.com   Initial Version
+   -->
+<template>
+   <!-- ADRESSE -->
+   <div class="section-header">
+      <h2 class="section-title">Adresse</h2>
+      <button class="section-action" onclick={openModal}>Modifier l’adresse</button>
+   </div>
+   <div class="form-container">
+      <div class="row">
+         <div class="column">
+            <label class="field-label">N° de la voie</label>
+            <div class="read-row">{numeroVoie}</div>
+            <label class="field-label">Nom de la voie</label>
+            <div class="read-row">{nomVoie}</div>
+            <label class="field-label">Code postal</label>
+            <div class="read-row">{codePostal}</div>
+            <label class="field-label">Ville</label>
+            <div class="read-row">{ville}</div>
+         </div>
+         <div class="column">
+            <label class="field-label">Complément Nom</label>
+            <div class="read-row">{addrComplement2}</div>
+            <label class="field-label">Complément Voie</label>
+            <div class="read-row">{addrComplement3}</div>
+            <label class="field-label">Complément Ville</label>
+            <div class="read-row">{addrComplement4}</div>
+            <label class="field-label">Pays</label>
+            <div class="read-row">{pays}</div>
+         </div>
+      </div>
+   </div>
+   <!-- COORDONNÉES -->
+   <div class="section-header">
+      <h2 class="section-title">Coordonnées</h2>
+   </div>
+   <div class="form-container">
+      <div class="row">
+         <!-- Téléphone mobile -->
+         <div class="column">
+            <label class="field-label">Téléphone mobile</label>
+            <template lwc:if={coordUpdateMode}>
+               <div class="input-edit">
+                  <input class={mobileFieldClass} type="text" value={mobile} onchange={handleMobileChange} />
+               </div>
+               <template lwc:if={isMobileInvalid}>
+                  <div class="slds-form-element__help error-text">Numéro invalide.</div>
+               </template>
+            </template>
+            <template lwc:else>
+               <div class="input-wrapper">
+                  <input type="text" readonly class="mobileFieldClass"  placeholder={mobilePlaceholder} />
+                  <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                     aria-label="Modifier mobile">
+                     <img src={pencilIcon} alt="Séparateur" class="pencilcon"/>
+                  </button>
+               </div>
+            </template>
+         </div>
+         <!-- Autre téléphone -->
+         <div class="column">
+            <label class="field-label">Autre téléphone</label>
+            <template lwc:if={coordUpdateMode}>
+               <div class="input-edit">
+                  <input class={otherPhoneFieldClass} type="text" value={otherPhone}
+                     onchange={handleOtherPhoneChange} />
+               </div>
+               <template lwc:if={isOtherPhoneInvalid}>
+                  <div class="slds-form-element__help error-text">Numéro invalide.</div>
+               </template>
+            </template>
+            <template lwc:else>
+               <div class="input-wrapper">
+                  <input type="text" readonly placeholder={otherPhonePlaceholder} />
+                  <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                     aria-label="Modifier autre téléphone">
+                     <img src={pencilIcon} alt="Séparateur" class="pencilcon"/>
+                  </button>
+               </div>
+            </template>
+         </div>
+         <!-- Téléphone fixe -->
+         <div class="column">
+            <label class="field-label">Téléphone fixe</label>
+            <template lwc:if={coordUpdateMode}>
+               <div class="input-edit">
+                  <input class={landlineFieldClass} type="text" value={landline}
+                     onchange={handleLandlineChange} />
+               </div>
+               <template lwc:if={isLandlineInvalid}>
+                  <div class="slds-form-element__help error-text">Numéro invalide.</div>
+               </template>
+            </template>
+            <template lwc:else>
+               <div class="input-wrapper">
+                  <input type="text" readonly placeholder={landlinePlaceholder} />
+                  <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                     aria-label="Modifier téléphone fixe">
+                     <img src={pencilIcon} alt="Séparateur" class="pencilcon"/>
+                  </button>
+               </div>
+            </template>
+         </div>
+         <!-- Email -->
+         <div class="column">
+            <label class="field-label">Adresse e-mail</label>
+            <template lwc:if={coordUpdateMode}>
+               <div class="input-edit">
+                  <input class={emailFieldClass} type="text" value={email} onchange={handleEmailChange} />
+               </div>
+               <template lwc:if={isEmailInvalid}>
+                  <div class="slds-form-element__help error-text">E-mail invalide.</div>
+               </template>
+            </template>
+            <template lwc:else>
+               <div class="input-wrapper">
+                  <input type="text" readonly placeholder={emailPlaceholder} />
+                  <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                     aria-label="Modifier e-mail">
+                     <img src={pencilIcon} alt="Séparateur" class="pencilcon"/>
+                    
+                  </button>
+               </div>
+            </template>
+         </div>
+      </div>
+      <!-- Buttons -->
+      <template lwc:if={coordUpdateMode}>
+         <div class="button-group">
+            <button class="btn-cancel" onclick={cancelCoordUpdate}>Annuler</button>
+            <button class="btn-validate" onclick={saveCoordonnees}>Enregistrer</button>
+         </div>
+      </template>
+   </div>
+<!--    <template if:true={isModalOpen}>
+    <section class="slds-modal_medium" role="dialog" aria-modal="true" aria-labelledby="modal-heading-01">
+        <div class="slds-modal__container"> -->
+           <!--  <header class="slds-modal__header">
+                <h2 id="modal-heading-01" class="slds-modal__title">Mise à jour des données</h2>
+                <button class="slds-modal__close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                </button>
+            </header> -->
+
+           <!--  <div class="slds-modal__content">
+                <c-rap-entite-fac-page
+                    record-id={efId}
+                    is-called-from-portail={isCalledFromPortail}
+                    mode="portail"
+                    onclose={handleCloseModal}>
+                </c-rap-entite-fac-page>
+            </div> -->
+
+         <!--    <footer class="slds-modal__footer">
+                <button class="btn-cancel" onclick={closeModal}>Annuler</button>
+                <button class="btn-validate">Enregistrer</button>
+            </footer> -->
+      <!--   </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" onclick={closeModal}></div>
+</template> -->
+   <template if:true={isModalOpen}>
+      <div class="custom-modal-backdrop" onclick={closeModal}></div>
+      
+      <div class="custom-modal">
+         <!-- <div class="custom-modal-header"> -->
+            <!-- <h2 class="custom-modal-title">Mise à jour des données</h2> -->
+            
+         <!-- </div> -->
+         <button class="custom-modal-close" onclick={closeModal} title="Fermer">
+            ×
+         </button>
+         <div class="custom-modal-body">
+            <c-rap-entite-fac-page
+                  record-id={efId}
+                  is-called-from-portail={isCalledFromPortail}
+                  mode="portail"
+                  onclose={handleCloseModal}>
+            </c-rap-entite-fac-page>
+         </div>
+      </div>
+   </template>
+
+   <!-- <template if:true={isModalOpen}>
+      <lightning-modal-body> 
+         <c-rap-entite-fac-page
+         record-id={efId}
+         is-called-from-portail={isCalledFromPortail}
+         mode="portail"
+         onclose={handleCloseModal}>
+         </c-rap-entite-fac-page>
+      </lightning-modal-body>
+   </template> -->
+
+</template>

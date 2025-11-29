@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>All customers portal users permission group</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PPRO_UserPortal</label>
+    <permissionSets>ILI_CP_EntiteDeFacturation_VRAgenceEnLigneISCHANGED</permissionSets>
+    <permissionSets>ILI_ErrorLog_Edit</permissionSets>
+    <permissionSets>ILI_EtatWebService_Edit</permissionSets>
+    <permissionSets>ILI_IntegrationLogs_Edit</permissionSets>
+    <permissionSets>ILI_MDT_SYNC_MDT001_ParametrageSynchro</permissionSets>
+    <permissionSets>ILI_Transcodification_Read</permissionSets>
+    <permissionSets>ILI_WebServiceLogs_Edit</permissionSets>
+    <permissionSets>PPRO_Account_Read</permissionSets>
+    <permissionSets>PPRO_Asset_Read</permissionSets>
+    <permissionSets>PPRO_Case_Read</permissionSets>
+    <permissionSets>PPRO_ClassAccess</permissionSets>
+    <permissionSets>PPRO_Contact_Edit</permissionSets>
+    <permissionSets>PPRO_Contact_MktWebField_Edit</permissionSets>
+    <permissionSets>PPRO_Contact_Read</permissionSets>
+    <permissionSets>PPRO_CreationDossierEvent_Read</permissionSets>
+    <permissionSets>PPRO_CreationLogEvent_Read</permissionSets>
+    <permissionSets>PPRO_EntiteFacturation_Edit</permissionSets>
+    <permissionSets>PPRO_EntiteFacturation_Read</permissionSets>
+    <permissionSets>PPRO_FlowAccess</permissionSets>
+    <permissionSets>PPRO_NC_Access</permissionSets>
+    <permissionSets>PPRO_PDS_Read</permissionSets>
+    <permissionSets>PPRO_PS_Standard</permissionSets>
+    <permissionSets>PPRO_RegroupementFacturation_Read</permissionSets>
+    <permissionSets>PPRO_Site_Read</permissionSets>
+    <permissionSets>PPRO_TypeDemande_Read</permissionSets>
+    <permissionSets>PPRO_User_Edit</permissionSets>
+    <permissionSets>SDG_View</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

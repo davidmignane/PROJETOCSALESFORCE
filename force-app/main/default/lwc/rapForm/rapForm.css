@@ -1,0 +1,33 @@
+.slds-notify_alert, .slds-notify--alert {
+    width: 95%;
+    margin-top: 2%;
+}
+.bottom-spinner{
+    position: relative;
+    display: inline-block;
+}
+
+.debug-view {
+    --sds-c-textarea-sizing-min-height:200px;
+    resize: none;
+    color: green;
+}
+.slds-backdrop_open{
+    opacity: 0.2;
+}
+
+.debug-mode__container{
+    cursor: pointer;    
+    width : 80%
+}
+.slds-modal__container{
+    width : 80%
+}
+.control-items{
+    display:flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+}
+.control-item{
+    margin-right:20px;
+}

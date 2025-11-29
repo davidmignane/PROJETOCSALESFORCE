@@ -1,0 +1,39 @@
+<!--
+  @description       : 
+  @author            : david.diop.ext@suez.com
+  @group             : 
+  @last modified on  : 09-18-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   09-13-2025   david.diop.ext@suez.com   Initial Version
+-->
+<template>
+  <div class="container">
+      <div class="bannier" style={backgroundStyle}>
+        <div class="container-bannier">
+          <h1 class="titre">{PageName}</h1>
+          <template if:true={showSiteName}>
+            <img src={SeparateurHeaderConsommation} alt="Séparateur" class="separator"/>
+            <div class="siteName">{selectedSiteId}</div>
+          </template>
+        </div>
+      </div>
+      <div class="smallContainer">
+        <div class="search-container">
+          <label class="site-label">Sélectionner un site</label>
+          <div class="search-box">
+            <input
+              type="text"
+              placeholder="Rechercher un contrat, un site, un matricule compteur..."
+              class="search-input"/>
+            <span class="search-icon">🔍</span>
+          </div>
+        </div>
+        <div class="custom-zebra">
+          <lightning-datatable key-field="Id" data={data} columns={columns} hide-checkbox-column="true"  class="custom-datatable">
+          </lightning-datatable>
+        </div>
+      </div>
+  </div>
+</template>

@@ -1,0 +1,70 @@
+<!--
+  @description       : 
+  @author            : david.diop.ext@suez.com
+  @group             : 
+  @last modified on  : 09-17-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   09-15-2025   david.diop.ext@suez.com   Initial Version
+-->
+<template>
+  <div class="container">
+    <div class="bannier" style={backgroundStyle}>
+      <div class="container-bannierMain">
+        <div class="container-bannier">
+          <h1 class="titre">Consommation</h1>
+            <img src={SeparateurHeaderConsommation} alt="Séparateur" class="separator"/>
+            <div class="siteName">{Pdsname}</div>
+        </div>
+        <div class="cards">
+          <div class="key-figures">
+            <div class="key-figure">
+              <div class="reste-a-payer-ttc">Etat</div>
+              <div class="amount">{Etat}</div>
+            </div> <!-- Key fig-->
+            <div class="key-figure">
+              <div class="reste-a-payer-ttc">Conso moyenne/Jour</div>
+              <div class="amount">{Consommation}</div>
+            </div><!-- Key fig-->
+          </div> <!-- Key figs-->
+          <div class="details">
+        <div class="details-content">
+          <div class = "details-title"> 
+          <div class="mon-contrat">Informations générales</div>
+          <!--div class="frame-48">
+              <div class="info">{status}</div>
+          </div-->
+        </div><!-- title-->
+         <div class = "details-data"> 
+            <div class = "item"> 
+              <div class="reference-contrat">Mode de rélève :</div>
+              <div class="reference-number">{ModeReleve}</div>
+            </div><!-- item-->
+             <div class="item">
+                  <div class="matricule-compteur">Matricule compteur :</div>
+                  <div class="matricule-number">{Matricule}</div>
+              </div><!-- item-->
+               <div class="item">
+                  <div class="matricule-compteur">Emplacement :</div>
+                  <div class="matricule-number">{Emplacement}</div>
+              </div><!-- item-->
+              <div class = "item"> 
+                <div class="reference-contrat">Fluide :</div>
+                <div class="reference-number">{Fluide}</div>
+              </div><!-- item-->
+              <div class = "item"> 
+                <div class="reference-contrat">Diamètre :</div>
+                <div class="reference-number">{diametre}</div>
+            </div><!-- item-->
+              <div class="item">
+                  <div class="address">{SiteName}</div>
+                </div>
+         </div><!-- data-->
+        </div><!-- details content-->
+      </div>
+        </div>
+      </div>
+  </div>
+  </div>
+</template>

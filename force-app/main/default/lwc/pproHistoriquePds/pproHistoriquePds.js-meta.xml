@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+      <targetConfigs>
+     <!--    <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" label="idPDS" type="String" />
+            <property name="diametre" label="diametre" type="String" />
+            <property name="jsonPds" label="jsonPds" type="String" />
+        </targetConfig>  -->
+
+           <targetConfig targets="lightningCommunity__Default">
+            <property name="pageName" label="Nom de la page" type="String" />
+            <property name="targetObjectName" label="Nom de l'objet" type="String" />
+            <property name="titleBloc1" label="Nom du bloc 1" type="String" />
+            <property name="titleBloc2" label="Nom du bloc 2" type="String" />
+            <property name="recordId" label="id pds" type="String" />
+             <property name="pageSize" type="Integer" label="Taille de page"
+                description="Nombre d'éléments à afficher par page" default="4" />
+        </targetConfig>
+  
+      </targetConfigs>
+</LightningComponentBundle>

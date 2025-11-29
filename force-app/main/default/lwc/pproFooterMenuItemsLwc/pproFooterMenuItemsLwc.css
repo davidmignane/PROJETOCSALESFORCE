@@ -1,0 +1,19 @@
+*, ::after, ::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+ a{
+    text-decoration: none;
+ }
+.item-link{
+    text-decoration: none !important;
+    color: var(--Nuances-de-gris-White, #FFF) !important;
+    font-family: "DinPro-medium";
+    font-size: 0.94441rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    font-size: 11px;
+}

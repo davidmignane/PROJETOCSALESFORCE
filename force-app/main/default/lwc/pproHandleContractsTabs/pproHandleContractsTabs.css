@@ -1,0 +1,118 @@
+*, ::after, ::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.tab-header {
+    display: flex;
+    max-width: 1440px;
+    flex-direction: column;
+    gap: 32px;
+    margin: 0 auto;
+}
+.tab-container{
+    background: none;
+       margin-top: 2rem;
+       display: flex;
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    flex-wrap: nowrap !important;
+    cursor: pointer;
+   /*  padding: 0.5rem 1rem; */
+   margin-left: 90px;
+    border-bottom: 2px solid transparent;
+}
+.tab-items{
+    padding: 0 16px 12px 16px ;
+     font-weight: 400;
+     border: 0;
+    font-size: 1rem;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 1);
+    border-bottom: 1px solid rgba(21, 137, 238, 0.3);
+    font-family: 'DIN Pro';
+}
+.tab-items.selected{
+    color: rgba(3, 15, 64, 1);
+    font-weight: 700;
+    font-family: 'DINPro-bold';
+    border-bottom: 2px solid rgba(3, 15, 64, 1);
+}
+.tab-items:hover{
+     border-bottom-color: #1589ee;
+}
+ .tabs{
+     display: flex;
+      margin-left:  6.428rem;
+      margin-top: 2rem;
+ }
+.tab {
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.tab:hover {
+    background-color: #f3f3f3;
+}
+
+.tab.selected {
+    border-bottom-color: #1589ee;
+    font-weight: 700;
+}
+
+/* :host {
+    display: block;
+    height: 100vh;
+} */
+
+.tabset-fullpage {
+    height: 100%;
+}
+
+.tab-suivi {
+    height: 100%;
+}
+
+.tab-content {
+    display: flex;
+    justify-content: center;
+     max-width: 1260px;
+     margin-left:  90px;
+     margin-right: 90px;
+  /*   height: 100vh; */
+}
+
+.iframe-container {
+    display: flex;
+    flex-direction: column;
+    /*align-items: center;*/
+    /* padding: 40px 90px; */
+    gap: 32px;
+    /*  width: 1440px;*/
+   /*  height: 1440px; */ /* AJR 1020px;*/
+   width: 100%;
+    background: #FFFFFF;
+    flex: none;
+    order: 3;
+    align-self: stretch;
+    flex-grow: 0;
+}
+
+@media (max-width: 768px) {
+  .tab-container{
+    overflow-x: scroll;
+    margin-left: 0;
+  }
+  .tab-items{
+    white-space: nowrap;
+  }
+  .tab-content {
+    margin-left: 0;
+    padding: 0 16px;
+    margin-right: 0;
+  }
+}

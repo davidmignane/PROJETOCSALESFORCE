@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assignement permettant de gérer la transformation des numéros de téléphone au format Odysée</description>
+        <name>ASS010TransformTelsFoncToTelTech</name>
+        <label>ASS010 - TransformTelsFoncToTelTech</label>
+        <locationX>209</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.TECH_TelBureau__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TelBureauFoncToTelBureauTech</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.TECH_TelFixe__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TelFixeFoncToTelFixeTech</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.TECH_TelPortable__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TelMobFoncToTelMobTech</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>TransformTelsFoncToTelTech</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assignement permettant de gérer la transformation des numéros de téléphone au format ILLIADE</description>
+        <name>ASS015TransformTelsTechToTelsFonc</name>
+        <label>ASS015 - TransformTelsTechToTelsFonc</label>
+        <locationX>473</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.TelBureau__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TECHTelBureautoTelBureauFonc</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.TelFixe__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TECHTelFixetoTelFixeFonc</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.TelPortable__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TECHTelMobtoTelMobFonc</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>TransformTelsTechToTelsFonc</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Décision permettant de vérifier si les numéros fonctionnels de l&apos;enregistrement ont été modifiés (Autre Téléphone, Téléphone domicile, Téléphone Mobile)</description>
+        <name>DC010NumFoncModif</name>
+        <label>DC010 Numéros Fonctionnels Modifiés ?</label>
+        <locationX>407</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>DC015_NumTechModif</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NumFoncModifTrue</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.TelBureau__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TelFixe__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TelPortable__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASS010TransformTelsFoncToTelTech</targetReference>
+            </connector>
+            <label>Fonc Modifié = Oui</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Décision permettant de vérifier si les numéros techniques de l&apos;enregistrement ont été modifiés (Tech Autre Téléphone, Tech Téléphone domicile, Tech Téléphone Mobile)</description>
+        <name>DC015_NumTechModif</name>
+        <label>DC015 Numéros Techniques Modifiés ?</label>
+        <locationX>605</locationX>
+        <locationY>503</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NumTechModifTrue</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.TECH_TelBureau__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_TelFixe__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_TelPortable__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASS015TransformTelsTechToTelsFonc</targetReference>
+            </connector>
+            <label>Tech Modifié = Oui</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DSC_VerificationByPass</name>
+        <label>DSC_VerificationByPass</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>DC010NumFoncModif</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>ByPass</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.CP_EF_Bypass_Flow</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Permission.CP_CREATE_LOG_EF_Bypass_Flow</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>ByPass</label>
+        </rules>
+    </decisions>
+    <description>28 /11/2025 - SBH  - 390466 - effet yoyo partie 1</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Transformation du format de numéro de téléphone ODYSSE +33 (0)9 99 99 99 99 au format sur 10 caractères</description>
+        <name>TECHTelBureautoTelBureauFonc</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(RIGHT({!$Record.TECH_TelBureau__c}, 17), &quot;(&quot;,&quot;&quot;),&quot;)&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Transformation du format de numéro de téléphone ODYSSE +33 (0)9 99 99 99 99 au format sur 10 caractères</description>
+        <name>TECHTelFixetoTelFixeFonc</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(RIGHT({!$Record.TECH_TelFixe__c}, 17), &quot;(&quot;,&quot;&quot;),&quot;)&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Transformation du format de numéro de téléphone ODYSSE +33 (0)9 99 99 99 99 au format sur 10 caractères</description>
+        <name>TECHTelMobtoTelMobFonc</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(RIGHT({!$Record.TECH_TelPortable__c}, 17), &quot;(&quot;,&quot;&quot;),&quot;)&quot;,&quot;&quot;),&quot; &quot;,&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Transformation du format de numéro de téléphone sur 10 caractères au format ODYSSE +33 (0)9 99 99 99 99</description>
+        <name>TelBureauFoncToTelBureauTech</name>
+        <dataType>String</dataType>
+        <expression>IF(OR({!$Record.TelBureau__c}=&quot;&quot;,{!$Record.TelBureau__c}=null),&quot;&quot;,&quot;+33 (0)&quot;&amp;
+LEFT(RIGHT({!$Record.TelBureau__c},9),1) &amp; &quot; &quot; &amp;
+LEFT(RIGHT({!$Record.TelBureau__c},8),2) &amp; &quot; &quot; &amp;
+LEFT(RIGHT({!$Record.TelBureau__c},6),2) &amp; &quot; &quot; &amp;
+LEFT(RIGHT({!$Record.TelBureau__c},4),2) &amp; &quot; &quot; &amp;
+RIGHT({!$Record.TelBureau__c},2))</expression>
+    </formulas>
+    <formulas>
+        <description>Transformation du format de numéro de téléphone sur 10 caractères au format ODYSSE +33 (0)9 99 99 99 99</description>
+        <name>TelFixeFoncToTelFixeTech</name>
+        <dataType>String</dataType>
+        <expression>IF(OR({!$Record.TelFixe__c}=&quot;&quot;,{!$Record.TelFixe__c}=null),&quot;&quot;,&quot;+33 (0)&quot;&amp;
+LEFT(RIGHT({!$Record.TelFixe__c},9),1) &amp; &quot; &quot; &amp;
+LEFT(RIGHT({!$Record.TelFixe__c},8),2) &amp; &quot; &quot; &amp;
+LEFT(RIGHT({!$Record.TelFixe__c},6),2) &amp; &quot; &quot; &amp;
+LEFT(RIGHT({!$Record.TelFixe__c},4),2) &amp; &quot; &quot; &amp;
+RIGHT({!$Record.TelFixe__c},2))</expression>
+    </formulas>
+    <formulas>
+        <description>Transformation du format de numéro de téléphone sur 10 caractères au format ODYSSE +33 (0)9 99 99 99 99</description>
+        <name>TelMobFoncToTelMobTech</name>
+        <dataType>String</dataType>
+        <expression>IF(OR({!$Record.TelPortable__c}=&quot;&quot;,{!$Record.TelPortable__c}=null),&quot;&quot;,&quot;+33 (0)&quot;&amp;
+LEFT(RIGHT({!$Record.TelPortable__c},9),1) &amp; &quot; &quot; &amp;
+LEFT(RIGHT({!$Record.TelPortable__c},8),2) &amp; &quot; &quot; &amp;
+LEFT(RIGHT({!$Record.TelPortable__c},6),2) &amp; &quot; &quot; &amp;
+LEFT(RIGHT({!$Record.TelPortable__c},4),2) &amp; &quot; &quot; &amp;
+RIGHT({!$Record.TelPortable__c},2))</expression>
+    </formulas>
+    <interviewLabel>CUST_TRIG015_BU_EntiteFacturation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CUST_TRIG016_BU_EntiteFacturation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Mise à jour de l&apos;entité de facturation et des champs techniques téléphones au format attendu par ODYSSEE</description>
+        <name>TransformTelsFoncToTelTech</name>
+        <label>TransformTelsFoncToTelTech</label>
+        <locationX>209</locationX>
+        <locationY>611</locationY>
+        <inputAssignments>
+            <field>TECH_TelBureau__c</field>
+            <value>
+                <elementReference>TelBureauFoncToTelBureauTech</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TECH_TelFixe__c</field>
+            <value>
+                <elementReference>TelFixeFoncToTelFixeTech</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TECH_TelPortable__c</field>
+            <value>
+                <elementReference>TelMobFoncToTelMobTech</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Mise à jour de l&apos;entité de facturation et des champs fonctionnels téléphones au format ILLIADE sur 10 caractères</description>
+        <name>TransformTelsTechToTelsFonc</name>
+        <label>TransformTelsTechToTelsFonc</label>
+        <locationX>473</locationX>
+        <locationY>719</locationY>
+        <inputAssignments>
+            <field>TelBureau__c</field>
+            <value>
+                <elementReference>TECHTelBureautoTelBureauFonc</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TelFixe__c</field>
+            <value>
+                <elementReference>TECHTelFixetoTelFixeFonc</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TelPortable__c</field>
+            <value>
+                <elementReference>TECHTelMobtoTelMobFonc</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>DSC_VerificationByPass</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>TelBureau__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TelFixe__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TelPortable__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TECH_TelBureau__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TECH_TelFixe__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TECH_TelPortable__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>EntiteFacturation__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

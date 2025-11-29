@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Donne accès aux demandes TSME.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS_EAU_AccesDemandeWebFormulaire</label>
+    <recordTypeVisibilities>
+        <recordType>Case.WebFormulaire</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+</PermissionSet>

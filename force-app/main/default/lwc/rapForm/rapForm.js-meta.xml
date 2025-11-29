@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__RecordAction</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordAction">
+            <actionType>ScreenAction</actionType>
+        </targetConfig>
+        <targetConfig targets= "lightning__FlowScreen">
+            <property name= "isEmbeddedInFlow" type= "Boolean" label= "isEmbeddedInFlow?" default="true"  />
+            <property name= "useDefaultValueInFlow" type= "Boolean" label= "useDefaultValueInFlow?" default="false"  />
+            <property name= "useDefaultValueEf" type= "Boolean" label= "useDefaultValueEf?" default="false"  />
+            <property name= "titre" type= "String" label= "Titre du composant" default="Saisie d'adresse"  />
+            <property name= "flowOutCommune" role="outputOnly" type= "String" label= "Code Postal / Commune"/>
+            <property name= "flowOutVoie" role="outputOnly" type= "String" label= "Nom Voie"  />
+            <property name= "flowOutPays" role="outputOnly" type= "String" label= "Pays"  />
+            <property name= "recordId" type= "String" label= "AccountId" />
+            <property name= "flowOutVille" role="outputOnly"  type= "String" label= "Ville" />
+            <property name= "flowOutNumeroVoie" role="outputOnly" type= "String" label= "Numéro Voie"  />
+            <property name= "flowOutCompNom" role="outputOnly" type= "String" label= "Complément Nom"  />
+            <property name= "flowOutCompVoie" role="outputOnly" type= "String" label= "Complément Voie"  />
+            <property name= "flowOutCompVille" role="outputOnly" type= "String" label= "Complément Ville"  />
+            <property name= "flowOutIdRAP" role="outputOnly" type= "String" label= "Id RAP"  />
+            <property name= "flowOutHexaviaCode" role="outputOnly" type= "String" label= "HexaviaCode"  />
+            <property name= "flowOutInseeCode" role="outputOnly" type= "String" label= "InseeCode"  />
+            <property name= "flowOutCapAdresse" role="outputOnly" type= "Boolean"  label= "CapAdresse" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

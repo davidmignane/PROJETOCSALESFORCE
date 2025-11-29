@@ -1,0 +1,2322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Envoi des informations à ODY pour création d&apos;un dossier</description>
+        <name>Copy_1_of_Copy_1_of_Cr_ation_Dossier_Entit_Facturation_Titulaire_1_PM</name>
+        <label>Copy 1 of Copy 1 of Création Dossier Entité Facturation Titulaire 1 PM</label>
+        <locationX>842</locationX>
+        <locationY>1403</locationY>
+        <actionName>creactionDemande</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>CodeSysteme</name>
+            <value>
+                <stringValue>98</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Commentaire</name>
+            <value>
+                <elementReference>FormuleDescriptionEnvoieOdyTitulaire1PM</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdActeur</name>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdCompte</name>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdSite</name>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1PM.ODYSiteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>MethodeContact</name>
+            <value>
+                <stringValue>EM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Nature</name>
+            <value>
+                <stringValue>DEMANDE</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau1</name>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau2</name>
+            <value>
+                <stringValue>Données client</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>origine</name>
+            <value>
+                <stringValue>CRM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordId</name>
+            <value>
+                <elementReference>TestVR</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>SujetMAJ</name>
+            <value>
+                <stringValue>DONNEES CLIENT</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Utilisateur</name>
+            <value>
+                <elementReference>GreenId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>creactionDemande</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Envoi des informations à ODY pour création d&apos;un dossier</description>
+        <name>Cr_ation_Dossier_Entit_Facturation_Titulaire1</name>
+        <label>Création Dossier Entité Facturation Titulaire 1</label>
+        <locationX>314</locationX>
+        <locationY>1187</locationY>
+        <actionName>creactionDemande</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>CodeSysteme</name>
+            <value>
+                <stringValue>98</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Commentaire</name>
+            <value>
+                <elementReference>FormuleDescriptionEnvoieOdyPPTitulaire1</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdActeur</name>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdCompte</name>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdSite</name>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1.ODYSiteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>MethodeContact</name>
+            <value>
+                <stringValue>EM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Nature</name>
+            <value>
+                <stringValue>DEMANDE</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau1</name>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau2</name>
+            <value>
+                <stringValue>Nom titulaire</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>origine</name>
+            <value>
+                <stringValue>CRM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordId</name>
+            <value>
+                <elementReference>NouvelleDemandeTitulaire1</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>SujetMAJ</name>
+            <value>
+                <stringValue>NOM TITULAIRE</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Utilisateur</name>
+            <value>
+                <elementReference>GreenId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>creactionDemande</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Envoi des informations à ODY pour création d&apos;un dossier</description>
+        <name>Cr_ation_Dossier_Entit_Facturation_Titulaire_1PM</name>
+        <label>Création Dossier Entité Facturation Titulaire 1 PM</label>
+        <locationX>1106</locationX>
+        <locationY>1187</locationY>
+        <actionName>creactionDemande</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>CodeSysteme</name>
+            <value>
+                <stringValue>98</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Commentaire</name>
+            <value>
+                <elementReference>FormuleDescriptionEnvoieOdyTitulaire1PM</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdActeur</name>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdCompte</name>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdSite</name>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1PM.ODYSiteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>MethodeContact</name>
+            <value>
+                <stringValue>EM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Nature</name>
+            <value>
+                <stringValue>DEMANDE</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau1</name>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau2</name>
+            <value>
+                <stringValue>Données client</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>origine</name>
+            <value>
+                <stringValue>CRM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordId</name>
+            <value>
+                <elementReference>NouvelleDemandeTitulaire1PM</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>SujetMAJ</name>
+            <value>
+                <stringValue>NOM TITULAIRE</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Utilisateur</name>
+            <value>
+                <elementReference>GreenId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>creactionDemande</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Envoi des informations à ODY pour création d&apos;un dossier</description>
+        <name>Cr_ation_Dossier_Entit_FacturationPM</name>
+        <label>Création Dossier Entité Facturation PM</label>
+        <locationX>842</locationX>
+        <locationY>1295</locationY>
+        <actionName>creactionDemande</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Copy_1_of_Copy_1_of_Cr_ation_Dossier_Entit_Facturation_Titulaire_1_PM</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>CodeSysteme</name>
+            <value>
+                <stringValue>98</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Commentaire</name>
+            <value>
+                <elementReference>FormuleDescriptionEnvoieOdyPM</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdActeur</name>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdCompte</name>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdSite</name>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDPM.ODYSiteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>MethodeContact</name>
+            <value>
+                <stringValue>EM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Nature</name>
+            <value>
+                <stringValue>DEMANDE</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau1</name>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau2</name>
+            <value>
+                <stringValue>Données client</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>origine</name>
+            <value>
+                <stringValue>CRM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordId</name>
+            <value>
+                <elementReference>NouvelleDemandePM</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>SujetMAJ</name>
+            <value>
+                <stringValue>DONNEES CLIENT</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Utilisateur</name>
+            <value>
+                <elementReference>GreenId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>creactionDemande</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Envoi des informations à ODY pour création d&apos;un dossier</description>
+        <name>CreationDossierEntiteFacturation</name>
+        <label>Création Dossier Entité Facturation</label>
+        <locationX>50</locationX>
+        <locationY>1187</locationY>
+        <actionName>creactionDemande</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>CodeSysteme</name>
+            <value>
+                <stringValue>98</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Commentaire</name>
+            <value>
+                <elementReference>FiltreChampsModifies</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdActeur</name>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdCompte</name>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>IdSite</name>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDPP.ODYSiteID__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>MethodeContact</name>
+            <value>
+                <stringValue>EM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Nature</name>
+            <value>
+                <stringValue>DEMANDE</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau1</name>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Niveau2</name>
+            <value>
+                <stringValue>Données client</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>origine</name>
+            <value>
+                <stringValue>CRM</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>RecordId</name>
+            <value>
+                <elementReference>NouvelleDemande</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>SujetMAJ</name>
+            <value>
+                <stringValue>DONNEES CLIENT</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Utilisateur</name>
+            <value>
+                <elementReference>GreenId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>creactionDemande</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Bypass permettant le non déclenchement du flux pour des utilisateurs ayant le Custom Permission suivant &quot;AFTER_SAVE Création Automatique Demande MAJ EF&quot;</description>
+        <name>ByPass_010_AFTER_SAVE_CreationAutoDemandeMAJEF</name>
+        <label>ByPass 010 -AFTER_SAVE Création Automatique Demande MAJ EF</label>
+        <locationX>1436</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Reinit_TECHBypass_to_FALSE</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>ByPassNon</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.CP_EF_Bypass_Flow</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$UserRole.DeveloperName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Mulhouse</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$User.Alias</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>apim</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_BypassCreationDossier__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR10_TypeDemande</targetReference>
+            </connector>
+            <label>ByPass = Non</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DC1_RecordType</name>
+        <label>DC1: Record type</label>
+        <locationX>974</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>PP</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EntiteFacturationPP</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DC2_CreationDemandePP</targetReference>
+            </connector>
+            <label>PP</label>
+        </rules>
+        <rules>
+            <name>PM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EntiteFacturationPM</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DC3_CreationDemandePM</targetReference>
+            </connector>
+            <label>PM</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DC2_CreationDemandePP</name>
+        <label>DC2: Création demande PP</label>
+        <locationX>314</locationX>
+        <locationY>755</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CreationDemande</name>
+            <conditionLogic>(5 AND (1 OR 2 OR 3 OR 4 OR 6 OR 7 OR 8 OR 9 OR 10 OR 11 )) OR (1 OR 2 OR 3 OR 4 OR 6 OR 7 OR 8 OR 9 OR 10 OR 11 )</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.TelBureau__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TelFixe__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TelPortable__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Mail__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Name</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.NumeroVoie__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.NomVoie__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CodePostal__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pays__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Ville__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Civilite__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR_ServiceSouscritSiteIDPP</targetReference>
+            </connector>
+            <label>Création demande</label>
+        </rules>
+        <rules>
+            <name>NomEfModifie</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Name</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR_ServiceSouscritSiteIDTitulaire1</targetReference>
+            </connector>
+            <label>Nom EF Modifié</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DC3_CreationDemandePM</name>
+        <label>DC3: Création demande PM</label>
+        <locationX>1106</locationX>
+        <locationY>755</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Cr_ation_demandePM</name>
+            <conditionLogic>(5 AND (1 OR 2 OR 3 OR 4 OR 6 OR 7 OR 8 OR 9 OR 10)) OR (1 OR 2 OR 3 OR 4 OR 6 OR 7 OR 8 OR 9 OR 10)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.TelBureau__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TelFixe__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TelPortable__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Mail__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Name</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.NumeroVoie__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.NomVoie__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CodePostal__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Ville__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pays__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR_ServiceSouscritSiteIDPM</targetReference>
+            </connector>
+            <label>Création demande PM</label>
+        </rules>
+        <rules>
+            <name>NomEFModifiePM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Name</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR_ServiceSouscritSiteIDTitulaire1PM</targetReference>
+            </connector>
+            <label>Nom EF Modifié PM</label>
+        </rules>
+    </decisions>
+    <description>09/02/24 KB : Suppression création tâche pour éviter doublon ( CF Epic 354773: MCO - [EAU] Consigner en contact en doublon sur une même demande)
+15/02/24 - MCO 351415 - ME: Suppression formule &quot;FiltreChampsModifies2&quot; présente dans formule &quot;FiltreChampsModifies&quot;
+05/03/24 - MCO 351415 - NK : Ajout adresse de facturation sur &quot;FiltreChampsModifies&quot; sur la partie PP + Modification redirection sur Apex action description vers Filtre Champs Modifiés
+06/03/24 - MCO 351415 - Création de la demande sur le nom de l&apos;EF et plus sur nom titulaire 1
+13/03/24 - MCO 351415 - Récupération de l&apos;interlocuteur principal dans la modification du nom titulaire + Input 2 = Nom titulaire dans envoi apex
+19/03/24 - MCO 351415 - Ajout description modification civilité PP
+20/03/24 - US-354533 [EAU] Propagation - Adhérences (Bug - 357304 : Message d&apos;erreur à la modification de certaines EF) : mise à jour de la branche PM, composant création demande pour ajouter le bypass sur la VR à la création d&apos;une demande
+20/03/2024 -DD- modification creation demande PP ent principal
+18/04/24 - KB - Modification des commentaires envoyés à ODY
+16/05/24 : US 360753 - Ajout du by pass pour users mumhouse pr permettre modif info compte/interlocuteurs
+25/06/24 - ME - non déclenchement du flow si alias = apim - US 363543
+15/07/2024 - ADIA - retrait nature demande
+10/09/2024 - MZ - Modification de la décision &quot;ByPass_010_AFTER_SAVE_CreationAutoDemandeMAJEF&quot; = Ressource : Running User Role&gt; DeveloperName&gt; Does Not Equal &gt; Mulhouse
+13/11/2024 - DD - 366743 - [Gestion de la demande] Création d&apos;un champ &quot;Email client&quot;
+05/12/2024 - MZ - Bug 374838 - Ajout de la valeur &quot;DEMANDE&quot; dans la variable input &quot;Nature&quot; dans les classes Apex &quot;creactionDemande&quot; Rollback 366743
+09/12/2024 - DD - 366743 - [Gestion de la demande] Création d&apos;un champ &quot;Email client&quot;
+14/01/2025 - ATA - 375929 : Ajout d&apos;un bypass de la création de dossier MAJ
+5/3/2025 - SBH - 370149 - Ajout GreenId
+27/08/2025 - DYA - 383022 - MCO - EAU] - SF_USER dans le champ commentaire interne (MAj GR_MpaMensualisation)
+14/10/25 - V15/V16 Test</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CodeSystemIdCompte</name>
+        <dataType>String</dataType>
+        <expression>&quot;98&quot;+{!$Record.ODYCompteID__c}</expression>
+    </formulas>
+    <formulas>
+        <name>DernierDimancheMars</name>
+        <dataType>Date</dataType>
+        <expression>CASE(MOD( DATE(YEAR(TODAY()), 3, 31) - DATE (1900,1,7),7),
+0, DATE(YEAR(TODAY()), 3, 31),
+1, DATE(YEAR(TODAY()), 3, 31)-1,
+2, DATE(YEAR(TODAY()), 3, 31)-2,
+3, DATE(YEAR(TODAY()), 3, 31)-3,
+4, DATE(YEAR(TODAY()), 3, 31)-4,
+5, DATE(YEAR(TODAY()), 3, 31)-5,
+DATE(YEAR(TODAY()), 3, 31)-6
+)</expression>
+    </formulas>
+    <formulas>
+        <name>DernierDimancheOctobre</name>
+        <dataType>Date</dataType>
+        <expression>CASE(MOD( DATE(YEAR(TODAY()), 10, 31) - DATE (1900,1,7),7),
+0, DATE(YEAR(TODAY()), 10, 31),
+1, DATE(YEAR(TODAY()), 10, 31)-1,
+2, DATE(YEAR(TODAY()), 10, 31)-2,
+3, DATE(YEAR(TODAY()), 10, 31)-3,
+4, DATE(YEAR(TODAY()), 10, 31)-4,
+5, DATE(YEAR(TODAY()), 10, 31)-5,
+DATE(YEAR(TODAY()), 10, 31)-6
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Premier filtre pour savoir quel champ a été modifié sur l&apos;entité de facturation.</description>
+        <name>FiltreChampsModifies</name>
+        <dataType>String</dataType>
+        <expression>IF( {!$Record__Prior.TelBureau__c} &lt;&gt;{!$Record.TelBureau__c}  ,&quot;Le téléphone de bureau a été modifié de &quot;&amp;{!$Record__Prior.TelBureau__c}&amp;&quot; à &quot;&amp;{!$Record.TelBureau__c}&amp;&quot; &quot;&amp; &quot; le &quot; &amp; 
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 5) &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier} ,&quot;&quot;) 
+&amp;BR()&amp;
+
+IF( {!$Record__Prior.TelFixe__c} &lt;&gt;{!$Record.TelFixe__c}  ,&quot;Le téléphone fixe a été modifié de &quot;&amp;{!$Record__Prior.TelFixe__c}&amp;&quot; à &quot;&amp;{!$Record.TelFixe__c}&amp;&quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 5) &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier},&quot;&quot;) 
+&amp;BR()&amp;
+
+IF ( {!$Record__Prior.TelPortable__c} &lt;&gt;{!$Record.TelPortable__c}  ,&quot;Le téléphone portable a été modifié de &quot;&amp;{!$Record__Prior.TelPortable__c}&amp;&quot; à &quot;&amp;{!$Record.TelPortable__c}&amp;&quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp;  RIGHT(LEFT(TEXT({!LocalTime}),16), 5) &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier},&quot;&quot;) &amp;BR()&amp;
+
+IF ( {!$Record__Prior.Titulaire1Nom__c} &lt;&gt;{!$Record.Titulaire1Nom__c}  ,&quot;Le nom du titulaire a été modifié de &quot;&amp;{!$Record__Prior.Titulaire1Nom__c}&amp;&quot;  à &quot;&amp;{!$Record.Titulaire1Nom__c}&amp;&quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp;  RIGHT(LEFT(TEXT({!LocalTime}),16), 5) &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier} ,&quot;&quot;) &amp;BR()&amp;
+
+IF ( {!$Record__Prior.Mail__c} &lt;&gt;{!$Record.Mail__c}  ,&quot;Le mail a été modifié de &quot;&amp;{!$Record__Prior.Mail__c}&amp;&quot; à  &quot;&amp;{!$Record.Mail__c}&amp;&quot; le  &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp;  RIGHT(LEFT(TEXT({!LocalTime}),16), 5) &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier} ,&quot;&quot;)&amp;BR()&amp;
+
+IF ( TEXT( {!$Record__Prior.Civilite__c}) &lt;&gt; TEXT( {!$Record.Civilite__c}) ,&quot;La civilité a été modifiée de &quot;&amp;TEXT( {!$Record__Prior.Civilite__c}) &amp;&quot; à  &quot;&amp;TEXT( {!$Record.Civilite__c})&amp;&quot; le  &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp;  RIGHT(LEFT(TEXT({!LocalTime}),16), 5) &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier} ,&quot;&quot;) &amp;BR()&amp;
+
+IF ({!$Record__Prior.NumeroVoie__c} &lt;&gt; {!$Record.NumeroVoie__c} || {!$Record__Prior.NomVoie__c} &lt;&gt; {!$Record.NomVoie__c} || {!$Record__Prior.CodePostal__c} &lt;&gt; {!$Record.CodePostal__c} || {!$Record__Prior.Ville__c} &lt;&gt; {!$Record.Ville__c} || {!$Record__Prior.Pays__c} &lt;&gt; {!$Record.Pays__c}, &quot;L&apos;adresse de facturation à été modifiée de &quot; &amp; {!$Record__Prior.NumeroVoie__c} &amp; &quot; &quot; &amp; {!$Record__Prior.NomVoie__c} &amp; &quot; &quot; &amp; {!$Record__Prior.CodePostal__c} &amp; &quot; &quot; &amp;  {!$Record__Prior.Ville__c} &amp; &quot; &quot; &amp; {!$Record__Prior.Pays__c} &amp; &quot; à &quot;&amp; {!$Record.NumeroVoie__c} &amp; &quot; &quot; &amp;  {!$Record.NomVoie__c} &amp; &quot; &quot; &amp; {!$Record.CodePostal__c} &amp; &quot; &quot; &amp; {!$Record.Ville__c} &amp; &quot; &quot; &amp; {!$Record.Pays__c} &amp; &quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 5) 
+ &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier},&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>FiltreChampsModifies2</name>
+        <dataType>String</dataType>
+        <expression>IF ( {!$Record__Prior.Name} &lt;&gt; {!$Record.Name} ,&quot;Le nom a été modifié de &quot;&amp;{!$Record__Prior.Name}&amp;&quot; à  &quot;&amp;{!$Record.Name}&amp;&quot; le  &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp;  RIGHT(LEFT(TEXT({!LocalTime}),16), 5) &amp; &quot; par &quot;&amp;  {!$User.FirstName}&amp; &quot; &quot;&amp;{!$User.LastName} ,&quot;&quot;) 
+&amp;BR()&amp;
+IF ( TEXT( {!$Record__Prior.Civilite__c}) &lt;&gt; TEXT( {!$Record.Civilite__c}) ,&quot;La civilité a été modifiée de &quot;&amp;TEXT( {!$Record__Prior.Civilite__c}) &amp;&quot; à  &quot;&amp;TEXT( {!$Record.Civilite__c})&amp;&quot; le  &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp;  RIGHT(LEFT(TEXT({!LocalTime}),16), 5) &amp; &quot; par &quot;&amp;  {!$User.FirstName}&amp; &quot; &quot;&amp;{!$User.LastName} ,&quot;&quot;) 
+&amp;BR()&amp;
+
+IF ({!$Record__Prior.NumeroVoie__c} &lt;&gt; {!$Record.NumeroVoie__c} || {!$Record__Prior.NomVoie__c} &lt;&gt; {!$Record.NomVoie__c} || {!$Record__Prior.CodePostal__c} &lt;&gt; {!$Record.CodePostal__c} || {!$Record__Prior.Ville__c} &lt;&gt; {!$Record.Ville__c} || {!$Record__Prior.Pays__c} &lt;&gt; {!$Record.Pays__c}, &quot;L&apos;adresse de facturation à été modifiée de &quot; &amp; {!$Record__Prior.NumeroVoie__c} &amp; &quot; &quot; &amp; {!$Record__Prior.NomVoie__c} &amp; &quot; &quot; &amp; {!$Record__Prior.CodePostal__c} &amp; &quot; &quot; &amp;  {!$Record__Prior.Ville__c} &amp; &quot; &quot; &amp; {!$Record__Prior.Pays__c} &amp; &quot; à &quot;&amp; {!$Record.NumeroVoie__c} &amp; &quot; &quot; &amp;  {!$Record.NomVoie__c} &amp; &quot; &quot; &amp; {!$Record.CodePostal__c} &amp; &quot; &quot; &amp; {!$Record.Ville__c} &amp; &quot; &quot; &amp; {!$Record.Pays__c} &amp; &quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp;  RIGHT(LEFT(TEXT({!LocalTime}),16), 6) &amp; &quot; par &quot;&amp;  {!$User.FirstName}&amp; &quot; &quot;&amp;{!$User.LastName},&quot;&quot;)
+&amp;BR()&amp;
+
+IF ( {!$Record__Prior.TelPortable__c} &lt;&gt;{!$Record.TelPortable__c}  ,&quot;Le téléphone portable a été modifié de &quot;&amp;{!$Record__Prior.TelPortable__c}&amp;&quot; à &quot;&amp;{!$Record.TelPortable__c}&amp;&quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp;  RIGHT(LEFT(TEXT({!LocalTime}),16), 5) &amp; &quot; par &quot;&amp;  {!$User.FirstName}&amp; &quot; &quot;&amp;{!$User.LastName}  ,&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>FiltreChampsModifiesPM</name>
+        <dataType>String</dataType>
+        <expression>IF( {!$Record__Prior.TelBureau__c} &lt;&gt;{!$Record.TelBureau__c}  ,&quot;Le téléphone de bureau a été modifié de &quot;&amp;{!$Record__Prior.TelBureau__c}&amp;&quot; à &quot;&amp;{!$Record.TelBureau__c}&amp;&quot; &quot;&amp; &quot; le &quot; &amp;
+ If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 5) 
+ &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier} ,&quot;&quot;) &amp;BR()&amp;
+
+IF( {!$Record__Prior.TelFixe__c} &lt;&gt;{!$Record.TelFixe__c}  ,&quot;Le téléphone fixe a été modifié de &quot;&amp;{!$Record__Prior.TelFixe__c}&amp;&quot; à &quot;&amp;{!$Record.TelFixe__c}&amp;&quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 6) 
+&amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier} ,&quot;&quot;) &amp;BR()&amp;
+
+IF ( {!$Record__Prior.TelPortable__c} &lt;&gt;{!$Record.TelPortable__c}  ,&quot;Le téléphone portable a été modifié de &quot;&amp;{!$Record__Prior.TelPortable__c}&amp;&quot; à &quot;&amp;{!$Record.TelPortable__c}&amp;&quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 6) 
+ &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier},&quot;&quot;) &amp;BR()&amp;
+
+IF ( {!$Record__Prior.Titulaire1Nom__c} &lt;&gt;{!$Record.Titulaire1Nom__c}  ,&quot;Le nom du titulaire a été modifié de &quot;&amp;{!$Record__Prior.Titulaire1Nom__c}&amp;&quot;  à &quot;&amp;{!$Record.Titulaire1Nom__c}&amp;&quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 6) 
+ &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier},&quot;&quot;) &amp;BR()&amp;
+
+IF ( {!$Record__Prior.Mail__c} &lt;&gt;{!$Record.Mail__c}  ,&quot;Le mail a été modifié de &quot;&amp;{!$Record__Prior.Mail__c}&amp;&quot; à  &quot;&amp;{!$Record.Mail__c}&amp;&quot; le  &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 6) 
+&amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier} ,&quot;&quot;)&amp;BR()&amp;
+
+IF ({!$Record__Prior.NumeroVoie__c} &lt;&gt; {!$Record.NumeroVoie__c} || {!$Record__Prior.NomVoie__c} &lt;&gt; {!$Record.NomVoie__c} || {!$Record__Prior.CodePostal__c} &lt;&gt; {!$Record.CodePostal__c} || {!$Record__Prior.Ville__c} &lt;&gt; {!$Record.Ville__c} || {!$Record__Prior.Pays__c} &lt;&gt; {!$Record.Pays__c}, &quot;L&apos;adresse de facturation à été modifiée de &quot; &amp; {!$Record__Prior.NumeroVoie__c} &amp; &quot; &quot; &amp; {!$Record__Prior.NomVoie__c} &amp; &quot; &quot; &amp; {!$Record__Prior.CodePostal__c} &amp; &quot; &quot; &amp;  {!$Record__Prior.Ville__c} &amp; &quot; &quot; &amp; {!$Record__Prior.Pays__c} &amp; &quot; à &quot;&amp; {!$Record.NumeroVoie__c} &amp; &quot; &quot; &amp;  {!$Record.NomVoie__c} &amp; &quot; &quot; &amp; {!$Record.CodePostal__c} &amp; &quot; &quot; &amp; {!$Record.Ville__c} &amp; &quot; &quot; &amp; {!$Record.Pays__c} &amp; &quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 5) 
+ &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier},&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>FiltreChampsModifiesTitulaire1</name>
+        <dataType>String</dataType>
+        <expression>IF ( {!$Record__Prior.Name} &lt;&gt;{!$Record.Name}  ,&quot;Le nom du titulaire a été modifié de &quot;&amp; {!$Record__Prior.Name} &amp;&quot;  à &quot;&amp;{!$Record.Name} &amp;&quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 5) 
+ &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier} ,&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>FiltreChampsModifiesTitulaire1PM</name>
+        <dataType>String</dataType>
+        <expression>IF ( {!$Record__Prior.Name} &lt;&gt;{!$Record.Name}  ,&quot;Le nom du titulaire a été modifié de &quot;&amp; {!$Record__Prior.Name} &amp;&quot;  à &quot;&amp;{!$Record.Name} &amp;&quot; le &quot;&amp;
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))
+ &amp;&quot; à &quot;&amp; RIGHT(LEFT(TEXT({!LocalTime}),16), 5) 
+ &amp; &quot; par &quot;+{!$UserRole.Name}+&quot; - &quot;+{!$User.FederationIdentifier} ,&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>FormuleDescriptionEnvoieOdyPM</name>
+        <dataType>String</dataType>
+        <expression>&quot;Mise à jour de données - Données client&quot;+&quot; - &quot;+
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY())) + BR() +
+{!FiltreChampsModifiesPM}</expression>
+    </formulas>
+    <formulas>
+        <name>FormuleDescriptionEnvoieOdyPP</name>
+        <dataType>String</dataType>
+        <expression>&quot;Mise à jour de données - Données client&quot;+&quot; - &quot;+ 
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY())) + BR() +
+{!FiltreChampsModifies}</expression>
+    </formulas>
+    <formulas>
+        <name>FormuleDescriptionEnvoieOdyPPTitulaire1</name>
+        <dataType>String</dataType>
+        <expression>&quot;Mise à jour de données - Nom titulaire&quot;+&quot; - &quot;+
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY())) + BR() +
+{!FiltreChampsModifiesTitulaire1}</expression>
+    </formulas>
+    <formulas>
+        <name>FormuleDescriptionEnvoieOdyTitulaire1PM</name>
+        <dataType>String</dataType>
+        <expression>&quot;Mise à jour de données - Nom titulaire&quot;+&quot; - &quot;+
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY())) + BR() +
+{!FiltreChampsModifiesTitulaire1PM}</expression>
+    </formulas>
+    <formulas>
+        <name>GreenId</name>
+        <dataType>String</dataType>
+        <expression>if ({!$User.FederationIdentifier} != null , {!$User.FederationIdentifier} , &apos;IEM&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>LocalTime</name>
+        <dataType>DateTime</dataType>
+        <expression>IF(
+     AND(
+               Today() &gt;= {!DernierDimancheMars} , {!DernierDimancheOctobre} &gt;= Today()
+              ),
+     NOW() + (2/24),
+     NOW() + (1/24)
+)</expression>
+    </formulas>
+    <formulas>
+        <description>Buy pass régle de validation : DemandeCloseNonModifiable</description>
+        <name>Now</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <formulas>
+        <name>NumeroVoieEF</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.NumeroVoie__c}+&quot; &quot;+{!$Record.NomVoie__c}</expression>
+    </formulas>
+    <formulas>
+        <name>SubjectDemandeAutoMajSite</name>
+        <dataType>String</dataType>
+        <expression>&quot;Mise à jour de données - Données client&quot;+&quot; - &quot;+ 
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))</expression>
+    </formulas>
+    <formulas>
+        <name>SubjectDemandeAutoMajSitePM</name>
+        <dataType>String</dataType>
+        <expression>&quot;Mise à jour de données - Données client&quot;+&quot; - &quot;+
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))</expression>
+    </formulas>
+    <formulas>
+        <name>SubjectDemandeAutoMajSiteTitulaire1</name>
+        <dataType>String</dataType>
+        <expression>&quot;Mise à jour de données - Nom titulaire&quot;+&quot; - &quot;+
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))</expression>
+    </formulas>
+    <formulas>
+        <name>SubjectDemandeAutoMajSiteTitulairePM</name>
+        <dataType>String</dataType>
+        <expression>&quot;Mise à jour de données - Nom titulaire&quot;+&quot; - &quot;+
+If ( DAY(TODAY())&gt; 9, TEXT(DAY(TODAY())), &quot;0&quot;&amp;TEXT(DAY(TODAY()))) &amp; &quot;/&quot; &amp; 
+If ( MONTH(TODAY())&gt; 9, TEXT(MONTH(TODAY())), &quot;0&quot;&amp;TEXT(MONTH(TODAY()))) &amp; &quot;/&quot; &amp; 
+TEXT(YEAR(TODAY()))</expression>
+    </formulas>
+    <interviewLabel>AFTER_SAVE Création automatique d&apos;une demande (maj EF) - test {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>AFTER_SAVE Création automatique d&apos;une demande (maj EF) - New</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Création d&apos;une demande automatique si l&apos;un des champs est modifié.</description>
+        <name>Copy_1_of_Copy_1_of_CR_DemandeTitulaire1PM</name>
+        <label>Copy 1 of Copy 1 of CR_DemandeTitulaire1PM</label>
+        <locationX>842</locationX>
+        <locationY>1187</locationY>
+        <assignRecordIdToReference>TestVR</assignRecordIdToReference>
+        <connector>
+            <targetReference>Cr_ation_Dossier_Entit_FacturationPM</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.CompteClient__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AutomationDate_Heure__c</field>
+            <value>
+                <elementReference>Now</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CheckBoxByPassCreationDemandeViaAftersav__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CommentaireInterne__c</field>
+            <value>
+                <elementReference>FiltreChampsModifiesTitulaire1PM</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record.ContactIdTexte__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EntiteDeFacturationDemande__c</field>
+            <value>
+                <elementReference>$Record__Prior.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Nature__c</field>
+            <value>
+                <stringValue>Demande</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYActeurID__c</field>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYCompteID__c</field>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYSiteID__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1PM.Site__r.ODYSiteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Phone</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PDSDemande__c</field>
+            <value>
+                <elementReference>Get_PDS_TItulaire1_PM.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Medium</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Site__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1PM.Site__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Soustype__c</field>
+            <value>
+                <stringValue>Nom titulaire</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Clôturée Traitée sans contact sortant</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>SubjectDemandeAutoMajSiteTitulairePM</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_LastModifiedCommentByUserId__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TypologieDemande__c</field>
+            <value>
+                <elementReference>GR10_TypeDemande.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordCreates>
+    <recordCreates>
+        <description>Création d&apos;une demande automatique si l&apos;un des champs est modifié.</description>
+        <name>CR_DemandePM</name>
+        <label>CR_DemandePM</label>
+        <locationX>842</locationX>
+        <locationY>1079</locationY>
+        <assignRecordIdToReference>NouvelleDemandePM</assignRecordIdToReference>
+        <connector>
+            <targetReference>Copy_1_of_Copy_1_of_CR_DemandeTitulaire1PM</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.CompteClient__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AutomationDate_Heure__c</field>
+            <value>
+                <elementReference>Now</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CheckBoxByPassCreationDemandeViaAftersav__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CommentaireInterne__c</field>
+            <value>
+                <elementReference>FiltreChampsModifiesPM</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record.ContactIdTexte__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EntiteDeFacturationDemande__c</field>
+            <value>
+                <elementReference>$Record__Prior.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Nature__c</field>
+            <value>
+                <stringValue>Demande</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYActeurID__c</field>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYCompteID__c</field>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYSiteID__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDPM.Site__r.ODYSiteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Phone</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PDSDemande__c</field>
+            <value>
+                <elementReference>Get_PDS_PM.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Medium</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Site__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDPM.Site__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Soustype__c</field>
+            <value>
+                <stringValue>Données client</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Clôturée Traitée sans contact sortant</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>SubjectDemandeAutoMajSitePM</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_LastModifiedCommentByUserId__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TypologieDemande__c</field>
+            <value>
+                <elementReference>GR10_TypeDemande.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordCreates>
+    <recordCreates>
+        <description>Création d&apos;une demande automatique si l&apos;un des champs est modifié.</description>
+        <name>CR_DemandePP</name>
+        <label>CR_DemandePP</label>
+        <locationX>50</locationX>
+        <locationY>1079</locationY>
+        <assignRecordIdToReference>NouvelleDemande</assignRecordIdToReference>
+        <connector>
+            <targetReference>CreationDossierEntiteFacturation</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.CompteClient__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AutomationDate_Heure__c</field>
+            <value>
+                <elementReference>Now</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CheckBoxByPassCreationDemandeViaAftersav__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CommentaireInterne__c</field>
+            <value>
+                <elementReference>FiltreChampsModifies</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record__Prior.CompteClient__r.InterlocuteurPrincipal__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EntiteDeFacturationDemande__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Nature__c</field>
+            <value>
+                <stringValue>Demande</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYActeurID__c</field>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYCompteID__c</field>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYSiteID__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDPP.Site__r.ODYSiteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Phone</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PDSDemande__c</field>
+            <value>
+                <elementReference>GET_PDS.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Medium</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Site__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDPP.Site__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Soustype__c</field>
+            <value>
+                <stringValue>Données client</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Clôturée Traitée sans contact sortant</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>SubjectDemandeAutoMajSite</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_LastModifiedCommentByUserId__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TypologieDemande__c</field>
+            <value>
+                <elementReference>GR10_TypeDemande.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordCreates>
+    <recordCreates>
+        <description>Création d&apos;une demande automatique si l&apos;un des champs est modifié.</description>
+        <name>CR_DemandePPTitulaire1</name>
+        <label>CR_DemandePPTitulaire1</label>
+        <locationX>314</locationX>
+        <locationY>1079</locationY>
+        <assignRecordIdToReference>NouvelleDemandeTitulaire1</assignRecordIdToReference>
+        <connector>
+            <targetReference>Cr_ation_Dossier_Entit_Facturation_Titulaire1</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.CompteClient__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AutomationDate_Heure__c</field>
+            <value>
+                <elementReference>Now</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CheckBoxByPassCreationDemandeViaAftersav__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CommentaireInterne__c</field>
+            <value>
+                <elementReference>FiltreChampsModifiesTitulaire1</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record__Prior.CompteClient__r.InterlocuteurPrincipal__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EntiteDeFacturationDemande__c</field>
+            <value>
+                <elementReference>$Record__Prior.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Nature__c</field>
+            <value>
+                <stringValue>Demande</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYActeurID__c</field>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYCompteID__c</field>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYSiteID__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1.Site__r.ODYSiteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Phone</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PDSDemande__c</field>
+            <value>
+                <elementReference>Get_PDS_Titulaire1_PP.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Medium</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Site__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1.Site__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Soustype__c</field>
+            <value>
+                <stringValue>Nom titulaire</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Clôturée Traitée sans contact sortant</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>SubjectDemandeAutoMajSiteTitulaire1</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_LastModifiedCommentByUserId__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TypologieDemande__c</field>
+            <value>
+                <elementReference>GR20_TypeDemandeTitulaire1.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordCreates>
+    <recordCreates>
+        <description>Création d&apos;une demande automatique si l&apos;un des champs est modifié.</description>
+        <name>CR_DemandeTitulaire1PM</name>
+        <label>CR_DemandeTitulaire1PM</label>
+        <locationX>1106</locationX>
+        <locationY>1079</locationY>
+        <assignRecordIdToReference>NouvelleDemandeTitulaire1PM</assignRecordIdToReference>
+        <connector>
+            <targetReference>Cr_ation_Dossier_Entit_Facturation_Titulaire_1PM</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.CompteClient__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>AutomationDate_Heure__c</field>
+            <value>
+                <elementReference>Now</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CheckBoxByPassCreationDemandeViaAftersav__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CommentaireInterne__c</field>
+            <value>
+                <elementReference>FiltreChampsModifiesTitulaire1PM</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record.ContactIdTexte__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>EntiteDeFacturationDemande__c</field>
+            <value>
+                <elementReference>$Record__Prior.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Nature__c</field>
+            <value>
+                <stringValue>Demande</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYActeurID__c</field>
+            <value>
+                <elementReference>$Record.ODYActeurID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYCompteID__c</field>
+            <value>
+                <elementReference>$Record.ODYCompteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ODYSiteID__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1PM.Site__r.ODYSiteID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Phone</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PDSDemande__c</field>
+            <value>
+                <elementReference>Get_PDS_TItulaire1_PM.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Medium</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Site__c</field>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1PM.Site__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Soustype__c</field>
+            <value>
+                <stringValue>Nom titulaire</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Clôturée Traitée sans contact sortant</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>SubjectDemandeAutoMajSiteTitulairePM</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_LastModifiedCommentByUserId__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TypologieDemande__c</field>
+            <value>
+                <elementReference>GR20_TypeDemandeTitulaire1.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordCreates>
+    <recordLookups>
+        <name>GET_PDS</name>
+        <label>GET PDS</label>
+        <locationX>50</locationX>
+        <locationY>971</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CR_DemandePP</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Site__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDPP.Site__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PDS__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_PDS_PM</name>
+        <label>Get PDS PM</label>
+        <locationX>842</locationX>
+        <locationY>971</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CR_DemandePM</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Site__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDPM.Site__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PDS__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_PDS_TItulaire1_PM</name>
+        <label>Get PDS TItulaire1 PM</label>
+        <locationX>1106</locationX>
+        <locationY>971</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CR_DemandeTitulaire1PM</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Site__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1PM.Site__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PDS__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_PDS_Titulaire1_PP</name>
+        <label>Get PDS Titulaire1 PP</label>
+        <locationX>314</locationX>
+        <locationY>971</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CR_DemandePPTitulaire1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Site__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GR_ServiceSouscritSiteIDTitulaire1.Site__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PDS__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GR10_TypeDemande</name>
+        <label>GR10: Type demande</label>
+        <locationX>974</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GR20_TypeDemandeTitulaire1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SousType__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Données client</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>TypeDemande__c</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GR20_TypeDemandeTitulaire1</name>
+        <label>GR20: Type demande Titulaire1</label>
+        <locationX>974</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>DC1_RecordType</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>MAJ</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SousType__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Nom titulaire</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>TypeDemande__c</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Récupération de l&apos;ID du site présent au niveau du contrat actif lié à l&apos;entité de facturation</description>
+        <name>GR_ServiceSouscritSiteIDPM</name>
+        <label>GR Service Souscrit Site ID PM</label>
+        <locationX>842</locationX>
+        <locationY>863</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_PDS_PM</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>EntiteFacturation__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ContratActif__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>ODYSiteID__c</queriedFields>
+        <queriedFields>Site__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Récupération de l&apos;ID du site présent au niveau du contrat actif lié à l&apos;entité de facturation</description>
+        <name>GR_ServiceSouscritSiteIDPP</name>
+        <label>GR Service Souscrit Site ID PP</label>
+        <locationX>50</locationX>
+        <locationY>863</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GET_PDS</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>EntiteFacturation__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ContratActif__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>ODYSiteID__c</queriedFields>
+        <queriedFields>Site__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Récupération de l&apos;ID du site présent au niveau du contrat actif lié à l&apos;entité de facturation</description>
+        <name>GR_ServiceSouscritSiteIDTitulaire1</name>
+        <label>GR Service Souscrit Site ID Titulaire1</label>
+        <locationX>314</locationX>
+        <locationY>863</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_PDS_Titulaire1_PP</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>EntiteFacturation__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ContratActif__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>ODYSiteID__c</queriedFields>
+        <queriedFields>Site__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Récupération de l&apos;ID du site présent au niveau du contrat actif lié à l&apos;entité de facturation</description>
+        <name>GR_ServiceSouscritSiteIDTitulaire1PM</name>
+        <label>GR Service Souscrit Site ID Titulaire1 PM</label>
+        <locationX>1106</locationX>
+        <locationY>863</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_PDS_TItulaire1_PM</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>EntiteFacturation__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ContratActif__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>ODYSiteID__c</queriedFields>
+        <queriedFields>Site__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Reinit_TECHBypass_to_FALSE</name>
+        <label>Reinit TECHBypass to FALSE</label>
+        <locationX>1898</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>TECH_BypassCreationDossier__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>TECH_BypassCreationDossier__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>1310</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>ByPass_010_AFTER_SAVE_CreationAutoDemandeMAJEF</targetReference>
+        </connector>
+        <filterLogic>1 OR 2 OR  3 OR 4 OR 5 OR 6 OR 7 OR 8 OR 9 OR 10 OR 11 OR 12 OR 13 OR 14 OR 15 OR 16 OR 17 OR 18 OR 19 OR 20 OR 21 OR 22 OR 23 OR 24 OR 25 OR 26 OR 27 OR 28 OR 29</filterLogic>
+        <filters>
+            <field>TelPortable__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TelBureau__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TelFixe__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Mail__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Civilite__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>InscritWeb__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Titulaire1Nom__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Titulaire2Nom__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Titulaire3Nom__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Titulaire4Nom__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Statut_de_l_occupant__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TarificationCMU__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ClientGrandCompte__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>CodeNAF__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>CritereEnvoiCompteClient__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>TypePortail__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SIRET__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ModeContactPriviligie__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>CodeAdresseRAP__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>MatriculeVoieHexavia__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>NomVoie__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>NumeroVoie__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>CodePostal__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>INSEE__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Ville__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Pays__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AdresseComplement__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AdresseComplement2__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>EntiteFacturation__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>DemandeCloseRT</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>DemandeCloseRtIdTitulaire1PM</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>DemandeCloseRTPM</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>DemandeCloseRTTitulaire1</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>NouvelleDemande</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>NouvelleDemandePM</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>NouvelleDemandeTitulaire1</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>NouvelleDemandeTitulaire1PM</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>TaskConsignerRTId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>TaskConsigneRTIDPM</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>TaskConsigneRTIdTitulaire1</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>TaskConsigneRtIdTitulaire1PM</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>TestVR</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

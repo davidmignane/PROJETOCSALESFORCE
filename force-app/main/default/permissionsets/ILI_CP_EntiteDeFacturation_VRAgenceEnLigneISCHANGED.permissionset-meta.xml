@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_EntiteDeFacturationRV001AgenceEnLigneISCHANGED</name>
+    </customPermissions>
+    <description>Bypass for the validation rule AgenceEnLigneISCHANGED</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>ILI_CP_EntiteDeFacturation_VRAgenceEnLigneISCHANGED</label>
+</PermissionSet>

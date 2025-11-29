@@ -1,0 +1,82 @@
+<!--
+  @description       : 
+  @author            : david.diop.ext@suez.com
+  @group             : 
+  @last modified on  : 11-19-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   11-07-2025   david.diop.ext@suez.com   Initial Version
+-->
+<template>
+    <lightning-card>
+    <div  class="cardComp" >
+        <div class="info-box">
+            <lightning-icon icon-name='utility:info' alternative-text='info'  size='small' title='info' class="blue-icon"></lightning-icon>
+            <p>Les fichiers ajoutés ici seront envoyés au client. N’ajoutez pas de documents internes ou confidentiels.</p>
+        </div>
+        <div class="upload-button-container">
+            <!--<lightning-button label="Télécharger un fichier"  variant="brand" onclick={openFileDialog}  disabled={isUploadDisabled}></lightning-button>-->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Chargement" size="small"></lightning-spinner>
+            </template>
+            <button class="slds-button slds-button_brand btn-hover1" onclick={openFileDialog}  disabled={isUploadDisabled} >Télécharger un fichier</button>
+            <input type="file" class="hidden-file-input" onchange={handleFileSelected} />
+        </div>
+        
+
+        <div class="file-list">
+            <!-- Afficher 5 slots fixes: si file.isEmpty est false => fichier, sinon => "emplacement disponible" -->
+            <template for:each={files} for:item="file" for:index="index">
+                <div key={file.id} style="margin-bottom: 10px;">
+                    <template if:false={file.isEmpty}>
+                        <div class="file-item">
+                            <div class="item-name">
+                                <lightning-icon icon-name="utility:file" alternative-text={file.name} size="small" title={file.name}></lightning-icon>
+                                <span onclick={handleOpen}
+                                    data-versionid={file.ContentVersionId}
+                                    data-url={file.mdFileUrl}
+                                    class="file-link">{file.name}.{file.extension}</span>
+                            </div>
+                            <lightning-icon icon-name="utility:delete" alternative-text="delete" 
+                                            size="medium" 
+                                            title="delete" onclick={handleDelete}
+                                            data-id={file.id}
+                                            data-url= {file.mdFileUrl}
+                                            data-index={index}
+                                            class="delete-icon2"
+                                            onmouseover={handleMouseOver}
+                                            onmouseout={handleMouseOut}></lightning-icon>
+                        </div>
+                        <!-- variant={buttonVariant}  style={iconStyle}-->
+                    </template>
+                    <template if:true={file.isEmpty}>
+                        <div class="empty-slot">emplacement disponible</div>
+                    </template>
+                </div>
+            </template>
+        </div>
+        <div class="upload-button-container">
+            <button class="slds-button slds-button_brand btn-full btn-hover" onclick={handleClose} >Fermer</button>
+        </div>
+    <!-- Modal custom -->
+    <template if:true={hasDeleteFile}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!--<header class="slds-modal__header modHeader">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium">Enregistrement des changements</h2>
+                </header>-->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <p class="slds-text-align_center slds-text-heading_small message" >VOULEZ VOUS CONFIRMER LA SUPPRESSION</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_destructive" onclick={handleCancelDelete}>NON</button>
+                    <button class="slds-button slds-button_success" onclick={handleConfirmDelete}>OUI</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    </div>
+    </lightning-card>
+</template>

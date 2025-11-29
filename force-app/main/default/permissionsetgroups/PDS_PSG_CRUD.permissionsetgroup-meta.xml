@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PDS PSG CRUD</label>
+    <permissionSets>PDS_PS_CREATE</permissionSets>
+    <permissionSets>PDS_PS_DELETE</permissionSets>
+    <permissionSets>PDS_PS_EDIT</permissionSets>
+    <permissionSets>PDS_PS_READ</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

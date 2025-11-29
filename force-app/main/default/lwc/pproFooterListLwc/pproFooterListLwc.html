@@ -1,0 +1,13 @@
+<template>
+    <nav>
+        <ul class="navigation-footer">
+           <template for:each={menuItems} for:item="item">
+                <li key={item.id}>
+                    <c-ppro-footer-menu-items-lwc item={item}></c-ppro-footer-menu-items-lwc>
+                </li>
+            </template>
+          
+        </ul>
+
+   </nav>
+</template>

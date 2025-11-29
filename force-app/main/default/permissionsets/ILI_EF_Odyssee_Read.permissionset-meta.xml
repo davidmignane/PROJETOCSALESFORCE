@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customMetadataTypeAccesses>
+        <enabled>true</enabled>
+        <name>SYNC_MDT001_ParametrageSynchro__mdt</name>
+    </customMetadataTypeAccesses>
+    <description>Can open Odyssee view</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>ILI_EF_Odyssee_Read</label>
+</PermissionSet>

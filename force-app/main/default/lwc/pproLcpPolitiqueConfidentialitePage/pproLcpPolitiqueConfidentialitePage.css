@@ -1,0 +1,54 @@
+.container{
+    display: flex;
+    flex-direction: column;
+}
+.bannier{
+    position: relative;
+    width: 100%;
+    padding-bottom: 40px;
+    padding-top: 40px;
+    padding-right: 269px;
+    padding-left: 269px;
+}
+.container-bannier{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 902px;
+    width: 100%;
+    margin: auto;   
+    color: white;
+}
+.welcome{
+    font-weight: 700;
+    font-size: 36px;
+    color: #030F40;
+    line-height: 110%;
+}
+.description{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.Titre{
+    color: #030F40;
+    font-weight: 500;
+    size: 24px;
+    line-height: 100%;
+}
+.titre-content{
+    color: #030F40;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+ul{
+    list-style: disc;
+    padding-left: 24px;
+}
+.ul-tirets{
+    list-style-type: "- ";
+}

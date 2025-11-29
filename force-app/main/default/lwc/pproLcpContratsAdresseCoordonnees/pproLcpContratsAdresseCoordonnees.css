@@ -1,0 +1,319 @@
+/* Backdrop */
+.custom-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+}
+
+/* Modale */
+.custom-modal {
+    position: fixed;
+    top: 20%; /* Toujours visible */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    width: 60vw;
+    max-width: 800px;
+    max-height: 75vh;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* Header */
+.custom-modal-header {
+   /*  background-color: #f4f6f9;
+    border-bottom: 1px solid #e3e6ef; */
+    padding: 60px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 10%;
+   /*  z-index: 2; */
+}
+
+.custom-modal-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #030F40;
+    margin: 0;
+}
+
+/* Croix */
+.custom-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #030F40;
+    margin-left: auto;
+    margin-right: 25px
+}
+
+/* Body scrollable */
+.custom-modal-body {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+/* Footer */
+.custom-modal-footer {
+    background-color: #f4f6f9;
+    border-top: 1px solid #e3e6ef;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+}
+
+/* Boutons */
+.btn-cancel {
+    background: transparent;
+    color: #030F40;
+    border: 1px solid #030F40;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-validate {
+    background: #030F40;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 780px) {
+    .custom-modal {
+        width: 90vw;
+        max-width: none;
+    }
+}
+
+/* Responsive */
+@media (max-height: 780px) {
+    .custom-modal {
+        top:25%;
+        max-height: 65vh;
+    }
+}
+/* Responsive *//* 
+@media (max-width: 780px) {
+    .slds-modal_medium {
+        width: 90vw;
+        max-width: none;
+    }
+} */
+
+/*AJR */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 0 8px;
+}
+.section-title {
+    color: var(--Text-text-base, #030F40);
+    font-family: 'DINPro';
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+.section-action {
+    background: transparent;
+    color: var(--Colors-Neutral-expert-blue, #030F40);
+    font-family: 'DINPro-medium';
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border: 1px solid var(--Colors-Neutral-blue-1, #3D466C);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.section-action:hover {
+    background: var(--Background-bg-base, #F4F8FF);
+}
+.form-container {
+    background: var(--Background-bg-base, #F4F8FF);
+    border-radius: 16px;
+    padding: 30px;
+    margin: 24px 0;
+}
+/* Two-column layout */
+.row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+.column {
+    flex: 1 1 48%;
+    min-width: 260px;
+}
+/* Labels */
+.field-label {
+    display: block;
+    margin: 8px 0 6px;
+    color: #030F40;
+    font-family: 'DINPro';
+    font-size: 16px;
+    font-weight: 400;
+}
+/* Read-only row with divider */
+.read-row {
+    padding: 10px 0 14px;
+    border-bottom: 1px solid #E3E6EF;
+    color: #030F40;
+    font-family: 'DINPro-bold';
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+/* Editable state */
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #CCC;
+    background: transparent;
+}
+
+.input-wrapper input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 8px 0 16px;
+    background: transparent;
+    color: var(--Colors-grayscale-gray-800, #343A40);
+    font-family: 'DINPro';
+    font-size: 16px;
+}
+
+.input-wrapper button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-left: 8px;
+    padding: 4px;
+    padding-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    width: 48px;
+}
+.input-edit {
+    display: flex;
+    align-items: center;
+}
+.input-edit-field {
+   flex: 1;
+    padding: 12px 12px 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 1);
+    outline: none;
+    background: #FFF;
+    font-family: 'DINPro';
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
+    outline: none;
+}
+ .input-edit-field:focus {
+    border: 1px solid rgba(61, 70, 108, 1);
+} 
+
+.input-edit-field:not(:focus) {
+    border: 2px solid rgba(255, 255, 255, 1); /* Bordure quand le champ n'a PAS le focus */
+}
+
+.error-input {
+    flex: 1;
+    padding: 12px 12px 12px 16px;
+    border-radius: 4px;
+    border: 1.5px solid #c23934;
+    background: #FFF;
+    color: var(--Colors-Neutral-expert-blue, #030F40);
+    font-family: 'DINPro-medium';
+    font-size: 16px;
+    font-weight: 500;
+}
+.error-text {
+    color: #c23934;
+    font-size: 12px;
+    margin-top: 4px;
+}
+/* Buttons – reuse your responsive behavior (stacked but not stretched) */
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+.btn-cancel {
+    background: transparent;
+    color: var(--Colors-Neutral-expert-blue, #030F40);
+    font-family: 'DINPro-medium';
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 4px;
+    border: 1px solid var(--Colors-Neutral-expert-blue, #030F40);
+    cursor: pointer;
+}
+
+.btn-validate {
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    color: #FFF;
+    font-family: 'DINPro-medium';
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 4px;
+    background: var(--Colors-Neutral-expert-blue, #030F40);
+}/* 
+.slds-modal__content {
+  flex-grow: 1;
+  overflow-y: auto;
+} *//* 
+@media (max-width: 780px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .section-action {
+    align-self: flex-start;
+    width: auto;
+  }
+} */
+/* Keep button size when stacked */
+@media (max-width: 780px) {
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+    }
+    .button-group button {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: 100%;
+    }
+    .btn-validate {
+        order: -1;
+    }
+}

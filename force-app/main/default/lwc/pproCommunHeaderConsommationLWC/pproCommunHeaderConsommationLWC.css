@@ -1,0 +1,240 @@
+@font-face {
+    font-family: 'DinPro';
+    src: url('/resource/dinProFont/DINPro/DINPro.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-black';
+    src: url('/resource/dinProFont/DINPro/DINPro_Black.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-bold';
+    src: url('/resource/dinProFont/DINPro/DINPro_Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'DinPro-light';
+    src: url('/resource/dinProFont/DINPro/DINPro_Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-medium';
+    src: url('/resource/dinProFont/DINPro/DINPro_Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+.hero {
+  width: 1440px;
+  height: 170px;
+  background: #030F40;
+  flex: none;
+  order: 2;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 24px;
+  position: absolute;
+  width: 282px;
+  height: 42px;
+  left: 90px;
+  top: 40px;
+}
+.title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 16px;
+  width: 463px;
+  height: 42px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.facturation {
+  width: 240px;
+  height: 42px;
+  font-family: 'DinPro-black';
+  font-style: normal;
+  font-weight: 900;
+  font-size: 38px;
+  line-height: 110%;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+
+
+.siteName {
+  width: auto;
+  /*height: 22px;*/
+  font-family: 'DinPro-medium';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 110%;
+  color: #FFFFFF;
+  flex: auto;
+  order: 2;
+  flex-grow: 0;
+}
+/* modif */
+.container{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+}
+.bannier{
+  position: relative;
+  width: 100%;
+  /*max-width: 1440px;*/
+  }
+.container-bannier{
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 40px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+.separator{
+  width: 1px;
+  height: 42px;
+  background: #ABAFBF;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+.titre{
+    font-family: "DinPro-black";
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 110.00000000000001%;
+    color: rgba(255, 255, 255, 1);
+    padding-left: 5.625rem;
+    text-transform: uppercase;
+}
+.smallContainer{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 40px;
+    padding-right: 90px;
+    padding-bottom: 40px;
+    padding-left: 90px;
+    gap: 32px;
+    max-width: 1440px;
+
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 1);
+  border-radius: 8px;
+  max-width: 1440px;
+  justify-content: space-between;
+}
+
+.site-label {
+  font-weight: 500;
+  font-family: "DinPro-medium";
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: -1px;
+  color: rgba(3, 15, 64, 1);
+;
+}
+
+.search-box {
+  position: relative;
+  flex-grow: 1;
+  max-width: 560px;
+  width: 100%;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.5rem 2.5rem 0.5rem 1rem;
+  border: 1px solid  rgba(213, 214, 222, 1);
+  border-radius: 4px;
+  font-size: 16px;
+  background: rgba(244, 248, 255, 1);
+
+}
+
+.search-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #888;
+}
+
+
+/*mobile*/
+@media(max-width: 768px) {
+  .container-bannier{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 1440px;
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    padding-top: 40px;
+    padding-left: 16px;
+    padding-right: 16px;
+    align-items: baseline;
+  }
+  .bannier{
+    position: relative;
+    width: 100%;
+    height: 185px;
+  }
+.titre{
+    font-family: "DinPro-black";
+    font-size: 30px;
+    letter-spacing: -2px;
+    line-height: 110.00000000000001%;
+    padding-left: 0px;
+  }
+.siteName {
+    height: 20px;
+    font-weight: 500;
+    font-size: 20px;
+  }
+  .separator{
+    width: 32px;
+    height: 1px;
+  }
+}

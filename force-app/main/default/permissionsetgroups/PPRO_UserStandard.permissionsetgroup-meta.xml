@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>all iLiade users can read PPRO field</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PPRO_UserStandard</label>
+    <permissionSets>ILI_MDT_SYNC_MDT001_ParametrageSynchro</permissionSets>
+    <permissionSets>PPRO_ClassAccess</permissionSets>
+    <permissionSets>PPRO_Contact_Edit</permissionSets>
+    <permissionSets>PPRO_Contact_MktWebField_Edit</permissionSets>
+    <permissionSets>PPRO_EntiteFacturation_Edit_BckOffice</permissionSets>
+    <permissionSets>PPRO_EntiteFacturation_Read_BckOffice</permissionSets>
+    <permissionSets>PPRO_PS_Standard</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

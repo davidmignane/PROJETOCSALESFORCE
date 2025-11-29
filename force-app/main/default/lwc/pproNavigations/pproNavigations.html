@@ -1,0 +1,14 @@
+<template>
+  <div class="wrapper">
+    <template lwc:if={showAuthNavigation}>
+    <header class="nav">
+      <c-ppro-lcp-navigation-menu menu-name={menuNameAuth}></c-ppro-lcp-navigation-menu>
+    </header>
+    </template>
+    <template lwc:else>
+    <main class="content">
+      <c-ppro-navigation-un-auth></c-ppro-navigation-un-auth>
+    </main>
+    </template>
+  </div>
+</template>

@@ -1,0 +1,110 @@
+<template>
+    <div class="page-content">
+        <template if:true={isLoading}>
+            <div class="spinner-container">
+                <lightning-spinner alternative-text="Chargement..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template if:false={isLoading}>
+            <div class="tab-header">
+                <div class="tabs">
+                    <template if:true={showComponent}>
+                        <button class={tabClassSuivi} onclick={selectSuivi}>
+                            {titleBloc1}
+                        </button>
+                    </template>
+                    <button class={tabClassHistorique} onclick={selectHistorique}>
+                        {titleBloc2}
+                    </button>
+                </div>
+                <template if:true={isHistorique}>
+                    <template if:false={noData}>
+                        <lightning-button label="Exporter mes données" icon-name="utility:download"
+                            onclick={handleDownload} class="export-button">
+                        </lightning-button>
+                    </template>
+                </template>
+            </div>
+            <div class="tab-content">
+                <!-- Onglet Suivi -->
+                <template if:true={isSuivi}>
+                    <div class="iframe-container">
+                        <iframe src={smartCoachHtmlUrl} class="smartcoach" onload={handleIframeLoad} title="SmartCoach">
+                        </iframe>
+                    </div>
+                </template>
+
+                <!-- Onglet Historique -->
+                <template if:true={isHistorique}>
+                    <!--    <template if:true={isLoading}>
+                    <div class="spinner-container">
+                        <lightning-spinner alternative-text="Chargement..." size="medium"></lightning-spinner>
+                    </div>
+                </template> -->
+
+                        <template if:true={noData}>
+                            <div class='noDataClass'>
+                                <c-ppro-lcp-msg-error-p-d-s class="noDataClass"></c-ppro-lcp-msg-error-p-d-s>
+                            </div>
+                        </template>
+                        <template if:false={noData}>
+                            <!--   <lightning-button label="Exporter mes données" icon-name="utility:download" onclick={handleDownload}
+                        class="export-button">
+                    </lightning-button> -->
+                            <div class="table-container">
+                                <table>
+                                    <thead class="header">
+                                        <tr>
+                                            <th class="resizable  thClassPds">
+                                                <span class="titleHeader titleCol1">{titleCol1}</span>
+                                                <span class="sort-arrow" data-field="horodateReleve"
+                                                    onclick={sortByField}>↓</span>
+                                                <div class="resize-handle" onmousedown={handleResize}></div>
+                                            </th>
+                                            <th class="resizable thClassPds ">
+                                                <span class="titleHeader titleCol2">{titleCol2}</span>
+                                                <span class="sort-arrow" data-field="sourceReleve"
+                                                    onclick={sortByField}>↓</span>
+                                                <div class="resize-handle" onmousedown={handleResize}></div>
+                                            </th>
+
+                                            <th class="resizable thClassPds ">
+                                                <span class="titleHeader titleCol3">{titleCol3}</span>
+                                                <span class="sort-arrow" data-field="index"
+                                                    onclick={sortByField}>↓</span>
+                                                <div class="resize-handle" onmousedown={handleResize}></div>
+                                            </th>
+                                            <th class="thClassPds">
+                                                <span class="titleHeader titleCol4">{titleCol4}</span>
+                                                <span class="sort-arrow" data-field="consommation"
+                                                    onclick={sortByField}>↓</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="tableau">
+                                        <template for:each={paginatedObjectList} for:item="obj">
+                                            <tr key={obj.idCompteur} class={obj.rowClass}>
+                                                <td class='tdClassPds  tdClassCol1'>{obj.horodateReleve}</td>
+                                                <td class='tdClassPds  tdClassCol2'>{obj.sourceReleve}</td>
+                                                <td class='tdClassPds  tdClassCol3'>{obj.index}</td>
+                                                <td class='tdClassPds  tdClassCol4'>{obj.consommation} m³</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="paginationPDS">
+                                <span class={prevArrowClass} onclick={prevPage}>
+                                    <img src={arrowLeft} class="arrow-icon" />
+                                </span>
+                                <span class="page-info">{currentPage}/{totalPages}</span>
+                                <span class={nextArrowClass} onclick={nextPage}>
+                                    <img src={arrowRight} class="arrow-icon" />
+                                </span>
+                            </div>
+                        </template>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>ers_DatatableController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>ers_DatatableControllerTest</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description>Can read Payment from account</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>ILI_Account_Payment_Read</label>
+</PermissionSet>

@@ -1,0 +1,97 @@
+<!--
+  @description       : 
+  @author            : amal.jridi.ext@suez.com
+  @group             : 
+  @last modified on  : 02-10-2025
+  @last modified by  : Amal Jridi
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   02-10-2025   amal.jridi.ext@suez.com   Initial Version
+-->
+<template>
+  <div class="container">
+    <div class="bannier" style={backgroundStyle}>
+      <div class="container-bannierMain">
+        <div class="container-bannier">
+          <h1 class="title">{pageName}</h1>
+          <img src={SeparateurHeader} alt="Séparateur" class="separator" />
+          <div class="siteName">{efName}</div>
+        </div>
+        <div class="cards">
+          <div class="key-figures">
+            <div class="key-figure">
+              <div class="titleBloc1">{titleBloc1}</div>
+              <div class="valueBloc1">{valueBloc1}</div> 
+            </div> <!-- Key fig-->
+            <div class="key-figure">
+              <div class="titleBloc1">{titleBloc2}</div>
+              <div class="valueBloc1">{valueBloc2}</div>
+            </div><!-- Key fig-->
+          </div> <!-- Key figs-->
+          <div class="details">
+              <div class="bloc-detail">
+                    <div class="details-title">
+                        <div class="titleBloc3">{titleBloc3}</div>
+                        <template if:true={showStatus}>
+                          <div class="frame-48">{status}</div>
+                        </template>
+                    </div>
+                    <div class="details-data">
+                        <template if:true={showConsoDetails}>
+                              <div class="item">
+                                  <div class="itemTitle">Mode de rélève :</div>
+                                  <div class="itemValue">{ModeReleve}</div>
+                              </div>
+                              <div class="item">
+                                  <div class="itemTitle">Matricule compteur :</div>
+                                  <div class="itemValue">{Matricule}</div>
+                              </div>
+                              <div class="item">
+                                  <div class="itemTitle">Emplacement :</div>
+                                  <div class="itemValue">{Emplacement}</div>
+                              </div>
+                              <div class="item">
+                                  <div class="itemTitle">Fluide :</div>
+                                  <div class="itemValue">{Fluide}</div>
+                              </div>
+                              <div class="item">
+                                  <div class="itemTitle">Diamètre :</div>
+                                  <div class="itemValue">{diametre}</div>
+                              </div>
+                        </template>
+                        <template if:false={showConsoDetails}>
+                              <div class="item">
+                                <div class="itemTitle">Référence contrat :</div>
+                                <div class="itemValue">{refContrat}</div>
+                              </div><!-- item-->
+                              <div class="item">
+                                <div class="itemTitle">Matricule compteur :</div>
+                                <div class="itemValue">{matricule}</div>
+                              </div><!-- item-->
+                              <div class="item">
+                                  <div class="itemValueSite">{siteName}</div>
+                              </div>
+                        </template>
+                        
+                    </div>
+              </div>
+               <template if:false={showConsoDetails}>
+                  <div class="bloc-action cta">
+                        <div class="button" onclick={handleVoirDetails}>
+                        <div class="button-text">Voir le détail</div>
+                      </div>
+                      <!--  <template if:true={showExtraButtons}> -->
+                      <div class="button-text-icon" onclick={handlePasserPrelevement}>
+                        <div class="button-text-icon-text">Passer au prélèvement automatique</div>
+                            <div class="button-text-icon-arrow"> &rarr; </div>
+                      </div> 
+                   <!--  </template> -->
+                  </div>
+                  
+                </template>
+         </div>
+    </div>
+      </div>
+  </div>
+  </div>
+</template>

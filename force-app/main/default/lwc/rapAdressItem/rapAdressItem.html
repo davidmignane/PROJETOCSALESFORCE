@@ -1,0 +1,20 @@
+<!--
+  @description       : 
+  @author            : Khalidou I. Sow BA
+  @group             : 
+  @last modified on  : 02-08-2023
+  @last modified by  : Khalidou I. Sow BA
+  Modifications Log
+  Ver   Date         Author               Modification
+  1.0   02-08-2023   Khalidou I. Sow BA   Initial Version
+-->
+<template>
+    <li onclick={setSelected} role="presentation" class="slds-listbox__item">
+        <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" role="option">
+            <span class="slds-media__figure slds-listbox__option-icon"></span>
+            <span class="slds-media__body">
+                <span class="slds-truncate selected" title={displayedData}>{displayedData}</span>
+            </span>
+        </div>
+    </li>
+</template>

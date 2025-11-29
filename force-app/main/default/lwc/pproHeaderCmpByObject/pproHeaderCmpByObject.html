@@ -1,0 +1,23 @@
+<!--
+  @description       : 
+  @author            :amal.jridi.ext@suez.com
+  @group             : 
+  @last modified on  : 01-10-2025
+  @last modified by  : Amal Jridi
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   01-10-2025   Amal Jridi                Initial Version
+-->
+<template>
+  <div class="container">
+    <div class="bannier" style={backgroundStyle}>
+      <div class="container-bannier">
+        <h1 class="titre">{pageName}</h1>
+         <template if:true={showSiteName}>
+            <img src={SeparateurHeaderConsommation} alt="Séparateur" class="separator"/>
+            <div class="siteName">{siteName}</div>
+          </template>
+      </div>
+    </div>
+  </div>
+</template>

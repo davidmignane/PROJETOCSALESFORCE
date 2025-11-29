@@ -1,0 +1,50 @@
+<!--
+   @description       : 
+   @author            : Aymen MTIR
+   @group             : 
+   @last modified on  : 10-13-2025
+   @last modified by  : Aymen MTIR
+   -->
+<template>
+   <template if:false={modalOpen}>
+      <div class="cm-theme"></div>
+      <button 
+         class="section-action"
+         onclick={openModal}>
+      + {label.ppro_CM_Btn_ManageContracts}
+      </button>
+   </template>
+   <!-- Modal -->
+   <template if:true={modalOpen}>
+      <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading" class="slds-modal slds-fade-in-open modal" onkeydown={handleKeydown}>
+            
+        <div class="slds-modal__container">
+            <!-- <header class="slds-modal__header"> -->
+                <!-- Croix en haut à droite -->
+                <lightning-button-icon
+                    class="slds-modal__close"
+                    style="background-color: transparent; border: none; box-shadow: none; padding-top:60px; transform: translateY(15px); "
+                    icon-name="utility:close"
+                    variant="bare-inverse"
+                    alternative-text="Fermer"
+                    title="Fermer"
+                    onclick={closeModal}
+                ></lightning-button-icon>
+            <!-- </header> -->
+             <lightning-flow flow-api-name="PPRO_SCREENFLOW_RequestAttachment"></lightning-flow>
+
+            <!-- <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"  onclick={closeModal}>
+               <lightning-icon
+                  icon-name="utility:close"
+                  size="medium"
+                  alternative-text="Indicates close"
+                  styme="'margin-top: 130px; margin-left: -50px;"
+               >
+               </lightning-icon>
+               <span class="slds-assistive-text">{label.ppro_CM_Btn_Close}</span>
+            </button> -->
+         </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+   </template>
+</template>

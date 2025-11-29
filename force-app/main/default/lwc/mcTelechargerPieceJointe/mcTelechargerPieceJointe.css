@@ -1,0 +1,134 @@
+.cardComp{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+.info-box {
+    display: flex;
+    /*align-items: center;*/
+    background-color: #f4f6f9;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 20px;
+    width: 90%;
+}
+
+.file-list {
+    margin: 10px 0;
+    width: 90%;
+}
+.item-name{
+    display: flex;
+    gap: 10px;;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #e8f0fe;
+    padding: 8px;
+    /*margin-bottom: 5px;*/
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid #f3f3f3;
+}
+.message{
+    font-weight: 700;
+}
+.file-item:hover {
+    background-color: #90d0fe;
+    cursor: pointer;
+}
+.blue-icon{
+    --slds-c-icon-color-foreground-default:#2376cc;
+}
+.delete-icon{
+    /*cursor: pointer;*/
+}
+/* Survol icône delete: passer en rouge */
+.delete-icon2:hover{
+    --slds-c-icon-color-foreground-default:red;
+}
+/* Lever d'éventuelles contraintes internes */
+:host .slds-modal__content {
+    max-width: none;
+}
+
+/* Option: contrôle via design token (si supporté par l'hôte) */
+:host {
+    --sds-c-modal-sizing-width: 80rem;
+}
+.btn-hover:hover{
+    background-color: #2376cc;
+}
+
+.file-link{
+    font-size: 15px;
+    font-weight: 500;
+}
+.empty-slot {
+    background-color: #f4f6f9;
+    padding: 8px;
+    /*margin-bottom: 5px;*/
+    border-radius: 4px;
+    color: #999;
+    text-align: center;
+    font-size: 15px;
+    font-style: italic;
+}
+.upload-button-container{
+    display: flex;
+    justify-content: center;
+    font-size: 23px;
+    height: 50px;
+}
+.btn-full{
+    width: 100%;
+}
+
+
+.hidden-file-input {
+    display: none;
+}
+.modHeader{
+    /*background-color: #999;*/
+}
+.slds-modal__header .slds-modal__close{
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+  .cardComp{
+    max-width: 768px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .upload-button-container{
+    display: flex;
+    justify-content: center;
+    font-size: 15px;
+}
+.info-box {
+    display: flex;
+    background-color: #f4f6f9;
+    gap: 5px;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-size: 15px;
+    width: 90%;
+}
+.empty-slot {
+    font-size: 12px;
+}
+.file-link{
+    font-size: 13px;
+    font-weight: 500;
+}
+}

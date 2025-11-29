@@ -1,0 +1,333 @@
+/* Table container */
+.custom-table {
+    /*width: 100%;*/
+    border-collapse: collapse;
+    font-family:'DinPro' ;
+    max-width: 1440px;
+}
+.table-container{
+  display: flex;
+  justify-content:center;
+  font-family:'DinPro' ;
+ 
+}
+
+/* Header row */
+/*
+.custom-table th {
+    background-color: #f0f0f0;
+    color: #003366;
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid #ccc;
+    cursor: pointer;
+}
+*/
+/* Table cells */
+/*
+.custom-table td {
+    padding: 12px;
+    color: #003366;
+    border-bottom: 1px solid #e0e0e0;
+}*/
+
+/* Alternating row colors */
+.row-white {
+    background-color: #ffffff;
+}
+
+.row-gray {
+    background-color:#F4F8FF;
+}
+
+/* Status badges */
+/*
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+    min-width: 70px;
+}
+*/
+.status-actif {
+    background-color: #C0F1CC;
+    color: #030F40;
+}
+
+.status-inactif {
+    background-color: #F5C4CC;
+    color: #030F40
+ ;
+}
+
+/* Select action */
+/*
+.select-action {
+    color: #0070d2;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+.select-action:hover {
+    text-decoration: underline;
+}*/
+
+/* Pagination 
+.pagination {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.arrow {
+    font-size: 1.2rem;
+    color: #0070d2;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.page-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ccc;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.page-dot.active {
+    background-color: #0070d2;
+}
+*/
+/* Appliquer à tous les headers */
+/*.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'DinPro';
+}*/
+/*
+@font-face {
+    font-family: 'DinProMedium';
+    src: url('/resource/dinProFont/DINPro/DINPro_Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}*/
+
+.custom-table th {
+    font-family:  DIN Pro;
+    position: relative;
+  /*  background-color: #f0f0f0;*/
+    padding: 12px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
+    color: #030F40;
+    border-bottom: 2px solid #ccc;
+   /* width: 113px;*/
+    height: 18px;
+    transition: width 0.2s ease-in-out;
+
+}
+
+/* Barre visible pour redimensionner */
+.resize-handle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background-color: #0070d2;
+    cursor: ew-resize;
+    z-index: 2;
+}
+
+/* Table cells */
+/*
+.custom-table td {
+    padding: 12px;
+    color: #003366;
+    border-bottom: 1px solid #e0e0e0;
+    font-family: DIN Pro;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    leading-trim: NONE;
+    line-height: 150%;
+    letter-spacing: 0%;
+
+}*/
+
+.tdClass {
+  
+/* Info */
+width: 340px;
+height: 24px;
+/* body2 */
+font-family: 'DIN Pro';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 150%;
+/* identical to box height, or 24px */
+color: #343A40;
+/* Inside auto layout */
+flex: none;
+order: 2;
+flex-grow: 0;
+}
+/*
+To do identifier la taille
+*/
+
+/* Alternating row colors 
+.row-white {
+    background-color: #ffffff;
+}*/
+/*
+.row-gray {
+    background-color: #f9f9f9;
+}*/
+
+/* Status badges */
+.status-badge {
+    padding: 4px 12px 6px 12px;
+    border-radius: 24px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-block;
+    text-align: center;
+    min-width: 70px;
+}
+/*
+.status-actif {
+    background-color: #28a745;
+    color: #ffffff;
+}
+
+.status-inactif {
+    background-color: #dc3545;
+    color: #ffffff;
+}*/
+
+/* Select action */
+.select-action {
+   /* color: #0070d2;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;*/
+
+    /* En savoir plus */
+
+width: 92px;
+height: 21px;
+font-family: 'DIN Pro';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 21px;
+color: #030F40;
+flex: none;
+order: 0;
+flex-grow: 0;
+
+}
+
+
+.select-action:hover {
+    text-decoration: underline;
+}
+
+/* Pagination */
+.pagination {
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.arrow {
+    font-size: 1.2rem;
+    color: #0070d2;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.page-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ccc;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.page-dot.active {
+    background-color: #0070d2;
+}
+/*AJR font */
+@font-face {
+    font-family: 'DIN Pro';
+    src: url('/resource/dinProFont/DINPro/DINPro.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+.thClass{
+width: 113px;
+height: 18px;
+font-family: 'DinPro';
+font-style: normal;
+font-weight: 500;
+font-size: 14px;
+line-height: 18px;
+color: #030F40;
+flex: none;
+order: 0;
+flex-grow: 0;
+
+}
+
+
+/*Responsive*/
+@media screen and (max-width: 768px) {
+    .custom-table th,
+    .custom-table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .tdClass {
+        font-size: 14px;
+    }
+
+    .select-action {
+        font-size: 14px;
+    }
+}
+
+
+.resize-handle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    background-color: #0070d2; /* Couleur bleue Salesforce */
+    cursor: ew-resize;
+    z-index: 10;
+    border-left: 1px solid #005fb2; /* Pour accentuer la séparation */
+}
+
+.resizable {
+    position: relative;
+}

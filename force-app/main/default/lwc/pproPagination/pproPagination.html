@@ -1,0 +1,13 @@
+<template>
+    <div class="pagination">
+        <span class={prevArrowClass} onclick={handlePrev}>
+            <img src={arrowLeft} class="arrow-icon" />
+        </span>
+
+        <span class="page-info">{currentPage} / {totalPages}</span>
+
+        <span class={nextArrowClass} onclick={handleNext}>
+            <img src={arrowRight} class="arrow-icon" />
+        </span>
+    </div>
+</template>

@@ -1,0 +1,73 @@
+<!--
+  @description       : 
+  @author            : david.diop.ext@suez.com
+  @group             : 
+  @last modified on  : 09-19-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   09-16-2025   david.diop.ext@suez.com   Initial Version
+-->
+<template>
+  <div class="container">
+    <div class="bannier" style={backgroundStyle}>
+      <div class="container-bannierMain">
+        <div class="container-bannier">
+            <h1 class="titre">Facturation</h1>
+            <img src={SeparateurHeaderConsommation} alt="Séparateur" class="separator"/>
+            <div class="accountName">{accountName}</div>
+        </div>
+      <div class="cards">
+          <div class="key-figures">
+            <div class="key-figure">
+              <div class="reste-a-payer-ttc">Reste à payer TTC</div>
+              <div class="amount">{solde} €</div>
+            </div> <!-- Key fig-->
+            <div class="key-figure">
+              <div class="reste-a-payer-ttc">Prochaine facture</div>
+              <div class="amount">{dateprochaine}</div>
+            </div><!-- Key fig-->
+          </div> <!-- Key figs-->
+
+          <div class="details">
+            <div class="details-content">
+              <div class="details-title">
+                <div class="mon-contrat">Mon contrat</div>
+                <template if:true={showStatus}>
+                  <div class="frame-48">
+                    <div class="info">{status}</div>
+                  </div>
+                </template>
+              </div><!-- title-->
+              <div class="details-data">
+                <div class="item">
+                  <div class="reference-contrat">Référence contrat :</div>
+                  <div class="reference-number">{refContrat}</div>
+                </div><!-- item-->
+                <div class="item">
+                  <div class="matricule-compteur">Matricule compteur :</div>
+                  <div class="matricule-number">{matricule}</div>
+                </div><!-- item-->
+                <div class="item">
+                  <div class="address">{siteName}</div>
+                </div>
+              </div><!-- data-->
+
+            </div><!-- details content-->
+            <div class="cta">
+              <div class="button" onclick={handleVoirDetails}>
+                <div class="button-text">Voir le détail</div>
+                <!--div class="button"></div-->
+              </div>
+              <div class="button-text-icon" onclick={handlePasserPrelevement}>
+                <div class="button-text-icon-text">Passer au prélèvement automatique</div>
+                <div class="button-text-icon-arrow"> &rarr;
+                </div>
+              </div>
+            </div><!-- cta-->
+          </div> <!-- details-->
+        </div> <!-- cards-->
+      </div>
+    </div>
+  </div>
+</template>

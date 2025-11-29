@@ -1,0 +1,46 @@
+<template>
+    <div class="page">
+     <div class="headerTopBar" id="headerTopBar">
+            <header class="topbar" id="topbar">
+                <div class="left-section">
+                    <img src={LogoSuez} alt="Logo Suez" class="logo-Suez" onclick={handleNavigation} data-id="logo-header"/>
+                    <img src={IframeBarHeader} alt="Logo Suez"  />
+                    <span class="subtitle">Entreprises & Administrations </span>
+                </div>
+                <template if:true={showbtn}>
+                    <div class="right-section">
+                        <a href={lien_particuliers} class="link">Particuliers <img src={IconArraw}  class="iconArraw"/>
+                            <!--<lightning-icon icon-name='utility:forward_up'  size="xx-small" class="slds-m-left_small slds-icon-text-default"  alternative-text="Toggle"></lightning-icon>-->
+                        </a>
+                        <!--forward_up-->
+                        <button class="espace-client-button" 
+                        onclick={handleBackToLogin}>   
+                            <img src={pictoUser}  class="iconUser" /> Espace client
+                        </button>
+                    </div>
+                    <div class="right-section-replace">
+                        <template if:false={iconMenuReplaceCross}>
+                            <img src={IconburgerMenu} alt="Icône Data Transfer" data-id="1"  onclick={handleToggleMenu} class="iconMenuReplace" />
+                            <!--<lightning-icon icon-name='utility:rows' data-id="1" size="small" class="slds-m-left_small iconMenuReplace" onclick={handleToggleMenu} alternative-text="Toggle"></lightning-icon>-->
+                        </template>
+                        <template if:true={iconMenuReplaceCross}>
+                            <img src={IconCrossMenu} alt="Icône Data Transfer" data-id="2"  onclick={handleToggleMenu} class="iconMenuReplaceCross" />
+                        </template>
+                    </div>
+                </template>
+                
+            </header>
+        </div>
+         <template if:true={iconMenuReplaceCross}>
+                <div class="right-sectionReplace">
+                    <a href={lien_particuliers} class="link">Particuliers <img src={IconArraw}  class="iconArraw"/>
+                        <!--<lightning-icon icon-name='utility:forward_up'  size="xx-small" class="slds-m-left_small slds-icon-text-default"  alternative-text="Toggle"></lightning-icon>-->
+                    </a>
+                    <!--forward_up-->
+                 <!--    <button class="espace-client-button">
+                        <img src={pictoUser}  class="iconUser"/> Espace client
+                    </button> -->
+                </div>
+        </template>
+     </div>
+</template>

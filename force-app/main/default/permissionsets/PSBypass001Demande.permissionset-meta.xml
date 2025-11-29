@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_DemandeRV000CaseOwnerNonModifiable</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_DemandeRV001CommunicationSortanteNonRenseigne</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_DemandeRV002DemandeCloseNonModifiable</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_DemandeRV003FiedDependencies</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_DemandeRV004SousTypeNonModifiableAbonne</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_DemandeRV005StatutNonModifiable</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_DemandeRV006Ss_TypeObligatoireSi_S_TypeEgaleINF</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_DemandeRV007SsTypeDiffInf_PasDeSousSousType</name>
+    </customPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS Bypass 001 Demande</label>
+</PermissionSet>

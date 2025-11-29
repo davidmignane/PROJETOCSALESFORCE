@@ -1,0 +1,32 @@
+<template>
+    <template if:true={showCommunFacturationHeader}>
+        <c-ppro-commun-header-facturation-l-w-c >
+        </c-ppro-commun-header-facturation-l-w-c>
+    </template>
+    <template if:true={showFactureDetails}>
+        <c-ppro-header-factures-details-l-w-c asset-id={selectedAssetId}>
+        </c-ppro-header-factures-details-l-w-c>
+
+         <lightning-flow 
+                flow-api-name="PPRO_SCREENFLOW_Factures_ListByEF" 
+                flow-input-variables={flowInputVariables} 
+                record-id={recordId}
+                onstatuschange={handleStatusChange}>
+            </lightning-flow>
+    </template>
+   <template if:true={showAssetList}>
+    <c-ppro-data-table
+    onselection={handleSelection}    
+    show-facture-details={showFactureDetails}
+    show-asset-list={showAssetList}>
+    </c-ppro-data-table>
+</template>
+
+  <!--   <template if:true={isMultiEF}>
+        <c-handle-facturation assets={assets} type-ef={typeEF}></c-handle-facturation>
+    </template>
+
+    <template if:true={isMonoEF}>
+        <c-handle-mono-facturation assets={assets} type-ef={typeEF}></c-handle-mono-facturation>
+    </template> -->
+</template>

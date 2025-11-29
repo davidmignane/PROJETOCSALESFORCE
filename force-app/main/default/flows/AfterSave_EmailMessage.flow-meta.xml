@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>DC01_CaseCreation</name>
+        <label>DC01 : Case creation</label>
+        <locationX>644</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>DC1_StatutDemande</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NewCaseOui</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>0</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Parent.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Nouvelle</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>valoriser_commentaire_Interne</targetReference>
+            </connector>
+            <label>New Case = OUI</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DC1_StatutDemande</name>
+        <label>DC1: Statut Demande</label>
+        <locationX>1238</locationX>
+        <locationY>539</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>NonFermee</name>
+            <conditionLogic>(1 AND 2 AND 3 AND 4) AND (((5 OR 6 OR 7 OR 8) AND 9) OR ((10 OR 11) AND 9))</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Clôturée traitée avec contact sortant</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Parent.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Clôturée Traitée sans contact sortant</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Parent.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Annulée</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Parent.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Clôturée Traitée Restituée</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.EmailRoutingAddress.PersonalName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Relation Usager Assainissement de la région mulhousienne</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.EmailRoutingAddress.PersonalName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Entreprises Nationales</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.EmailRoutingAddress.PersonalName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Grand Compte</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.EmailRoutingAddress.PersonalName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CD92</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Parent.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Nouvelle</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>0</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>1</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DC2_ReponseMail</targetReference>
+            </connector>
+            <label>Non Fermée</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>vérifie le mail est nouveau (0) ou juste lu (1). 
+Si ce n&apos;est pas le cas on décoche le champ qui permet d&apos;identifier si il la demande a été traité en répondant au mail initial.</description>
+        <name>DC2_ReponseMail</name>
+        <label>DC2_ReponseMail</label>
+        <locationX>842</locationX>
+        <locationY>647</locationY>
+        <defaultConnector>
+            <targetReference>UR2_DecocheChampTech</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Oui</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>0</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>1</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DC3_RTDemande</targetReference>
+            </connector>
+            <label>Oui</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DC3_RTDemande</name>
+        <label>DC3: RT Demande</label>
+        <locationX>578</locationX>
+        <locationY>755</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>EAU</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.RecordType_Name__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Demande</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR4_ChampDemandeEAU</targetReference>
+            </connector>
+            <label>EAU</label>
+        </rules>
+        <rules>
+            <name>ASN</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Parent.RecordType_Name__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Demande_Assainissement</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR3_ChampDemandeAsn</targetReference>
+            </connector>
+            <label>ASN</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DSC_VerificationByPass</name>
+        <label>DSC_VerificationByPass</label>
+        <locationX>215</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>DC01_CaseCreation</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>NonByPass</defaultConnectorLabel>
+        <rules>
+            <name>ByPass</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.CP_Demande_Bypass_Flow</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>ByPass</label>
+        </rules>
+    </decisions>
+    <description>Demande maj au statut &quot;en cours de traitement&quot; + Demandes fermées non prises en compte + UR Asn
+20/03/24 - ME - DC1 statut clos de la demande - 357294
+23/03/24 - KB - US 358385 Revoir les règles de déclenchement du flow pour que celui-ci ne se déclenche pas lors de l&apos;email2Case
+22/05/24 - ME - Correctif DC1 -&gt; décoche checkbox suite à une réponse du conseiller + ajout DC01
+27/05/2024 - SBH - 359677 - Modification de premier decision recordtype demande assainissement et l&apos;ajouté dans la decision DC1
+05/06/2024 - KB - US362230 - Généralisation du fonctionnement aux demandes EAU v4 correction EAU  passage statut attente collab
+18/06/2024 - KB - Résolution bug  changement de statut du case à la lecture du mail BUG Bug 363099: Le statut de la demande passe au statut &quot;en attente info collaborateur&quot;
+10/09/2024 - KB - Identifier case clos sur lequel réception nouveau mail
+12/11/2024 - DD - 366743 - Création d&apos;un champ &quot;Email client&quot;
+23/03/2025 - ATA - 379494 - Suppression de la valorisation du champ Commentaire interne</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>TextBodyFormule</name>
+        <dataType>String</dataType>
+        <expression>IF(LEN({!$Record.TextBody})&gt;32000,LEFT({!$Record.TextBody},32000),{!$Record.TextBody})</expression>
+    </formulas>
+    <interviewLabel>AfterSave_EmailMessage {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CUST_TRIG023_AIU_EmailMessage</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Une fois que le mail est lu ou qu&apos;il y a eu une réponse, le champ technique est décoché.</description>
+        <name>UR2_DecocheChampTech</name>
+        <label>UR2: DecocheChampTech</label>
+        <locationX>1106</locationX>
+        <locationY>755</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Tech_ReponseEmailCase__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR3_ChampDemandeAsn</name>
+        <label>UR3_ChampDemandeAsn</label>
+        <locationX>578</locationX>
+        <locationY>863</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>En cours</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_ReponseEmailCase__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR4_ChampDemandeEAU</name>
+        <label>UR4_ChampDemandeEAU</label>
+        <locationX>314</locationX>
+        <locationY>863</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.ParentId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>En attente info collaborateur</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_ReponseEmailCase__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>valoriser_commentaire_Interne</name>
+        <label>valoriser commentaire Interne</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>TextBodyFormule</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Parent</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>89</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>DSC_VerificationByPass</targetReference>
+        </connector>
+        <object>EmailMessage</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

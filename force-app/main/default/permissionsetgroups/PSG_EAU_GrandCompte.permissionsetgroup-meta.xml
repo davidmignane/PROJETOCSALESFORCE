@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission gérant les droits d&apos;accès aux records types et les droits de modification des champs de l&apos;application pour la population EAU/Grand Compte</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PSG_EAU_GrandCompte</label>
+    <permissionSets>PS_EAU_GrandCompte_Demande</permissionSets>
+    <permissionSets>PS_EAU_GrandCompte_EF</permissionSets>
+    <permissionSets>PS_EAU_GrandCompte_SMS</permissionSets>
+    <permissionSets>PS_EAU_GrandCompte_Site</permissionSets>
+    <permissionSets>PS_EAU_Reports_Create_Custom_Suez</permissionSets>
+    <permissionSets>PS_EAU_Reports_Export_Suez</permissionSets>
+    <permissionSets>PS_EAU_Reports_Run</permissionSets>
+    <permissionSets>PS_Eau_GrandCompte_Compte</permissionSets>
+    <permissionSets>PS_Eau_GrandCompte_Contact</permissionSets>
+    <permissionSets>PS_Minim_EAU</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

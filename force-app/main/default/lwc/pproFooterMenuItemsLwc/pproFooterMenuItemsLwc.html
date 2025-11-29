@@ -1,0 +1,9 @@
+<template>
+     <template lwc:if={isNotGestionCookies}>
+     <a class="item-link" href={href} onclick={handleClick}> {item.label} </a>
+     </template>
+     <!-- cas dexceptionnel pour la gestion des cookies -->
+     <template lwc:else>
+             <a class="item-link" href={href}> {item.label} </a>
+     </template>
+</template>

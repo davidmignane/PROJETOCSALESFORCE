@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>TokenService</label>
+    <namedCredential>InseeNC</namedCredential>
+    <namedCredentialReference>NC002_INSEE</namedCredentialReference>
+    <operations>
+        <active>true</active>
+        <name>refreshtoken</name>
+    </operations>
+    <registrationProviderType>Custom</registrationProviderType>
+    <schema>{
+  &quot;swagger&quot;: &quot;2.0&quot;,
+  &quot;info&quot;: {
+    &quot;description&quot;: &quot;&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;title&quot;: &quot;insee token&quot;
+  },
+  &quot;host&quot;: &quot;api.insee.fr&quot;,
+  &quot;basePath&quot;: &quot;/&quot;,
+  &quot;schemes&quot;: [
+    &quot;https&quot;
+  ],
+  &quot;consumes&quot;: [
+    &quot;text/xml&quot;
+  ],
+  &quot;produces&quot;: [
+    &quot;application/json&quot;
+  ],
+  &quot;security&quot;: [{
+    &quot;API Key&quot;: []
+  }],
+  &quot;paths&quot;: {
+    &quot;/token&quot;: {
+      &quot;post&quot;: {
+        &quot;description&quot;: &quot;token&quot;,
+        &quot;operationId&quot;: &quot;refreshToken&quot;,
+        &quot;produces&quot;: [
+          &quot;application/json&quot;
+        ],
+        &quot;parameters&quot;: [{
+          &quot;name&quot;: &quot;grant_type&quot;,
+          &quot;in&quot;: &quot;query&quot;,
+          &quot;description&quot;: &quot;grant type&quot;,
+          &quot;required&quot;: true,
+          &quot;type&quot;: &quot;string&quot;
+        }],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;token&quot;,
+            &quot;schema&quot;: {
+              &quot;type&quot;: &quot;object&quot;,
+              &quot;properties&quot;: {
+                &quot;access_token&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;description&quot;: &quot;access_token&quot;
+                },
+                &quot;scope&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;description&quot;: &quot;scope&quot;
+                },
+                &quot;token_type&quot;: {
+                  &quot;type&quot;: &quot;string&quot;,
+                  &quot;description&quot;: &quot;token_type&quot;
+                },
+                &quot;expires_in&quot;: {
+                  &quot;type&quot;: &quot;integer&quot;,
+                  &quot;description&quot;: &quot;expires_in&quot;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  &quot;apiResourceType&quot;: &quot;swagger20&quot;
+}</schema>
+    <schemaType>OpenApi</schemaType>
+    <serviceBinding>{&quot;host&quot;:&quot;api.insee.fr&quot;,&quot;basePath&quot;:&quot;/&quot;,&quot;allowedSchemes&quot;:[&quot;HTTPS&quot;],&quot;requestMediaTypes&quot;:[&quot;text/xml&quot;],&quot;responseMediaTypes&quot;:[&quot;application/json&quot;],&quot;compatibleMediaTypes&quot;:{&quot;text/xml&quot;:&quot;application/json&quot;},&quot;extensions&quot;:{}}</serviceBinding>
+    <status>Complete</status>
+    <systemVersion>3</systemVersion>
+</ExternalServiceRegistration>

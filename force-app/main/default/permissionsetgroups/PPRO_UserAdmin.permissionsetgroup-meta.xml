@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>User with global full access &amp; admin portal</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PPRO_UserAdmin</label>
+    <permissionSets>ILI_EntiteFacturation_Full</permissionSets>
+    <permissionSets>ILI_ErrorLog_Edit</permissionSets>
+    <permissionSets>ILI_EtatWebService_Create</permissionSets>
+    <permissionSets>ILI_IntegrationLogs_Edit</permissionSets>
+    <permissionSets>ILI_MDT_SYNC_MDT001_ParametrageSynchro</permissionSets>
+    <permissionSets>ILI_Transcodification_Read</permissionSets>
+    <permissionSets>ILI_WebServiceLogs_Edit</permissionSets>
+    <permissionSets>PPRO_Account_Read</permissionSets>
+    <permissionSets>PPRO_Asset_Read</permissionSets>
+    <permissionSets>PPRO_CP_UserAdmin</permissionSets>
+    <permissionSets>PPRO_Case_Read</permissionSets>
+    <permissionSets>PPRO_ClassAccess</permissionSets>
+    <permissionSets>PPRO_Contact_Edit</permissionSets>
+    <permissionSets>PPRO_Contact_MktWebField_Edit</permissionSets>
+    <permissionSets>PPRO_Contact_Read</permissionSets>
+    <permissionSets>PPRO_CreationDossierEvent_Read</permissionSets>
+    <permissionSets>PPRO_CreationLogEvent_Read</permissionSets>
+    <permissionSets>PPRO_EntiteFacturation_Edit</permissionSets>
+    <permissionSets>PPRO_EntiteFacturation_Read</permissionSets>
+    <permissionSets>PPRO_FlowAccess</permissionSets>
+    <permissionSets>PPRO_NC_Access</permissionSets>
+    <permissionSets>PPRO_PDS_Read</permissionSets>
+    <permissionSets>PPRO_PS_Standard</permissionSets>
+    <permissionSets>PPRO_RegroupementFacturation_Full</permissionSets>
+    <permissionSets>PPRO_RegroupementFacturation_Read</permissionSets>
+    <permissionSets>PPRO_Site_Read</permissionSets>
+    <permissionSets>PPRO_TypeDemande_Read</permissionSets>
+    <permissionSets>PPRO_User_Create_External</permissionSets>
+    <permissionSets>PPRO_User_Edit</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

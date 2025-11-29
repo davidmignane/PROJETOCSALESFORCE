@@ -1,0 +1,57 @@
+<template>
+    <div class="main-container-login">
+        <div class="login-title">
+            <h3>{label.title}</h3>
+        </div>
+        <form class="login-form">
+            <div class="form-input">
+                <div class="form-group">
+                    <label for="username">{label.emailLoginLabel}</label>
+                    <input id="username-txt" name="username" type="email" placeholder={label.emailPlaceholder} required>
+                </div>
+                <div class="form-group">
+                    <label for="username">{label.loginPasswordLabel}</label>
+                    <input id="password-test" name="password" type="password" placeholder={label.mdpPlaceholder}
+                        required>
+                    <button type="button" class="btn-showpassword" onclick={togglePasswordVisibility}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="16" viewBox="0 0 24 16" fill="none">
+                            <path
+                                d="M12.0003 1.25102C7.96932 1.18302 3.80032 4.00002 1.17932 6.88502C0.904199 7.19045 0.751953 7.58696 0.751953 7.99802C0.751953 8.40909 0.904199 8.80559 1.17932 9.11102C3.74332 11.935 7.90032 14.817 12.0003 14.748C16.1003 14.817 20.2583 11.935 22.8243 9.11102C23.0994 8.80559 23.2517 8.40909 23.2517 7.99802C23.2517 7.58696 23.0994 7.19045 22.8243 6.88502C20.2003 4.00002 16.0313 1.18302 12.0003 1.25102Z"
+                                stroke="#3D466C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M15.75 8.00002C15.7498 8.74166 15.5297 9.46659 15.1175 10.0831C14.7054 10.6997 14.1196 11.1802 13.4344 11.4639C12.7491 11.7475 11.9952 11.8217 11.2678 11.6768C10.5404 11.532 9.87234 11.1748 9.348 10.6503C8.82365 10.1258 8.4666 9.45765 8.32198 8.73024C8.17737 8.00284 8.25169 7.2489 8.53555 6.56373C8.81941 5.87857 9.30005 5.29295 9.91672 4.88094C10.5334 4.46893 11.2584 4.24902 12 4.24902C12.4926 4.24889 12.9804 4.34583 13.4355 4.5343C13.8905 4.72277 14.304 4.99908 14.6523 5.34743C15.0006 5.69579 15.2768 6.10935 15.4651 6.5645C15.6535 7.01964 15.7503 7.50745 15.75 8.00002Z"
+                                stroke="#3D466C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <template if:true={showError}>
+                        <span class="error-connexion">{label.errorMessageValue}</span>
+                    </template>
+
+
+                </div>
+                <div class="form-group-pwd">
+                    <div class="form-group-checkbox">
+                        <input type="checkbox" class="checkbox-label" checked id="reste-connecte" name="stay-connected">
+                        <label for="reste-connecte">{label.loginStayConnectedLabel}</label>
+                    </div>
+
+                    <a class="form-link" href="/ForgotPassword">{label.mdpoublieLabel}</a>
+                </div>
+            </div>
+            <div class="login-submit" data-id="login-submit-bloc">
+                <button type="submit" onclick={handleLogin}>{label.btnPonnexion}</button>
+                <template if:true={showExtraButtons}>
+                    <a class="form-link" href="">{label.aideLabel}</a>
+                </template>
+            </div>
+            <template if:true={showExtraButtons}>
+                <hr class="barra-horizontal">
+                <div class="btn-compte">
+                    <button>{label.btnCreerCompteLabel}</button>
+                </div>
+            </template>
+        </form>
+
+    </div>
+
+</template>

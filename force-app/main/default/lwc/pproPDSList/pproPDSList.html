@@ -1,0 +1,80 @@
+<template>
+    <div class="page-container">
+    <template if:true={noData}>
+         <div class='noDataClass'>
+                <c-ppro-lcp-msg-error-p-d-s class="noDataClass"></c-ppro-lcp-msg-error-p-d-s>
+            </div>
+    </template>
+     <template if:false={noData}>
+        <div class="search-bar-container">
+            <div class="site-label">
+                <label class="site-text">{pageTitle}</label>
+            </div>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead class="header">
+                    <tr>
+                        <th class="resizable thClass thClassCol1">
+                            <span class="titleCol1 titleHeader">Nom du compteur</span>
+                            <span class="sort-arrow"  data-field="Name"   onclick={sortByField}>↓</span>
+                            <div class="resize-handle" onmousedown={handleResize}></div>
+                        </th>
+                        <th class="resizable thClass thClassCol2">
+                            <span class="titleCol2 titleHeader">Mode de relève</span>
+                            <span class="sort-arrow"  data-field="PPRO_ModeRelevePDS__c"  onclick={sortByField}>↓</span>
+                            <div class="resize-handle" onmousedown={handleResize}></div>
+                        </th>
+
+                        <th class="resizable thClass thClassCol3">
+                            <span class="titleCol3 titleHeader">Matricule compteur</span>
+                            <span class="sort-arrow" data-field="MatriculeCompteurActif__c"   onclick={sortByField}>↓</span>
+                            <div class="resize-handle" onmousedown={handleResize}></div>
+                        </th>
+                      
+                        <th class="resizable  thClassCol4">
+                            <span class="titleCol4 titleHeader">Etat</span>
+                            <span class="sort-arrow"  data-field="PPRO_Etat_PDS__c"   onclick={sortByField}>↓</span>
+                            <div class="resize-handle" onmousedown={handleResize}></div>
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody class="tableau">
+                    <template for:each={paginatedObjectList} for:item="obj">
+                        <tr key={obj.Id} class={obj.rowClass}>
+                            <td class='tdClass tdClassCol1'>
+                                <span class="truncate" title={obj.Name}>
+                                    {obj.Name}
+                                </span>
+                            </td>
+                            <td class='tdClass tdClassCol2'>{obj.PPRO_ModeRelevePDS__c}</td>
+                            <td class='tdClass tdClassCol2'>{obj.MatriculeCompteurActif__c}</td>
+                            <td class="tdClass tdClassCol3">
+                                <span class={obj.statusClass}>{obj.PPRO_Etat_PDS__c}</span>
+                            </td>
+                            <td class="tdClass tdClassSelect">
+                                <span class="select-action" onclick={handleSelect} 
+                                data-id={obj.Id}>
+                                    Sélectionner →
+                                </span>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody> 
+            </table>
+        </div>
+         <div class="pagination">
+            <span class={prevArrowClass} onclick={prevPage}>
+                <img src={arrowLeft} class="arrow-icon" />
+            </span>
+
+            <span class="page-info">{currentPage}/{totalPages}</span>
+
+            <span class={nextArrowClass} onclick={nextPage}>
+                <img src={arrowRight} class="arrow-icon" />
+            </span>
+        </div>
+        </template>
+    </div>
+</template>

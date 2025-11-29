@@ -1,0 +1,284 @@
+<!--
+  @description       : 
+  @author            : david.diop.ext@suez.com
+  @group             : 
+  @last modified on  : 09-20-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   09-20-2025   david.diop.ext@suez.com   Initial Version
+-->
+<template >
+     <div class="section-header">
+        <h2 class="section-title">Informations administratives</h2>
+       <!--  
+        <button class="section-action" onclick={openModal}>Demander une mise à jour des données</button>
+        -->
+    </div> 
+
+<!--div class="frame-98">
+  <div class="account-info">Informations du compte</div>
+  <button class="btn-help"  onclick={openModal}>
+ <span class="download-icon"></span>
+    <span class="btn-text">Demander une mise à jour des données</span>  
+  </button>
+</div-->
+
+<div class="frame-93">
+<div class="card">  
+    <!-- Colonne 1 -->
+    <div class="col">
+        <div class = "row1">
+      <div class=" libelle">Acheteur</div>
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Code routage de l'acheteur</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+            <div class="input">
+                <span class="input-value">{codeRoutage}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Identifiant de l'adressage</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+      <div class="input">
+                <span class="input-value">{identifiantAdressage}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+        </div>
+        <div class = "row2">
+      <div class=" libelle">Adressé à</div>
+         <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">SIRET</span>
+                <span class="info-icon"></span>
+            </div>
+      <div class="input">   
+                <span class="input-value">{siretAdresseA}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Raison sociale</span>
+                <span class="info-icon"></span>
+            </div>
+      <div class="input">
+                <span class="input-value">{raisonSocialeAdresseA}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+    </div>
+ </div>
+    <!-- Colonne 2 -->
+    <div class="col">
+        <div class = "row1">
+       <div class=" libelle">Payeur</div>
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">SIRET</span>
+                <span class="info-icon"></span>
+            </div>
+            <div class="input">
+                <span class="input-value">{siretPayeur}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+
+           <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Raison Sociale</span>
+                <span class="info-icon"></span>
+            </div>
+            <div class="input">
+                <span class="input-value">{raisonSocialePayeur}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+         </div>
+     <!--     <div class= "row2">
+         <div class=" libelle">Agent d'acheteur</div>
+        <div class="inp$ut-static">
+            <div class="input-label">
+                <span class="label-text">SIRET</span>
+                <span class="info-icon"></span>
+            </div>
+            <div class="input">
+                <span class="input-value"></span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+          <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Raison Sociale</span>
+                <span class="info-icon"></span>
+            </div>
+            <div class="input">
+                <span class="input-value"></span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+        </div> -->
+     </div>
+</div>
+
+</div>
+ <div class="section-header">
+        <h2 class="section-title">Facturation</h2>
+        <!--
+        <button class="section-action" onclick={openModal}>Demander une mise à jour des données</button>
+-->
+    </div> 
+
+<div class="layout">
+    <!-- Colonne 1 -->
+    <div class="col">
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Référence du bon de commande</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+            <div class="input">
+                <span class="input-value">{referenceBonCommande}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Référence  de l'acheteur</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+      <div class="input">
+                <span class="input-value">{referenceAcheteur}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Référence du projet</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+      <div class="input">
+                <span class="input-value">{referenceProjet}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+          <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Référence du contrat</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+      <div class="input">
+                <span class="input-value">{referenceContrat}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+          <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Enseigne commerciale</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+      <div class="input">
+                <span class="input-value">{enseigneCommerciale}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Colonne 2 -->
+    <div class="col">
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Identifiant de l'objet facturé</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+            <div class="input">
+                <span class="input-value">{identifiantObjetFacture}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Référence comptable</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+            <div class="input">
+                <span class="input-value">{referenceComptable}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+        <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Référence de l'appel d'offres ou du lot </span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+            <div class="input">
+                <span class="input-value">{referenceAppelOffre}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+         <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Numéro d'ordre de vente</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+            <div class="input">
+                <span class="input-value">{numeroOrdreVente}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+         <div class="input-static">
+            <div class="input-label">
+                <span class="label-text">Type de contrat</span>
+                <span class="info-icon"><img src={infoBullIcon} alt="Info" class="infoBullIcon"/></span>
+            </div>
+            <div class="input">
+                <span class="input-value">{typeContrat}</span>
+                <span class="edit-icon"></span>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<!--template if:true={isModalOpen}>
+  <section 
+    class="slds-modal slds-fade-in-open slds-modal_large" 
+    role="dialog" 
+    aria-modal="true" 
+    aria-labelledby="modal-heading-01"
+  >
+    <div class="slds-modal__container">
+      <header class="slds-modal__header">
+        <h2 id="modal-heading-01" class="slds-modal__title">Mise à jour des données</h2>
+        <button 
+          class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+          title="Close" 
+          onclick={closeModal}
+        >
+          <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+          <span class="slds-assistive-text">Close</span>
+        </button>
+      </header>
+
+      <div class="slds-modal__content slds-p-around_medium">
+        <c-rap-entite-fac-page 
+          record-id={EFId} 
+          is-called-from-portail={isCalledFromPortail}
+          onclose={handleCloseModal}>
+        </c-rap-entite-fac-page>  
+      </div>
+
+      <footer class="slds-modal__footer">
+        <button class="slds-button slds-button_neutral" onclick={closeModal}>Fermer</button>
+      </footer>
+    </div>
+  </section>
+  <div class="slds-backdrop slds-backdrop_open"></div>
+</template-->
+</template>

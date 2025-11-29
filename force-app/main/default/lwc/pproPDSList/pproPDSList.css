@@ -1,0 +1,102 @@
+.thClass {
+    height: 18px;
+    gap: 8px;
+}
+
+.thClassCol1 {
+    width: 420px;
+    padding-left: 16px;
+}
+.thClassCol2 {
+    width: 150px;
+    padding-left: 32px;
+}
+.thClassCol3 {
+    min-width: 160px;
+    width: auto;
+    padding-left: 32px;
+}
+.thClassCol4 {
+    width: 200px;
+    padding-left: 32px;
+}
+.thClassCol5 {
+    width: 170px;
+    padding-left: 32px;
+}
+
+/*Texte des entetes */
+.titleHeader {
+    font-family: 'DINPro';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
+    color: #030F40;
+    height: 18px;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+.titleCol1 {
+    max-width: 420px;
+}
+.titleCol2 {
+    max-width: 150px;
+}
+.titleCol3 {
+    max-width: 160px;
+}
+.titleCol4 {
+    max-width: 200px;
+}
+.titleCol5 {
+    max-width: 170px;
+}
+
+/*Défintion des colonnes */
+.tdClass {
+    width: auto;
+    font-family: DINPro sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    color: #343A40;
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+    height: 24px;
+    line-height: 24px;
+    font-size: 14px; 
+    padding-top: 0;
+    padding-bottom: 0;
+}
+.tdClassCol1 {
+    width: 420px;
+    padding-left: 16px;
+}
+.tdClassCol2 {
+    width: 150px;
+    padding-left: 32px;
+}
+.tdClassCol3 {
+    width: 160px;
+    padding-left: 32px;
+}
+.tdClassCol4 { 
+    width: 200px;
+    padding-left: 32px;
+}
+.tdClassCol5 {
+    width: 170px;
+    padding-left: 32px;
+}
+
+/* Select  */
+.tdClassSelect {
+    width: 128px;
+    height: 24px;
+    padding-left: 16px;
+    gap: 32px;
+}

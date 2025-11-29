@@ -1,0 +1,61 @@
+<!--
+  @description       : 
+  @author            : david.diop.ext@suez.com
+  @group             : 
+  @last modified on  : 09-26-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   09-26-2025   david.diop.ext@suez.com   Initial Version
+-->
+<template>
+    <div class="service-section">
+    <div class="serviceTitle">
+        <h2 class="title">Des solutions à la hauteur de vos exigences</h2>
+    </div>
+    <div class="tech-cards">
+        <div class="tech-card" style={SuezWaterCard0} onclick={handleLearnMoreClick} data-id="1">
+            
+            <div class="tech-card-content">
+                <img src={SuezPictos1} srcset={suezSrc1Set} alt="Icône Data Transfer" class="tech-icon" />
+                <div class="tech-card-content-text">
+                    <h3>SUEZ Water Data Transfer</h3>
+                    <p>Récupérez toutes les données de consommation d’eau et vos factures de vos bâtiments</p>
+                    
+                </div>
+            </div>
+            <div class="EnSavoirPlus">
+                    <a href="#topbar" class="learn-more" onclick={handleLearnMoreClick} data-id="1">En savoir plus <img class="ArrowRight" src={ArrowRight}/></a>
+            </div>
+            <div class="overlay"></div>
+        </div>
+        <div class="tech-card" style={SwitchCard0} onclick={handleLearnMoreClick} data-id="2">
+            <div class="tech-card-content">
+                <img src={SuezPictos2} srcset={suezSrc2Set}  alt="Icône Switch" class="tech-icon" />
+                <div class="tech-card-content-text">
+                    <h3>ON’Connect™ Switch</h3>
+                    <p>Pilotez à distance l’alimentation en eau de vos bâtiments en temps réel</p>
+                </div>
+            </div>
+            <div class="EnSavoirPlus">
+                    <a href="#" class="learn-more" onclick={handleLearnMoreClick} data-id="2">En savoir plus <img  class="ArrowRight" src={ArrowRight}/></a>
+            </div>
+            <div class="overlay"></div>
+        </div>
+        <div class="tech-card" style={FluidsCard0} onclick={handleLearnMoreClick} data-id="3">
+            <div class="tech-card-content">
+                <img src={SuezPictos3} srcset={suezSrc3Set}  alt="Icône Fluids" class="tech-icon" />
+                <div class="tech-card-content-text">
+                    <h3>ON’connect™ fluids</h3>
+                    <p>Suivez vos consommations d’eau et d’énergie dans un portail unique</p>
+                    
+                </div>
+            </div>
+            <div class="EnSavoirPlus">
+                    <a href="#" class="learn-more" onclick={handleLearnMoreClick} data-id="3">En savoir plus <img class="ArrowRight" src={ArrowRight}/></a>
+            </div>
+            <div class="overlay"></div>
+        </div>
+    </div>
+</div>
+</template>

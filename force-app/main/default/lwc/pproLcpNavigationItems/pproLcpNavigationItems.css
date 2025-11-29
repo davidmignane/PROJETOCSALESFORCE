@@ -1,0 +1,54 @@
+@font-face {
+    font-family: 'DinPro';
+    src: url('/resource/dinProFont/DINPro/DINPro.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-black';
+    src: url('/resource/dinProFont/DINPro/DINPro_Black.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-bold';
+    src: url('/resource/dinProFont/DINPro/DINPro_Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'DinPro-light';
+    src: url('/resource/dinProFont/DINPro/DINPro_Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-medium';
+    src: url('/resource/dinProFont//DINPro/DINPro_Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+*,*::before, *::after{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.profile-item {
+     font-weight: 500;
+    font-size: 1rem;
+    line-height: 100%;
+    color: rgba(3, 15, 64, 1);
+    text-decoration: none !important;
+    font-family: "DinPro-medium";
+}
+/* .profile-item:hover{
+    background: var(--Colors-Functionnal-gray-0, rgba(244, 248, 255, 1));
+}
+ */

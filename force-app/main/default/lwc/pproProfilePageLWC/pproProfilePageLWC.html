@@ -1,0 +1,301 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner
+            alternative-text="Chargement..."
+            size="medium"
+            variant="brand">
+        </lightning-spinner>
+    </template>
+     <div class="container">
+         <div class="bannier" style={backgroundImg}>
+                <div class="container-bannier">
+                     <h1 class="titre">MON PROFIL</h1>
+                </div>
+               
+         </div>
+         <div class="main">
+           <h3 class="subTitle">Coordonnées</h3>
+                <div class="form-container">
+                    <span class="requireField">*champs obligatoires</span>
+                    <div class="row">
+                       <!-- Téléphone mobile -->
+                       <div class="column">
+                             <label class="field-label" for="selectcivilite">Civilité</label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                       <!--  <input class={civiliteFieldClass}  list="civilites" id="selectcivilité" name="civilite"  type="text" value={interlocuteur.civilite}/> -->
+                                       <select name="pets" id="selectcivilite" data-id="inputSelectCivilite"  class={civiliteFieldClass} data-input="civilite" onchange={handleChange}>
+                                                <option value="">--Aucun--</option>
+                                               <!--  <template for:each={civilitesOptions} for:item="opt">
+                                                     <option key={opt.value} class="optclass" data-id={opt.value} value={opt.value}>{opt.value}</option>
+                                                </template> -->
+
+                                        </select> 
+                                       
+                                                                                    
+                                </div>
+                        
+                            </template>
+                              <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" readonly class="input-edit-field" placeholder="Renseigner le civilité" value={civilite} />
+                                   
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                        <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                           
+                      </div>
+
+                        <!-- Autre téléphone -->
+                        <div class="column">
+                            <label class="field-label label-helptxt">
+                                 <span class="help-txt">Adresse e-mail</span>
+                                 <img src={iconInformation} alt="icon-info">
+                            </label>
+                           
+                            <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                    <input class={addressEmailFieldClass} required type="text" value={interlocuteur.email}
+                                    onchange={handleChange} data-input="email" />
+                                </div>
+                                <template lwc:if={isEmailInvalid}>
+                                    <div class="slds-form-element__help error-text">Adresse Email Invalid.</div>
+                                </template>
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input class={addressEmailFieldClass} type="text" readonly  placeholder="Renseigner une adresse email" value= {interlocuteur.email}/>
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier adresse email">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Prénom -->
+                       <div class="column">
+                             <label class="field-label">Prénom</label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                        <input class={prenomFieldClass} type="text" data-input="prenom" placeholder="Renseigner le prénom" value={interlocuteur.prenom}  onchange={handleChange}/>
+                                </div>
+                        
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" readonly class={prenomFieldClass} placeholder="Renseigner le prénom" value={interlocuteur.prenom} />
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                      </div>
+                       <!-- Téléphone mobile -->
+                       <div class="column">
+                             <label class="field-label label-helptxt">
+                                <span class="help-txt"> Téléphone mobile</span>
+                                <img src={iconInformation} alt="icon-info">
+                             </label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                        <input class={mobileFieldClass} data-input="mobile" type="text" value={interlocuteur.telephoneMobile}  onchange={handleChange}/>
+                                </div>
+                                <template lwc:if={isMobileInvalid}>
+                                    <div class="slds-form-element__help error-text">Téléphone mobile invalide</div>
+                                </template>
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" readonly class={mobileFieldClass}  placeholder={mobilePlaceholder} value={interlocuteur.telephoneMobile} />
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+
+                          <!-- Prénom -->
+                       <div class="column">
+                             <label class="field-label">Nom*</label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                        <input class={nomFieldClass} type="text" data-input="nom" required value={interlocuteur.nom}  onchange={handleChange}/>
+                                </div>
+                                <template lwc:if={isNameInvalid}>
+                                    <div class="slds-form-element__help error-text">Nom invalide</div>
+                                </template>
+                        
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" class={nomFieldClass} readonly placeholder='Rensigner votre nom' value={interlocuteur.nom}/>
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                      </div>
+                       <!-- Nom -->
+                       <div class="column">
+                             <label class="field-label label-helptxt">
+                                <span class="help-txt">Téléphone</span>
+                                    <img src={iconInformation} alt="icon-info">
+                             </label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                        <input class={mobileFieldClass} data-input="telephone" type="text" value={interlocuteur.telephone}  onchange={handleChange}/>
+                                </div>
+                                 <template lwc:if={isTelephoneInvalid}>
+                                    <div class="slds-form-element__help error-text">téléphone invalide</div>
+                                </template>
+                        
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" readonly class={mobileFieldClass} placeholder="Rensigner un numéro téléphone" value={interlocuteur.telephone}/>
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+                        
+                          <!-- Prénom -->
+                       <div class="column">
+                             <label class="field-label">Fonction</label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                        <input class={fonctionFieldClass} type="text" data-input="fonction" value={interlocuteur.fonction}  onchange={handleChange}/>
+                                </div>
+                        
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" readonly class={fonctionFieldClass} placeholder="Renseigne votre fonction" value={interlocuteur.fonction}/>
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                      </div>
+                       <!-- Nom -->
+                       <div class="column">
+                             <label class="field-label  label-helptxt">
+                                <span class="help-txt">Autre téléphone</span>
+                                <img src={iconInformation} alt="icon-info">
+                            </label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                        <input class={autreTelephoneFieldClass} data-input="auteTelephone" type="text" value={interlocuteur.autreTelephone}  onchange={handleChange}/>
+                                </div>
+                                 <template lwc:if={isAutreTelephoneInvalid}>
+                                    <div class="slds-form-element__help error-text">téléphone invalide</div>
+                                </template>
+                        
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" readonly placeholder="Rensigner un téléphone mobile" class={autreTelephoneFieldClass} value={interlocuteur.autreTelephone}/>
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+                                                   <!-- Prénom -->
+                       <div class="column">
+                             <label class="field-label" for="selectModeContact">Mode de contact privilégié</label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                      <!--   <input class={modeContactFieldClass} type="text" value={interlocuteur.modeContact}/> -->
+                                        <select name="pets" id="selectModeContact" data-id="inputSelectModeContact" data-input="modeContact"  class={modeContactFieldClass} onchange={handleChange}>
+                                                  <option value="">--Aucun--</option>
+                                                <!-- <template for:each={modeDeContactsOptions} for:item="mdcontact">
+                                                     <option key={mdcontact.value} class="optclass" data-id={mdcontact.value} value={mdcontact.value}  >{mdcontact.value}</option>
+                                                </template> -->
+
+                                        </select> 
+                                </div>
+                        
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" readonly placeholder="Renseigner le mode de contact" class={modeContactFieldClass}  value={modeContact}/>
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                      </div>
+                       <!-- Nom -->
+                       <div class="column">
+                             <label class="field-label">Téléphone Etranger</label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                        <input class={mobileFieldClass} type="text" data-input="telephoneEtranger" value={interlocuteur.telephoneEtranger}  onchange={handleChange}/>
+                                </div>
+                                 <template lwc:if={isTelephoneEtrangerInvalid}>
+                                    <div class="slds-form-element__help error-text">téléphone étranger invalide</div>
+                                </template>
+                        
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" readonly class="input-edit-field" placeholder="Rensigner un numéro de téléphone" value={interlocuteur.telephoneEtranger} />
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+                         <!-- Nom -->
+                       <div class="column form-ccotainer-add-padding">
+                             <label class="field-label" for="selectlangue">Langue</label>
+                             <template lwc:if={coordUpdateMode}>
+                                <div class="input-edit">
+                                            <select name="pets" id="selectlangue" data-id="selectLangue" data-input="langue"  class="input-edit-field" onchange={handleChange}>
+                                                  <option value="">--Aucun--</option>
+                                             
+                                        </select> 
+                                </div>
+                        
+                            </template>
+                            <template lwc:else>
+                                <div class="input-wrapper">
+                                    <input type="text" readonly class={langueFieldClass} placeholder="Renseigner une langue" value={langue} />
+                                    <button type="button" title="Modifier" onclick={activateCoordUpdate}
+                                        aria-label="Modifier mobile">
+                                         <img src={editbtn} alt="">
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+                         <div class="column">
+                        </div>
+                    </div>
+                    
+                </div>
+                 <!-- Buttons -->
+                    <template lwc:if={coordUpdateMode}>
+                            <div class="button-group">
+                            <button class="btn-cancel" onclick={cancelCoordUpdate}>Annuler</button>
+                            <button class="btn-validate" onclick={saveCoordonnees}>Enregistrer</button>
+                            </div>
+                    </template>
+                
+            
+        </div>
+    </div>
+</template>

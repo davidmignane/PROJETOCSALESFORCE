@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission set group regroupant les droits d&apos;accès des utilisateurs RPC</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PSG_RPC</label>
+    <permissionSets>Company_Community_for_Force_com</permissionSets>
+    <permissionSets>ILI_Account_DFF_Read</permissionSets>
+    <permissionSets>ILI_Account_Payment_Read</permissionSets>
+    <permissionSets>ILI_Activity_Event_Edit</permissionSets>
+    <permissionSets>ILI_Activity_Event_Read</permissionSets>
+    <permissionSets>ILI_Activity_Task_Edit</permissionSets>
+    <permissionSets>ILI_Activity_Task_Edit_Odigo</permissionSets>
+    <permissionSets>ILI_Activity_Task_Read</permissionSets>
+    <permissionSets>ILI_App_iliade360</permissionSets>
+    <permissionSets>ILI_Contact_Edit</permissionSets>
+    <permissionSets>ILI_EF_Odyssee_Read</permissionSets>
+    <permissionSets>ILI_EtatWebService_Create</permissionSets>
+    <permissionSets>ILI_EtatWebService_Edit</permissionSets>
+    <permissionSets>ILI_EtatWebService_Read</permissionSets>
+    <permissionSets>ILI_PDS_Edit_all</permissionSets>
+    <permissionSets>ILI_PDS_Read_all</permissionSets>
+    <permissionSets>ILI_Transcodification_Read_all</permissionSets>
+    <permissionSets>PS_Starter_User</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

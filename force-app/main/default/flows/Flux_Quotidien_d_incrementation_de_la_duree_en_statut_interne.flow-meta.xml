@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>DEC00100_RecordType</name>
+        <label>DEC00100_RecordType</label>
+        <locationX>182</locationX>
+        <locationY>252</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>RecordType_Assainissement</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Demande_Assainissement</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UPD0001_Incrementation_de_la_duree_en_statut_interne</targetReference>
+            </connector>
+            <label>RecordType Assainissement</label>
+        </rules>
+    </decisions>
+    <description>Incrément d&apos;1 tous les soirs le champs &apos;Durée en statut interne&apos; de toutes les demandes se trouvant dans l&apos;un des statuts dit interne.
+16/09/2024 - DD -366527 -  (max 100 queries) - correction erreur de flux 
+17/09/2024 - DD - 366527 - add Start time</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Incrémente d&apos;1 le champ &apos;Durée en statut interne&apos;.</description>
+        <name>Var0001_FormuleIncrementation1_De_La_DureeEnStatutInterne</name>
+        <dataType>Number</dataType>
+        <expression>{!$Record.Duree_en_statut_interne__c}+1</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>Flux Quotidien d&apos;incrémentation de la durée en statut interne {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Flux Quotidien d&apos;incrémentation de la durée en statut interne</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>UPD0001_Incrementation_de_la_duree_en_statut_interne</name>
+        <label>UPD0001_Incrémentation de la durée en statut interne</label>
+        <locationX>50</locationX>
+        <locationY>360</locationY>
+        <inputAssignments>
+            <field>Duree_en_statut_interne__c</field>
+            <value>
+                <elementReference>Var0001_FormuleIncrementation1_De_La_DureeEnStatutInterne</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>DEC00100_RecordType</targetReference>
+        </connector>
+        <filterLogic>1 OR 2 OR 3 OR 4</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Nouvelle</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>En cours</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>En attente Collaborateur</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Clôturée Traitée non Restituée</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2023-02-14</startDate>
+            <startTime>19:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>CollectionDemandesEnStatutInterne</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+</Flow>

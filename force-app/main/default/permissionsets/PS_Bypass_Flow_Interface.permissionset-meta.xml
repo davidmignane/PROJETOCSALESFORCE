@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_Bypass_Flow_Interface</name>
+    </customPermissions>
+    <description>Permission set à attribuer aux Users Interface ne devant pas exécuter certains flows</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS_Bypass_Flow_Interface</label>
+</PermissionSet>

@@ -1,0 +1,211 @@
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+.historique-label {
+    display: flex;
+    align-items: flex-end;
+    height: 36px;
+    max-width: 202px;
+}
+.historique-text {
+    background: none;
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid transparent;
+    padding-top: 12px;
+     border-bottom-color: #030F40;
+    font-weight: 700;
+    font-family: 'DINPro-bold';
+}
+
+.search-bar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: auto;
+    max-width: 1260px;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+.noDataClass{
+    width: 1260px;
+}
+.search-export-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: nowrap;
+}
+.search {
+    --slds-c-input-color-background: #F4F8FF;
+    --slds-c-input-color-text: #3D466C;
+    width: 560px;
+    padding: 12px 12px 12px 16px;
+    border-radius: 4px;
+    opacity: 1;
+}
+.export-button {
+    --slds-c-button-radius-border: 4px;
+    --slds-c-button-brand-color-background: #030F40;
+    --slds-c-button-brand-color-border: #030F40;
+    --slds-c-button-font-weight: 500;
+    --slds-c-button-font-size: 14px;
+    --slds-c-button-line-height: 32px;
+    --slds-c-button-spacing-inline-start: 16px;
+    --slds-c-button-spacing-inline-end: 16px;
+    --slds-c-button-height: 40px;
+
+    /* Override SLDS var used by .slds-button: var(--dxp-s-button-font-family) */
+    --dxp-s-button-font-family: 'DINPro-medium', Arial, sans-serif;
+}
+
+.thClass {
+    height: 18px;
+    gap: 8px;
+}
+.thClassNumFacture {
+    width: 140px;
+    padding-left: 16px;
+}
+.thClassDateFacture {
+    width: 140px;
+    padding-left: 32px;
+}
+.thClassMontantTTC {
+    width: 132px;
+   /* width: auto; */
+    padding-left: 32px;
+}
+.thClassMontantRestant {
+    width: 132px;
+    padding-left: 32px;
+}
+.thClassStatus {
+    width: 90px;
+    padding-left: 32px;
+    height: 18px;
+}
+.thClassDateEcheance {
+    width: 140px;
+    padding-left: 32px;
+}
+/*Texte des entetes */
+.titleHeader {
+    font-family: 'DINPro-medium';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
+    color: #030F40;
+    height: 18px;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    user-select: none;
+}
+
+.numFactureTitle {
+    width: 84px;
+}
+.dateTitle {
+    width: 96px;
+}
+.montantTTC {
+    width: 80px;
+}
+.montantRestant {
+    width: 101px;
+}
+.statusTitle {
+    max-width: 38px;
+}
+.dateEchTitle {
+    max-width: 104px;
+}
+/*Défintion des colonnes */
+.tdClass {
+    width: auto;
+    font-family: 'DINPro';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    color: #343A40;
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+}
+.tdClassNumFacture {
+    width: 140px;
+    padding-left: 16px;
+}
+.tdClassDateFacture {
+    width: 140px;
+    padding-left: 32px;
+}
+.classDevise{
+    color: #030F40;
+    padding-left: 3px;
+}
+.iconClass{
+    padding-top: 1.5px;
+    padding-bottom: 1.5px;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.download-container {
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    gap: 4px; 
+    height: 100%;
+}
+
+.tdClassMontantTTC {
+    width: 132px;
+    padding-left: 32px;
+    width: 132px;
+    height: 24px;
+    font-family: 'DINPro-bold';
+    font-style: bold;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 150%;
+    color: #030F40;
+}
+.tdClassMontantRestant {
+    width: 132px;
+    padding-left: 32px;
+    width: 132px;
+    height: 24px;
+    font-family: 'DINPro-bold';
+    font-style: bold;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 150%;
+    color: #030F40;
+}
+.tdClassStatus {
+    width: 90px;
+    padding-left: 32px;
+}
+.tdClassDateEcheance {
+    width: 140px;
+    padding-left: 32px;
+}
+
+.tdClassSelect {
+    width: 128px;
+    height: 24px;
+    padding-left: 16px;
+    gap: 32px;
+}

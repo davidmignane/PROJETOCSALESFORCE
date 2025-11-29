@@ -1,0 +1,24 @@
+@isTest
+public class FlowHttpMock implements HttpCalloutMock {
+    public HTTPResponse respond(HTTPRequest req) {
+        HttpResponse res = new HttpResponse();
+        res.setHeader('Content-Type', 'application/json');
+     //if (req.getEndpoint().contains('siretService') && req.getMethod() == 'POST') {
+
+            res.setStatusCode(200);
+res.setBody('{"header": { "statut": 200,"message": "string", "total": 0, "debut": 0, "nombre": 0, "curseur": "string", "curseurSuivant": "string" },  "etablissements": [{"score": 0,"siren": "string","nic": "string","siret": "31468642900098","statutDiffusionEtablissement": "string","dateCreationEtablissement": "2022-10-03","trancheEffectifsEtablissement": "string","anneeEffectifsEtablissement": "string","activitePrincipaleRegistreMetiersEtablissement": "68.32A","dateDernierTraitementEtablissement": "string","etablissementSiege": true,"nombrePeriodesEtablissement": 0,"uniteLegale": {  "statutDiffusionUniteLegale": "string",  "unitePurgeeUniteLegale": true,  "dateCreationUniteLegale": "string",  "sigleUniteLegale": "string",  "sexeUniteLegale": "M",  "prenom1UniteLegale": "string",  "prenom2UniteLegale": "string",  "prenom3UniteLegale": "string",  "prenom4UniteLegale": "string",  "prenomUsuelUniteLegale": "string",  "pseudonymeUniteLegale": "string",  "identifiantAssociationUniteLegale": "string",  "trancheEffectifsUniteLegale": "string",  "anneeEffectifsUniteLegale": "string",  "dateDernierTraitementUniteLegale": "string",  "nombrePeriodesUniteLegale": 0,  "categorieEntreprise": "PME",  "anneeCategorieEntreprise": "string",  "etatAdministratifUniteLegale": "A",  "nomUniteLegale": "string",  "denominationUniteLegale": "string",  "denominationUsuelle1UniteLegale": "string",  "denominationUsuelle2UniteLegale": "string",  "denominationUsuelle3UniteLegale": "string",  "activitePrincipaleUniteLegale": "68.32A",  "categorieJuridiqueUniteLegale": "7210",  "nicSiegeUniteLegale": "string",  "nomenclatureActivitePrincipaleUniteLegale": "NAP",  "nomUsageUniteLegale": "string",  "economieSocialeSolidaireUniteLegale": "string",  "caractereEmployeurUniteLegale": "O"},"adresseEtablissement": {  "complementAdresseEtablissement": "string",  "numeroVoieEtablissement": "string",  "indiceRepetitionEtablissement": "string",  "typeVoieEtablissement": "string",  "libelleVoieEtablissement": "string",  "codePostalEtablissement": "string",  "libelleCommuneEtablissement": "string",  "libelleCommuneEtrangerEtablissement": "string",  "distributionSpecialeEtablissement": "string",  "codeCommuneEtablissement": "string",  "codeCedexEtablissement": "string",  "libelleCedexEtablissement": "string",  "codePaysEtrangerEtablissement": "string",  "libellePaysEtrangerEtablissement": "string"},"adresse2Etablissement": {  "complementAdresse2Etablissement": "string",  "numeroVoie2Etablissement": "string",  "indiceRepetition2Etablissement": "string",  "typeVoie2Etablissement": "string",  "libelleVoie2Etablissement": "string",  "codePostal2Etablissement": "string",  "libelleCommune2Etablissement": "string",  "libelleCommuneEtranger2Etablissement": "string",  "distributionSpeciale2Etablissement": "string",  "codeCommune2Etablissement": "string",  "codeCedex2Etablissement": "string",  "libelleCedex2Etablissement": "string",  "codePaysEtranger2Etablissement": "string",  "libellePaysEtranger2Etablissement": "string"},"periodesEtablissement": [  {    "dateFin": "2029-10-03",    "dateDebut": "2022-10-03",    "etatAdministratifEtablissement": "string",    "changementEtatAdministratifEtablissement": true,    "enseigne1Etablissement": "string",    "enseigne2Etablissement": "string",    "enseigne3Etablissement": "string",    "changementEnseigneEtablissement": true,    "denominationUsuelleEtablissement": "string",    "changementDenominationUsuelleEtablissement": true,    "activitePrincipaleEtablissement": "68.32A",    "nomenclatureActivitePrincipaleEtablissement": "NAP",    "changementActivitePrincipaleEtablissement": true,    "caractereEmployeurEtablissement": "string",    "changementCaractereEmployeurEtablissement": true  }] }],"facettes": [{"nom": "string","manquants": 0,"total": 0,"modalites": 0,"avant": 0,"apres": 0,"entre": 0,"comptages": [  {    "valeur": {},    "nombre": 0,    "facettes": [      {}    ]  }],"facettes": [  {}] } ]  }');
+     /*}else if (req.getEndpoint().contains('rateLimit')) {
+            res.setStatusCode(429);
+            res.setBody('{"responseCode":"429"}');
+        
+      
+        } else if (req.getEndpoint().contains('notFound')) {
+            res.setStatusCode(404);
+            res.setBody('{"responseCode":"404"}');
+        
+
+        } */
+      
+        return res;
+    }
+}

@@ -1,0 +1,38 @@
+<!--
+  @description       : 
+  @author            : Aymen MTIR
+  @group             : 
+  @last modified on  : 10-01-2025
+  @last modified by  : Aymen MTIR
+-->
+<template>
+    <div class="slds-modal slds-fade-in-open slds-backdrop slds-backdrop_open" style="z-index: 9999;">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">Gestion des contrats</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                <template if:true={isStepChoix}>
+                    <lightning-radio-group
+                        name="action"
+                        label="Vous souhaitez"
+                        options={choixOptions}
+                        onchange={handleChoix}>
+                    </lightning-radio-group>
+                </template>
+
+                <template if:true={isStepFormulaire}>
+                    <lightning-input name="referenceClient" label="Référence client" onchange={handleInputChange}></lightning-input>
+                    <lightning-input name="identifiant" label="Identifiant" onchange={handleInputChange}></lightning-input>
+                    <lightning-input name="codePostal" label="Code postal" onchange={handleInputChange}></lightning-input>
+                    <lightning-button label="Soumettre" onclick={handleSubmitForm}></lightning-button>
+                </template>
+
+                <template if:true={isStepConfirmation}>
+                    <p>{confirmationMessage}</p>
+                    <lightning-button label="Fermer" onclick={handleClose}></lightning-button>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

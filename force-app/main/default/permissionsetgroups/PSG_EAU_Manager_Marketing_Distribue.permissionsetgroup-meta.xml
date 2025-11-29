@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>PSG pour les manager MKD. PSG créée pour la population utilisatrice du module Quick Send. PSG qui tend à disparaitre</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PSG_EAU_Manager_Marketing_Distribue</label>
+    <mutingPermissionSets>PSG_EAU_Manager_Marketing_Distribue_Muted</mutingPermissionSets>
+    <permissionSets>PS_EAU_Manager_Demande</permissionSets>
+    <permissionSets>PS_EAU_Manager_EF</permissionSets>
+    <permissionSets>PS_EAU_Manager_SMS</permissionSets>
+    <permissionSets>PS_EAU_Manager_Site</permissionSets>
+    <permissionSets>PS_Eau_Manager_Compte</permissionSets>
+    <permissionSets>PS_Eau_Manager_Contact</permissionSets>
+    <permissionSets>PS_Minim_EAU</permissionSets>
+    <permissionSets>mcdm_15__DMAdministrator</permissionSets>
+    <permissionSets>mcdm_15__DMAdministratorLicense</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

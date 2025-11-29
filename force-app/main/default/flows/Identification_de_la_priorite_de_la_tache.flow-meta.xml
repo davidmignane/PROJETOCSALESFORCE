@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Decision1_Nombre_de_contact_entrants</name>
+        <label>Decision1 Nombre de contact entrants</label>
+        <locationX>1016</locationX>
+        <locationY>479</locationY>
+        <defaultConnectorLabel>Résultat par défaut</defaultConnectorLabel>
+        <rules>
+            <name>Priorite_Moyenne</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GR1_Demande_liee_la_tache.Nombre_de_contacts_entrants__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>1.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR_Priorit_de_la_tache_moyenne</targetReference>
+            </connector>
+            <label>Priorité Moyenne</label>
+        </rules>
+        <rules>
+            <name>Priorit_elevee</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GR1_Demande_liee_la_tache.Nombre_de_contacts_entrants__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>2.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR_Priorite_elevee</targetReference>
+            </connector>
+            <label>Priorité élevée</label>
+        </rules>
+        <rules>
+            <name>Priorite_critique</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GR1_Demande_liee_la_tache.Nombre_de_contacts_entrants__c</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <numberValue>3.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR_Priorite_critique</targetReference>
+            </connector>
+            <label>Priorité critique</label>
+        </rules>
+    </decisions>
+    <description>Attribue automatique la bonne priorité à la tâche de type &apos;Consigner un contact&apos; dont le type de contact est &apos;Entrant&apos;.
+Si nombre de contact entrant sur la demande = 2 alors priorité = Moyenne.
+Si nombre de contact entrant sur la demande = 3 alors priorité = Elevée
+Si nombre de contact entrant sur la demande = 4 alors priorité = Critique</description>
+    <environments>Default</environments>
+    <interviewLabel>Identification de la priorité de la tâche {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Identification de la priorité de la tâche</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>GR1_Demande_liee_la_tache</name>
+        <label>GR1_ Demande liée à la tâche</label>
+        <locationX>1016</locationX>
+        <locationY>359</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Decision1_Nombre_de_contact_entrants</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Case</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Nombre_de_contacts_entrants__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>UR_Priorit_de_la_tache_moyenne</name>
+        <label>UR_Priorité de la tâche moyenne</label>
+        <locationX>798</locationX>
+        <locationY>772</locationY>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>🔵 Moyenne</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR_Priorite_critique</name>
+        <label>UR_Priorité critique</label>
+        <locationX>1241</locationX>
+        <locationY>770</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OwnerId</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>🔴 Critique</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR_Priorite_elevee</name>
+        <label>UR_Priorité élevée</label>
+        <locationX>1023</locationX>
+        <locationY>760</locationY>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>🟠 Elevée</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>890</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>GR1_Demande_liee_la_tache</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>TypeContact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Entrant</stringValue>
+            </value>
+        </filters>
+        <object>Task</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

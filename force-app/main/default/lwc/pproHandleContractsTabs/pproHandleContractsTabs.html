@@ -1,0 +1,58 @@
+<!--
+   @description       : 
+   @author            : david.diop.ext@suez.com
+   @group             : 
+   @last modified on  : 10-09-2025
+   @last modified by  : Aymen MTIR
+   Modifications Log
+   Ver   Date         Author                    Modification
+   1.0   09-15-2025   david.diop.ext@suez.com   Initial Version
+   -->
+<template>
+   <template if:true={readyToRender}>
+      <div class="tab-header">
+         <div class="tab-container">
+            <button class={tabClassInfosGenerales} onclick={selectInfosGenerales}>
+            Informations générales
+            </button>
+            <!--<button class={tabClassListeSites} onclick={selectSite}>
+               Liste des sites
+               </button>-->
+            <button class={tabClassFacturation} onclick={selectFacturation}>
+            Facturation électronique
+            </button>
+            <button class={tabClassAdresse} onclick={selectAdresse}>
+            Adresse et coordonnées
+            </button>
+            <button class={tabClassInfoBancaires} onclick={selectInfosBancaires}>
+            Informations bancaires
+            </button>
+         </div>
+         <div class="tab-content">
+            <template if:true={isInfosGenerales}>
+               <div class="iframe-container">
+                  <c-ppro-handle-infos-generales-contrat-l-w-c record-id={assetId}></c-ppro-handle-infos-generales-contrat-l-w-c>
+               </div>
+            </template>
+            <template if:true={islisteSites}>
+               <div class="iframe-container">    </div>
+            </template>
+            <template if:true={isFacturation}>
+               <div class="iframe-container">
+                  <c-ppro-handle-infos-facturation-generales-contrat-l-w-c record-id={assetId} ></c-ppro-handle-infos-facturation-generales-contrat-l-w-c>
+               </div>
+            </template>
+            <template if:true={isAdresse}>
+               <div class="iframe-container">
+                  <c-ppro-lcp-contrats-adresse-coordonnees record-id={assetId}></c-ppro-lcp-contrats-adresse-coordonnees>
+               </div>
+            </template>
+            <template if:true={isInfosBancaires}>
+               <div class="iframe-container">
+                  <c-ppro-lcp-infos-bancaires record-id={assetId}></c-ppro-lcp-infos-bancaires>
+               </div>
+            </template>
+         </div>
+      </div>
+   </template>
+</template>

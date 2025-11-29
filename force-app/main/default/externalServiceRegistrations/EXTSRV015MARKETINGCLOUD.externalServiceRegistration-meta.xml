@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>EXTSRV015MARKETINGCLOUD</label>
+    <namedCredentialReference>MC001_MarketingCloudMC</namedCredentialReference>
+    <operations>
+        <active>true</active>
+        <name>getdataextensionrows</name>
+    </operations>
+    <registrationProviderType>Custom</registrationProviderType>
+    <schema>{
+  &quot;openapi&quot;: &quot;3.0.1&quot;,
+  &quot;info&quot;: {
+    &quot;title&quot;: &quot;Marketing Cloud REST API&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;
+  },
+  &quot;servers&quot;: [{
+    &quot;url&quot;: &quot;https://mcv5g4s31n27q2vym4y-23lvdbh4.rest.marketingcloudapis.com&quot;
+  }],
+
+
+  &quot;paths&quot;: {
+    &quot;/data/v1/customobjectdata/key/{Key}/rowset&quot;: {
+      &quot;get&quot;: {
+        &quot;summary&quot;: &quot;Get Data Extension Rows&quot;,
+        &quot;description&quot;: &quot;Retrieves rows from the specified Data Extension using its External Key&quot;,
+        &quot;operationId&quot;: &quot;getDataExtensionRows&quot;,
+        &quot;parameters&quot;: [{
+          &quot;name&quot;: &quot;Key&quot;,
+          &quot;in&quot;: &quot;path&quot;,
+          &quot;description&quot;: &quot;The external key of the Data Extension&quot;,
+          &quot;required&quot;: true,
+          &quot;schema&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }],
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Success&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+
+                    &quot;links&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;self&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    },
+                    &quot;requestToken&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;tokenExpireDateUtc&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;customObjectId&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;customObjectKey&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;pageSize&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;page&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;count&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;top&quot;: {
+                      &quot;type&quot;: &quot;string&quot;
+                    },
+                    &quot;items&quot;: {
+                      &quot;type&quot;: &quot;array&quot;,
+                      &quot;items&quot;: {
+                        &quot;type&quot;: &quot;object&quot;,
+                        &quot;properties&quot;: {
+                          &quot;keys&quot;: {
+                            &quot;type&quot;: &quot;object&quot;,
+                            &quot;properties&quot;: {
+                              &quot;subscriberkey&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;jobid&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;listid&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;batchid&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;senddate&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              }
+                            }
+                          },
+                          &quot;values&quot;: {
+                            &quot;type&quot;: &quot;object&quot;,
+                            &quot;properties&quot;: {
+                              &quot;webviewurl&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;emailname&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;emailsubject&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;fromname&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;fromemail&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;dynamicemailsubject&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;caseid&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                              &quot;ownerid&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              },
+                               &quot;casenumber&quot;: {
+                                &quot;type&quot;: &quot;string&quot;
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;401&quot;: {
+            &quot;description&quot;: &quot;Not Authorized&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;documentation&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;errorcode&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;message&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;403&quot;: {
+            &quot;description&quot;: &quot;Not Authorized&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;documentation&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;errorcode&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;message&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;404&quot;: {
+            &quot;description&quot;: &quot;Not Authorized&quot;,
+            &quot;content&quot;: {
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;documentation&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;errorcode&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;message&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  &quot;components&quot;: {
+    &quot;securitySchemes&quot;: {
+      &quot;marketingCloudAuth&quot;: {
+        &quot;type&quot;: &quot;oauth2&quot;,
+        &quot;flows&quot;: {
+          &quot;clientCredentials&quot;: {
+            &quot;tokenUrl&quot;: &quot;https://mcv5g4s31n27q2vym4y-23lvdbh4.auth.marketingcloudapis.com/v2/token&quot;,
+            &quot;scopes&quot;: {}
+          }
+        }
+      }
+    }
+  },
+  &quot;security&quot;: [{
+    &quot;marketingCloudAuth&quot;: []
+  }]
+}</schema>
+    <schemaType>OpenApi3</schemaType>
+    <serviceBinding>{&quot;host&quot;:&quot;mcv5g4s31n27q2vym4y-23lvdbh4.rest.marketingcloudapis.com&quot;,&quot;basePath&quot;:&quot;&quot;,&quot;allowedSchemes&quot;:[&quot;HTTPS&quot;],&quot;requestMediaTypes&quot;:[],&quot;responseMediaTypes&quot;:[],&quot;compatibleMediaTypes&quot;:{},&quot;extensions&quot;:{}}</serviceBinding>
+    <status>Complete</status>
+    <systemVersion>7</systemVersion>
+</ExternalServiceRegistration>

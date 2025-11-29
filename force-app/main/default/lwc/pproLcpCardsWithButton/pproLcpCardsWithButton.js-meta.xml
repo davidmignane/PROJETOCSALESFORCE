@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+      <masterLabel>PPRO cards avec button</masterLabel>
+    <description>PPRO cards avec button</description>
+    <targets>
+    <target>lightningCommunity__Page</target>
+    <target>lightningCommunity__Default</target>
+  </targets>
+   <targetConfigs>
+    <targetConfig targets="lightningCommunity__Default">
+      <property name="bloc1" type="String" default="Vous êtes intéressé(e) par cette solution ?" label="bloc de text 1" description="bloc de text 1" />
+      <property name="blocTexte2" type="String" default="Cliquez pour télécharger notre brochure" label="bloc de texte 2" description="bloc de texte 2" />
+      <property name="btn1" type="String" default="Contactez-nous" label="label du premier bouton" description="label du premier bouton" />
+      <property name="btn2" type="String" default="Telecharger la brochure" label="label du bouton 2" description="label du bouton 2" />
+      <property name="couleurButton" type="String" default="Contactez-nous" label="couleur du bouton" description="couleur du bouton" />
+      <property name="couleurBloc" type="String" default="Contactez-nous" label="couleur du bloc" description="couleur du bloc" />
+      <property name="couleurTextbtn" type="String" default="rgba(3, 15, 64, 1)" label="couleur du texte bouton" description="couleur du bloc" />
+      <property name="couleurFondbtn" type="String" default="rgba(3, 15, 64, 1)" label="couleur de fond des boutons" description="couleur de fond des boutons" />
+      <property name="couleurTexte" type="String" default="rgba(255, 255, 255, 1)" label="couleur du texte hors bouton" description="couleur du texte hors bouton" />
+      <property name="iconBouton" type="String" datasource="icon-download-white,icon-download-black" label="icon du bouton télécharger" description="icon du boutin télécharger" />
+      <property name="iconBoutonContacterNous" type="String" datasource="headphonCustomerSupport_white,headphonCustomerSupport_black" label="icon du bouton Ccontactez-nous" description="icon du boutin contactez-nous" />
+      <property name="brochureKeyId" type="ContentReference" label="brochure de la page" description="document pdf correspond à la brochure de la page" />
+      
+    </targetConfig>
+  </targetConfigs>
+</LightningComponentBundle>

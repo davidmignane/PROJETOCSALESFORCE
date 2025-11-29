@@ -1,0 +1,61 @@
+/* Pagination */
+/* .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    gap: 16px;
+    width: 119px;
+    height: 32px;
+}
+.page-info {
+    width: 32px;
+    height: 32px;
+    text-align: center; 
+    line-height: 32px;   
+} */
+ 
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    width: 119px;
+    height: 32px;
+}
+.page-info {
+    width: 23px;
+    height: 32px;
+    padding-bottom: 4px;
+    padding-top: 4px;
+
+}
+.arrow {
+    height: 24px;
+    width: 24px;
+    background-color: #030F40;
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+
+.arrow.disabled {
+    cursor: not-allowed;
+    background-color: #ABAFBF;
+}
+
+.arrow-icon {
+    width: 7.5px;
+    height: 13.5px;
+    cursor: pointer;
+    position: absolute;
+    padding: 0;
+}
+
+.arrow.disabled img {
+    pointer-events: none;
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Description : Gestion du ByPass sur les RV de l&apos;objet Interlocuteur : RV concernée &quot;FormatMobilePhone&quot;</description>
+    <isLicensed>false</isLicensed>
+    <label>CP_RV004Interlocuteur_FormatMobilePhone</label>
+</CustomPermission>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_DRC_MTC_NATIONAL</name>
+    </customPermissions>
+    <description>Permission Set attribuée aux utilisateurs du rôle DRC MTC National et ses enfants pour activer la règle de validation</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS_DRC_MTC_NATIONAL</label>
+</PermissionSet>

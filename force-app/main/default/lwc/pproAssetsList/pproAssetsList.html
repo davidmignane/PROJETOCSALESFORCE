@@ -1,0 +1,102 @@
+<template>
+    <div class="page-container">
+        <div class="search-bar-container">
+            <div class="site-label">
+                <label class="site-text">{pageTitle}</label>
+            </div>
+            <div class="search-export-container">
+
+            <lightning-input class="search" type="search"
+                placeholder="Rechercher un contrat, un site, un matricule compteur..." value={searchKey}
+                onchange={handleSearch} label="">
+            </lightning-input>
+            <lightning-button label="Exporter mes données" icon-name="utility:download" onclick={handleDownload}
+                        class="export-button">
+            </lightning-button>
+            </div>
+        </div>
+        <template if:true={isLoading}>
+            <div class="spinner-container">
+                <lightning-spinner alternative-text="Chargement..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template if:true={showSearch}>
+            <div class="table-container">
+                <table>
+                    <thead class="header">
+                        <tr>
+                            <th class="resizable thClass thClassRefCl">
+                                <span class="refContratTitle titleHeader">Référence contrat</span>
+                                <span class="sort-arrow"   data-field="PPRO_ODY_Compte_Id__c"  onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+                            <th class="resizable thClass thClassEF">
+                                <span class="efTitle titleHeader">Entité</span>
+                                <span class="sort-arrow" data-field="efName" onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+
+                            <th class="resizable thClass thClassSite">
+                                <span class="siteTitle titleHeader">Nom/Adresse du site</span>
+                                <span class="sort-arrow" data-field="name" onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+
+                            <th class="resizable thClass thClassMatricule">
+                                <span class="matriculeTitle titleHeader">Matricule compteur</span>
+                                <span class="sort-arrow"   data-field="Matricule_compteur_actif__c"  onclick={sortByField}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+
+                            <th class="resizable  thClassStatus">
+                                <span class="statusTitle titleHeader">Statut</span>
+                                <span class="sort-arrow" onclick={sortByStatus}>↓</span>
+                                <div class="resize-handle" onmousedown={handleResize}></div>
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody class="tableau">
+                        <template for:each={paginatedAssets} for:item="asset">
+                            <tr key={asset.Id} class={asset.rowClass}>
+                                <td class='tdClass tdClassRef'>{asset.PPRO_ODY_Compte_Id__c}</td>
+                                <td class='tdClass thClassEF'>
+                                    <span class="truncate" title={asset.efName}>
+                                        {asset.efName}
+                                    </span>
+                                </td>
+                                <td class='tdClass tdClassSite'>
+                                    <span class="truncate" title={asset.name}>
+                                        {asset.name}
+                                    </span>
+                                </td>
+                                <td class='tdClass tdClassMatricule'>{asset.Matricule_compteur_actif__c}</td>
+                                <td class="tdClass tdClassStatus">
+                                    <span class={asset.statusClass}>{asset.StatutService__c}</span>
+                                </td>
+                                <td class="tdClass tdClassSelect">
+                                    <span class="select-action" onclick={handleSelect}
+                                        data-efid={asset.EntiteFacturation__c} data-sitename={asset.Site__r.Name}
+                                        data-id={asset.Id}>
+                                        Sélectionner →
+                                    </span>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination">
+                <span class={prevArrowClass} onclick={prevPage}>
+                    <img src={arrowLeft} class="arrow-icon" />
+                </span>
+
+                <span class="page-info">{currentPage}/{totalPages}</span>
+
+                <span class={nextArrowClass} onclick={nextPage}>
+                    <img src={arrowRight} class="arrow-icon" />
+                </span>
+            </div>
+        </template>
+    </div>
+</template>

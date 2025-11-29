@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>ASS001_Assignation_Sujet_INF</name>
+        <label>ASS001 Assignation Sujet INF</label>
+        <locationX>578</locationX>
+        <locationY>458</locationY>
+        <assignmentItems>
+            <assignToReference>SujetDossierOdy</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GR06_Get_Record_Transco_Sujet_MAJ_Dimelo.output5__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>DC_0021_Dossier_ASI</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>ASS2</name>
+        <label>ASS2</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>VarCom1</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>VarCom2</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>VarCom3</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>VarNature</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AssignementNature</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>ASS_0020_ASI</name>
+        <label>ASS 0020 - ASI</label>
+        <locationX>578</locationX>
+        <locationY>758</locationY>
+        <assignmentItems>
+            <assignToReference>VarEmmDem</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Input_Demande.Date_ASI_DSI__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AssignementNature</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>ASS_DateEMDEM</name>
+        <label>ASS DateEMDEM</label>
+        <locationX>666</locationX>
+        <locationY>1250</locationY>
+        <assignmentItems>
+            <assignToReference>DateEMDEM</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>String_DateEMDEM</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>AssignementNature</name>
+        <label>AssignementNature</label>
+        <locationX>534</locationX>
+        <locationY>1034</locationY>
+        <assignmentItems>
+            <assignToReference>VarNature</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>formNatureDeLaDemande</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>callFrom</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_5</name>
+        <label>Assignment 5</label>
+        <locationX>50</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>VarCom1</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Input_Demande.CommunicationsSortantesMail__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>VarCom2</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Input_Demande.CommunicationsSortantesCourrier__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>VarCom3</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Input_Demande.CommunicationsSortantesSMS__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>VarNature</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>AssignementNature</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>callFrom</name>
+        <label>callFrom</label>
+        <locationX>534</locationX>
+        <locationY>1142</locationY>
+        <defaultConnector>
+            <targetReference>ASS_DateEMDEM</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>apex</defaultConnectorLabel>
+        <rules>
+            <name>flow</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>callfromflow</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CreationDossier_ODY</targetReference>
+            </connector>
+            <label>flow</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DC002_Assignation_Sujet</name>
+        <label>DC002 Assignation Sujet</label>
+        <locationX>710</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>DC_0021_Dossier_ASI</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Sujet_MAJ_Oui</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Input_Demande.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>MAJ</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR06_Get_Record_Transco_Sujet_MAJ_Dimelo</targetReference>
+            </connector>
+            <label>Sujet MAJ = Oui</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Dans le cadre d&apos;une création d&apos;un dossier ASI dans Odyssée, l&apos;Id Compte ODY ne doit pas être envoyé dans l&apos;appel WS.</description>
+        <name>DC_0021_Dossier_ASI</name>
+        <label>DC 0021 Dossier ASI</label>
+        <locationX>710</locationX>
+        <locationY>650</locationY>
+        <defaultConnector>
+            <targetReference>AssignementNature</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Dossier_ASI_ou_DSI_Oui</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Input_Demande.TypologieDemande__r.Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ASI</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Input_Demande.TypologieDemande__r.Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>DSI - Départ Signalé</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASS_0020_ASI</targetReference>
+            </connector>
+            <label>Dossier ASI  ou DSI Oui</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Type_Inf_ou_Autre_Type</name>
+        <label>Type Inf ou Autre Type</label>
+        <locationX>534</locationX>
+        <locationY>134</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Type_Information_avec_Contact</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Input_Demande.TypologieDemande__r.SousType__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Information</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Input_Demande.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Clôturée traitée avec contact sortant</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assignment_5</targetReference>
+            </connector>
+            <label>Type Information avec Contact</label>
+        </rules>
+        <rules>
+            <name>Type_Information_sans_Contact</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Input_Demande.TypologieDemande__r.SousType__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Information</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Input_Demande.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Clôturée Traitée sans contact sortant</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ASS2</targetReference>
+            </connector>
+            <label>Type Information sans Contact</label>
+        </rules>
+        <rules>
+            <name>Autre_Type</name>
+            <conditionLogic>(1 AND 2 AND 3 AND 4 AND 5  ) OR (1 AND 2  AND 5)</conditionLogic>
+            <conditions>
+                <leftValueReference>Input_Demande.ODYSiteID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Input_Demande.ODYDossierID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Input_Demande.CreatedBy.Alias</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>autoproc</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Input_Demande.Origin</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Email</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Input_Demande.Soustype__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Information</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>DC002_Assignation_Sujet</targetReference>
+            </connector>
+            <label>Autre Type</label>
+        </rules>
+    </decisions>
+    <description>21/02/2024 KB : Gestion Prospect + Ajout du &apos;Créer par: &apos; dans la formule du commentaire + Correction MessageSynchro av Update record
+26/02/2024 KB : Ajout de la date emménagement ou déménagement pour la création de dossier ASI ou DSI
+04/03/2024 KB : Modification du commentaire envoyé à ODY : &apos;Modifier &quot;Créer par&quot; en =&gt; &quot;Créé par&quot; + Remplacer le nom du propriétaire de la demande par son : [RôleUtilisateurILIADE] - [GreenID]
+14/03/2024 KB : Bug 357079: Changer le commentaire erreur de synchro
+05/04/2024 - KB : User Story 357991: [EAU] Envoyer l&apos;ID Compte sur certaines demandes MPA
+29/04/2024 - KB : User Story 360639: [EAU] Envoyer l&apos;ID Compte pour prospect ARR
+04/06/24 - DD : User Story 356401/361834 Modif DEC  type Inf ou Autre Type
+15/07/2024 - ADIA - retrait nature demande
+22/07/2024 - KB - US 364353 - Gestion de l&apos;état &apos;Réactivé&apos; des EFs
+16/09/2024 - KB - User Story 365945:  Message de &quot;non&quot; synchronisation demande INF
+17/10/2024 - MZ- 365990 : modification de la formule &quot;Description_UserName&quot;
+24/10/2024 - sbh - 367676 [TECH] Retravailler les flow autour de la création d&apos;un dossier
+13/11/2024 - MZ - 368182 Ajout de la formule formNatureDeLaDemande
+20/11/2024 - MZ - 368182 AssignementNature pour tout type de demande (inf et non inf)
+4/12/2024 - DD - 366743 - [Gestion de la demande] Création d&apos;un champ &quot;Email client&quot;
+07/02/2025 - DD- 374557 - Synchroniser les demandes une fois que le batch de rattrapage a rejoué les EF
+23/09/2025 - DYA - 383508 - [EAU][GC] : synchroniser les demandes sortantes avec des dossiers ODY (ajout valeur formule)</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Description_UserName</name>
+        <dataType>String</dataType>
+        <expression>{!Input_Demande.CommentaireInterne__c}+ BR() &amp; &quot;Créé par : &quot;+{!$UserRole.Name}+&quot;  -  &quot;+{!$User.FederationIdentifier}+&quot; - Demande ILIADE n°&quot; +{!Input_Demande.CaseNumber}</expression>
+    </formulas>
+    <formulas>
+        <name>formNatureDeLaDemande</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+    {!Input_Demande.Nature__c},
+    &quot;Demande&quot;, &quot;DEMANDE&quot;,
+    &quot;Réclamation&quot;, &quot;RECLAMATION&quot;,
+    &quot;Interne&quot;, &quot;INTERNE&quot;,
+    &quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>MessageErreurSynchro</name>
+        <dataType>String</dataType>
+        <expression>IF( AND(
+               {!Input_Demande.TypologieDemande__r.Demande_Client__c} = true, 
+               {!Input_Demande.TypologieDemande__r.Demande_Prospect__c} = false, 
+               ISPICKVAL({!Input_Demande.EntiteDeFacturationDemande__r.Client_Prospect__c},  &apos;prospect&apos;)
+              ), 
+       &quot;Demande non synchronisée à ODYSSEE : Cette typologie de demande ne peut être utilisée avec une EF  Client Prospect.&quot;,
+         IF(  AND (
+                        {!Input_Demande.TypologieDemande__r.Demande_Client__c} = false, 
+                        {!Input_Demande.TypologieDemande__r.Demande_Prospect__c} = true, 
+                        OR( ISPICKVAL({!Input_Demande.EntiteDeFacturationDemande__r.Client_Prospect__c},  &apos;Client Actif&apos;),
+                               ISPICKVAL({!Input_Demande.EntiteDeFacturationDemande__r.Client_Prospect__c},  &apos;Client Inactif&apos;),
+                               ISPICKVAL({!Input_Demande.EntiteDeFacturationDemande__r.Client_Prospect__c},  &apos;Client réactivé&apos;)
+                         )
+                 ),&quot;Demande non synchronisée à ODYSSEE : Cette typologie de demande ne peut être utilisée avec une EF Client Actif/Inactif.&quot;, 
+                       IF(AND(
+                                     ISPICKVAL({!Input_Demande.TypologieDemande__r.SousType__c}, &apos;Information&apos;),
+                                    {!Input_Demande.EntiteDeFacturationDemande__r.Id} = &apos;&apos;
+                                    ) ,
+                            &quot;Demande non synchronisée à ODYSSEE : aucune EF n&apos;a été associée à la demande&quot; ,
+                            &quot;Vous ne pouvez pas créer une demande de cette typologie sur l&apos;EF sélectionnée prospect ou client. Cette demande n&apos;est pas synchronisée avec Odyssée.&quot;)
+                  )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>String_DateEMDEM</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!VarEmmDem})</expression>
+    </formulas>
+    <interviewLabel>CUST_ALF[xxx]_[Libelle] {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CUST_ALF021_CretationDossierAvEtSansContactViaApex</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Récupération de la valeur pour la caractéristique du sujet des dossiers de type MAJ</description>
+        <name>GR06_Get_Record_Transco_Sujet_MAJ_Dimelo</name>
+        <label>GR06 - Get Record Transco Sujet MAJ Dimelo</label>
+        <locationX>578</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ASS001_Assignation_Sujet_INF</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>creationDossier</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>input1__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Input_Demande.Type</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>input2__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Input_Demande.Soustype__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Transcodification__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>output5__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>408</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Type_Inf_ou_Autre_Type</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>CreationDossier_ODY</name>
+        <label>CreationDossier ODY</label>
+        <locationX>402</locationX>
+        <locationY>1250</locationY>
+        <flowName>CUST_ALF034_CreationDossierOdysse</flowName>
+        <inputAssignments>
+            <name>Description</name>
+            <value>
+                <elementReference>Description_UserName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Input_Demande</name>
+            <value>
+                <elementReference>Input_Demande</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>SujetDossierOdy</name>
+            <value>
+                <elementReference>SujetDossierOdy</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>VarCom1</name>
+            <value>
+                <elementReference>VarCom1</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>VarCom2</name>
+            <value>
+                <elementReference>VarCom2</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>VarCom3</name>
+            <value>
+                <elementReference>VarCom3</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>VarEmmDem</name>
+            <value>
+                <elementReference>VarEmmDem</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>VarIOdyCompteId</name>
+            <value>
+                <elementReference>VarIOdyCompteId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>VarNature</name>
+            <value>
+                <elementReference>VarNature</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <variables>
+        <name>callfromflow</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>DateEMDEM</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>Id_CompteOdy</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Input_Demande</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>SujetDossierOdy</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>VarCom1</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>VarCom2</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>VarCom3</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>VarEmmDem</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>VarIdCompteOdy</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>VarIOdyCompteId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>VarNature</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permet d&apos;annuler une demande si elle n&apos;a pas de contact, compte et/ou typologie.</description>
+    <flowDefinition>SCEENFLOW_AnnulationDemande</flowDefinition>
+    <label>Annuler la demande</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

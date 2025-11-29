@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Demande: Gestion du ByPass Ss_TypeObligatoireSi_S_TypeEgaleINF</description>
+    <isLicensed>false</isLicensed>
+    <label>CP_DemandeRV006Ss_TypeObligatoireSi_S_TypeEgaleINF</label>
+</CustomPermission>

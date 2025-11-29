@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_Asset_Bypass_Flow</name>
+    </customPermissions>
+    <description>Permission gérant l&apos;ensemble des ByPass Flow pour l&apos;objet Asset [Service souscrit]</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS_Flow_Asset</label>
+</PermissionSet>

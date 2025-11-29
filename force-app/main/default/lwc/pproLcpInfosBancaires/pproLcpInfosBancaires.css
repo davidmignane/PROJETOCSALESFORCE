@@ -1,0 +1,205 @@
+*, ::after, ::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.form-container {
+    background-color: rgba(244, 248, 255, 1);
+    /* padding: 30px; */
+  /*   margin-top: 32px; */
+    margin-bottom: 32px;
+    border-radius: 16px;
+
+}
+.row {
+    display: flex;
+    flex-direction: row;
+}
+:host{
+    width: 100%;
+}
+
+/* two-column layout */
+.row:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.column {
+    float: left;
+    width: 50%;
+    padding-right: 32px;
+    padding-top: 24px;
+    padding-left: 32px;
+    padding-bottom: 32px;
+}
+
+@media screen and (max-width: 780px) {
+    .column {
+        width: 100%;
+        /* margin-bottom: 16px; */
+        padding-top: 0;
+        padding-bottom: 0;
+        
+    }
+    .row{
+        flex-direction: column;
+        gap: 24px;
+    }
+}
+
+/* label above each field */
+.field-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--Text-text-base, #030F40);
+    font-family: 'DINPro';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+/* input + button wrapper */
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #CCC;
+}
+
+.input-wrapper input {
+    flex: 1;
+    border: none;
+    padding-top: 8px;
+    padding-bottom: 16px;
+    background: transparent;
+    color: var(--Colors-grayscale-gray-800, #343A40);
+    font-family: 'DINPro';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    outline: none;
+}
+
+.input-wrapper button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-left: 8px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-wrapper button:hover {
+    opacity: 0.8;
+}
+
+
+.input-edit {
+    display: flex;
+    align-items: center;
+}
+
+.input-edit-field { 
+    flex: 1;
+    color: var(--Colors-Neutral-expert-blue, #030F40);
+    /* button1 */
+    font-family: 'DINPro';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    padding: 12px 12px 12px 16px;
+
+    border-radius: 4px;
+    border: 1px solid var(--Colors-Neutral-blue-1, #3D466C);
+    background: var(--Background-bg-primary, #FFF);
+}
+
+.error-input {
+
+    flex: 1;
+    color: var(--Colors-Neutral-expert-blue, #030F40);
+    /* button1 */
+    font-family: 'DINPro';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    padding: 12px 12px 12px 16px;
+
+    border-radius: 4px;
+    border: 1.5px solid #c23934;;
+    background: var(--Background-bg-primary, #FFF);
+}
+
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.btn-cancel {
+    background: transparent;
+
+    color: var(--Colors-Neutral-expert-blue, #030F40);
+    text-align: center;
+    font-family: 'DINPro-medium';
+    font-size: 0.8rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+
+    padding: 15px 16px;
+    cursor: pointer;
+
+    border-radius: 4px;
+    border: 1px solid var(--Colors-Neutral-expert-blue, #030F40);
+}
+
+.btn-validate {
+    border: none;
+    padding: 15px 16px;
+    cursor: pointer;
+    color: var(--Colors-grayscale-white, #FFF);
+    font-family:  'DINPro-medium';
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+
+    border-radius: 4px;
+    background: var(--Colors-Neutral-expert-blue, #030F40);
+}
+
+/* Hover states */
+.btn-cancel:hover {
+    background: var(--Background-bg-base, #F4F8FF);
+}
+
+.btn-validate:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .button-group {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .button-group button {
+    flex: 0 0 auto;
+    width: auto; 
+    max-width: 100%;
+  }
+  .button-group .btn-validate { order: -1; }
+  .tab-container {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,110 @@
+<!--
+  @description       : 
+  @author            : Madicke Balde
+  @group             : 
+  @last modified on  : 09-22-2025
+  @last modified by  : Madicke BALDE 
+  Modifications Log
+  Ver   Date         Author                    Modification
+-->
+<template>
+    <div class="page">
+        <header>
+            <div class="navbar" role="navigation" aria-label="Primary">
+                <!-- Burger should be a button for a11y -->
+                
+                     <button
+                    class="burger-menu"
+                    type="button"
+                    title="Ouvrir le menu"
+                    aria-label="Ouvrir le menu"
+                    onclick={handleBurgerClick}
+                    aria-expanded={isNavExpanded}
+                    aria-controls="primary-navigation"
+                >
+                    <img src={burger_icon} alt="" aria-hidden="true"  onclick={handleTogleNavigation}/>
+                </button>
+                <!--  <c-ppro-sub-header menu-name="PPRO_SubHeader"></c-ppro-sub-header>  -->
+
+              
+               
+                <div class="section-logo">
+                    <img src={LogoSuez} class="logo-marque" alt="SUEZ" onclick={handleNavigation} />
+                    <img src={IframeBarHeader} alt="Marque" />
+                    <span class="text-logo">Entreprises & Administrations</span>
+                </div>
+
+                <template if:true={showMenu}>
+                    <div class="navbar-right" id="primary-navigation">
+                        <template if:true={showExtraButtons}>
+                            <div class="aide-contact">
+                                <!-- Bind a real URL; avoid empty href -->
+                                <a href={helpUrl} class="help-link">
+                                    <img src={help_icon_2} class="help_icon_style" alt="" aria-hidden="true" />
+                                    <span class="help-txt">Aide et contact</span>
+                                </a>
+                            </div>
+                        </template>
+
+                       <!--  <img src={devider_barre_icon} class="divider-bar" alt="" aria-hidden="true" /> -->
+
+                        <template if:true={fullName}>
+                            <div
+                                class="bnt-profile"
+                                id="btn-user-profile"
+                                onmouseover={handleMouseOver}
+                                onmouseleave={handleMouseLeave}
+                            >
+                                <button
+                                    class="espace-client-button"
+                                    type="button"
+                                    aria-haspopup="menu"
+                                    aria-expanded={isDropdownOpen}
+                                    aria-controls="user-menu"
+                                    onclick={toggleDropdown}
+                                >
+                                    <span class="user-name">{fullName}</span>
+                                    <img src={vector_icon} class="vtc-icon" alt="" aria-hidden="true" />
+                                    <img src={profile_icon} class="icon-profile" alt="Profil utilisateur" />
+                                </button>
+
+                                <div class={dropdownClass} id="user-menu" role="menu" aria-label="Menu utilisateur">
+                                    <div class="btn-dropdown">
+                                        <div class="dropdown-arrow" aria-hidden="true"></div>
+                                        <ul class="menu-dropdow" role="none">
+                                            <template for:each={menuItems} for:item="item">
+                                                <li
+                                                    key={item.id}
+                                                    data-id={item.id}
+                                                    onmouseover={handleMouseOverli}
+                                                    onmouseleave={handleMouseLeaveli}
+                                                    role="none"
+                                                >
+                                                    <c-ppro-lcp-navigation-items item={item}></c-ppro-lcp-navigation-items>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                        <div class="footer-menu">
+                                            <img
+                                                src={icon_divider_horizontal}
+                                                class="dtm-image"
+                                                alt=""
+                                                aria-hidden="true"
+                                            />
+                                            <div class="btn-logout">
+                                                <a href={logoutLink} class="btn-style-menu">
+                                                    <img src={icon_bnt_logout} alt="" aria-hidden="true" />
+                                                    <span class="txtLogout">Déconnexion</span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </header>
+    </div>
+</template>

@@ -1,0 +1,23 @@
+<template>
+     <div class="brochuresConnect" data-id="bloc">
+            <div class="principalDivConnect">
+                <h2 class="card-titleBox" data-id="titreId-1">{bloc1}</h2>
+                <h3 data-id="titreId-2">{blocTexte2}</h3>
+                <div class="brochures-allButtonConnect"> 
+                    <template if:true={showExtraButtons}>
+                    <button  aria-label="Contactez-nous" class="brochures-buttonConnect" data-id="bnt-style1">
+                        <img src={iconContacterNous} alt="listen" class="brochureIcon" />
+                    {btn1}</button>
+                    </template>
+
+                    <button  aria-label="Télecharger la brochure"    data-id="bnt-style2" onclick={handleTelechargerPDF} class="brochures-buttonConnect">
+                        <img src={iconBtn} alt="listen" class="brochureIcon" />
+                        
+                        {btn2}</button>
+                </div>
+            </div>
+            
+      </div>
+     <c-ppro-telecharger-pdf></c-ppro-telecharger-pdf>
+
+</template>

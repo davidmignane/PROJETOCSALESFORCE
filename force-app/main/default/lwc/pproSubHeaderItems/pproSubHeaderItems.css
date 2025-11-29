@@ -1,0 +1,36 @@
+*, ::after, ::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+ a {
+    text-decoration: none  !important;
+ }
+
+
+.profile-item{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+ 
+.title-menu{
+        color: rgba(255, 255, 255, 1);
+        font-family: 'DINPro-medium';
+        font-size: 1rem;
+        user-select: none;
+}
+
+.hideImg{
+    display: none;
+}
+.showImg{
+    display: inline-block;
+}
+
+
+
+.profil{
+     display: flex;
+}

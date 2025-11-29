@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PSD_ByPass_Flow</label>
+    <permissionSets>PS_FLOW_AFTERSAVE_CASE</permissionSets>
+    <permissionSets>PS_FLOW_AFTERSAVE_CUST_TRIG013_AU_EntiteFacturation</permissionSets>
+    <permissionSets>PS_FLOW_AFTERSAVE_CUST_TRIG016_BU_EntiteFacturation</permissionSets>
+    <permissionSets>PS_FLOW_AFTERSAVE_Cr_ationAutomatiqueDemande_MajEF</permissionSets>
+    <permissionSets>PS_FLOW_AFTERSAVE_Cr_ationDemandeAutomatique_MajSite</permissionSets>
+    <permissionSets>PS_FLOW_AFTERSAVE_GestionEmailEntrantsDemande</permissionSets>
+    <permissionSets>PS_FLOW_AfterSaveCOMPTESirenExistant</permissionSets>
+    <permissionSets>PS_FLOW_AfterSaveFlow_NombreDeContacts_DerierContactInterlocuteur_ALaCreation</permissionSets>
+    <permissionSets>PS_FLOW_AfterSaveFlow_NombreDeContacts_DerierContactInterlocuteur_ALaSuppression</permissionSets>
+    <permissionSets>PS_FLOW_AutolaunchedFlow_AFTERSAVE_MajAutoCoordonneesEF</permissionSets>
+    <permissionSets>PS_FLOW_AutolaunchedFlow_AfterSave_NBContactCompteAlaSuppression</permissionSets>
+    <permissionSets>PS_FLOW_AutolaunchedFlow_AfterSave_NBContactCompteCreatedUpdated</permissionSets>
+    <permissionSets>PS_FLOW_AutolaunchedFlow_ChangementRecordTypeDemandeClos</permissionSets>
+    <permissionSets>PS_FLOW_AutolaunchedFlow_FlowComptageNombreContactDemande</permissionSets>
+    <permissionSets>PS_FLOW_AutolaunchedFlow_RegleChangementStatutApres10J</permissionSets>
+    <permissionSets>PS_FLOW_SCREENFLOW_Cr_ation_Prospect_RAPV2</permissionSets>
+    <permissionSets>PS_FLOW_SCREENFLOW_CreationDemandeDepuisInterlocuteur</permissionSets>
+    <permissionSets>PS_FLOW_SCREENFLOW_DeposeIndex</permissionSets>
+    <permissionSets>PS_FLOW_SCREENFLOW_HistoriqueDossierEntiteFacturation</permissionSets>
+    <permissionSets>PS_FLOW_SCREENFLOW_HistoriquePDS</permissionSets>
+    <permissionSets>PS_FLOW_SCREENFLOW_ParcoursCreationCompteInterlocuteur</permissionSets>
+    <permissionSets>PS_FLOW_SCREENFLOW_PropagationEFInterlocuteur</permissionSets>
+    <permissionSets>PS_FLOW_SCREENFLOW_PropagationInterlocuteurVersCompteEF</permissionSets>
+    <permissionSets>PS_FLOW_SCREENFLOW_SoldeFacture</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

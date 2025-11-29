@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PSG002_MONITORING</label>
+    <permissionSets>PS014_TECH_AccessActeurInterfaceTechFields</permissionSets>
+    <permissionSets>PS015_TECH_AccessSiteInterfaceTechFields</permissionSets>
+    <permissionSets>PS016_TECH_AccessCompteInterfaceTechFields</permissionSets>
+    <permissionSets>PS017_TECH_AccessEDCInterfaceTechFields</permissionSets>
+    <permissionSets>PS018_TECH_AccessPDSInterfaceTechFields</permissionSets>
+    <permissionSets>PS019_TECH_AccessDossierInterfaceTechFields</permissionSets>
+    <permissionSets>PS020_TECH_AccessIntegrationlogFields</permissionSets>
+    <permissionSets>PS021_TECH_RCDSPLUNKConnectedApp</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

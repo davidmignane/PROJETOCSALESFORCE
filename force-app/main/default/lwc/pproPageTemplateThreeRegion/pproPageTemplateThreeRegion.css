@@ -1,0 +1,29 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Hauteur minimale = hauteur de la fenêtre */
+}
+
+.custom-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+main {
+  flex: 1; /* occupe l'espace entre header et footer */
+  display: flex; /* active flexbox */
+  justify-content: center; /* centre horizontalement */
+  align-items: center; /* centre verticalement */
+  height: calc(100vh - var(--header-height) - var(--footer-height));
+}
+
+.responsive-padding {
+  padding-top: 1.5rem;
+}
+
+.footer {
+ /*  background-color: #f2f2f2; */
+ /*  padding: 1rem;
+  text-align: center; */
+}

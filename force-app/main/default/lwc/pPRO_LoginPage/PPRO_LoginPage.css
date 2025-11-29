@@ -1,0 +1,122 @@
+:host {
+    display: block;
+    padding: 16px;
+}
+
+.login-container {
+    display: flex;
+    width: 672px;
+    padding: 32px 40px;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    border-radius: 16px;
+    background-color: #FFF; /* Utilisation de background-color au lieu de background */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+}
+
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    display: flex;
+    padding: 12px 16px;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 100%;
+    background: var(--Couleurs-fonctionelles-Grey-0, #F4F8FF);
+}
+
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+}
+
+.password-container .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.stay-connected {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.stay-connected-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.forgot-password {
+    color: var(--Text-text-base, #030F40);
+    font-family: 'DIN Pro';
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+}
+
+.login-button {
+    display: flex;
+    padding: 15px 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 4px;
+    background: var(--Colors-Neutral-expert-blue, #030F40);
+    color: white;
+    border: none;
+    cursor: pointer;
+    width: auto; /* Ajustement de la largeur */
+}
+
+.login-button:hover {
+    background-color: #020c30;
+}
+
+.help-link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.create-account-button {
+    display: flex;
+    padding: 15px 16px;
+    align-items: center;
+    gap: 10px;
+    border-radius: 4px;
+    border: 1px solid #030F40; /* Utilisation de border-color au lieu de background */
+    background: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.create-account-button:hover {
+    background-color: #f0f0f0;
+}

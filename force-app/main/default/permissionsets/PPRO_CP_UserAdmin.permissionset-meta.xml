@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>PPRO_CP_AdminUser</name>
+    </customPermissions>
+    <description>PS qui contient la custom permission Admin</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PPRO_CP_UserAdmin</label>
+</PermissionSet>

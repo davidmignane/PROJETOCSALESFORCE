@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_PDSRV000NomDuPDSNonModifiable</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP_PDSRV001SiteNonModifiable</name>
+    </customPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS Bypass 004 PDS</label>
+</PermissionSet>

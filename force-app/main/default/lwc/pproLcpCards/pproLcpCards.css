@@ -1,0 +1,60 @@
+@font-face {
+    font-family: 'DinPro';
+    src: url('/resource/dinProFont/DINPro/DINPro.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-black';
+    src: url('/resource/dinProFont/DINPro/DINPro_Black.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-bold';
+    src: url('/resource/dinProFont/DINPro/DINPro_Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'DinPro-light';
+    src: url('/resource/dinProFont/DINPro/DINPro_Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-medium';
+    src: url('/resource/dinProFont/DINPro/DINPro_Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+*, ::after, ::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.card-container {
+    display: flex;
+    gap: 24px;;
+    flex-wrap: wrap;
+    padding: 40px 24px 24px;
+    justify-content: space-between;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.region2-container {
+     margin-left: auto;
+    margin-right: auto;
+    width: auto;
+    flex: 1;
+  
+  
+}
+.item2{
+    flex: 1;
+}

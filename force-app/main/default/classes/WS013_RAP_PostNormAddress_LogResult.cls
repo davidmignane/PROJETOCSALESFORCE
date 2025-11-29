@@ -1,0 +1,100 @@
+/**
+ * @description       : Création des Logs lorsque la réponse de webservice WS013 a échoué
+ * @author            : Amara DIABATE
+ * @group             : 
+ * @last modified on  : 17-10-2023
+ * @last modified by  : Amara DIABATE
+**/
+public with sharing class WS013_RAP_PostNormAddress_LogResult {
+
+    public class Requests {
+        @InvocableVariable(label='response 200  ')
+        public ExternalService.EXTSRV010RAP_AddNormalizedAddress_OUT_200 response200;
+
+        @InvocableVariable(label='response 400  ')
+        public ExternalService.EXTSRV010RAP_AddNormalizedAddress_EXC_400 indexResponse400;
+
+        @InvocableVariable(label='response 500 ')
+        public ExternalService.EXTSRV010RAP_AddNormalizedAddress_EXC_500 indexResponse500;
+
+        @InvocableVariable(label='response default  ')
+        public String responseDefault;
+
+        @InvocableVariable(label='index request ')
+        public String request; 
+
+        @InvocableVariable(label='request name')
+        public String  requestName;
+
+        @InvocableVariable(label='request code')
+        public String  requestCode;
+
+        @InvocableVariable(label='request message')
+        public String  errorMsg;
+    }
+
+    public class Results {
+        @InvocableVariable
+        public String outputString;
+    }
+
+    @InvocableMethod
+    public static List<Results> translateADR(List<Requests> requestList) {
+        List<Results> responseWrapper = new List<Results>();  
+        List<WebServiceLogs__c>  recordList =  new List<WebServiceLogs__c>();
+        List<creationLogEvent__e>  recordEvtList =  new List<creationLogEvent__e>();
+        for (Requests req : requestList) { 
+            if(req.requestCode == '200'){
+                String stringOutput = JSON.serialize(req.response200);
+                System.debug('stringOutput'+req.response200);
+                //String stringRequest = JSON.serialize(req.request);
+                creationLogEvent__e logRecord = webServiceLogEvtCreate(req.requestCode,req.request,req.requestName,stringOutput,'',req.errorMsg);
+                recordEvtList.add(logRecord);
+            }
+           else if(req.requestCode == '400'){
+                String stringOutput = JSON.serialize(req.indexResponse400);
+              //  String req.request = JSON.serialize(req.request);
+                creationLogEvent__e logRecord = webServiceLogEvtCreate(req.requestCode,req.request,req.requestName,stringOutput,'',req.errorMsg);
+                recordEvtList.add(logRecord);
+            }
+            else if(req.requestCode == '500'){
+                String stringOutput = JSON.serialize(req.indexResponse500);
+              //  String req.request = JSON.serialize(req.request);
+                creationLogEvent__e logRecord = webServiceLogEvtCreate(req.requestCode,req.request,req.requestName,stringOutput,'',req.errorMsg);
+                recordEvtList.add(logRecord);
+            } 
+            else {
+             //   String req.request = JSON.serialize(req.request);
+                creationLogEvent__e logRecord = webServiceLogEvtCreate(req.requestCode,req.request,req.requestName,req.responseDefault,'',req.errorMsg);
+                recordEvtList.add(logRecord);
+            }
+        }
+        
+       
+        SYNC_MDT001_ParametrageSynchro__mdt meta = [SELECT Label,Valeur__c FROM SYNC_MDT001_ParametrageSynchro__mdt where Label = 'WSLogsActivation' limit 1 ];
+        if(meta!=null && meta.Valeur__c == '1'){
+           EventBus.publish(recordEvtList);
+           System.debug('event');
+        }
+        return responseWrapper;
+    }
+    @future (callout=true)
+    public Static void createEvtLog(string logListRecord){
+        List<creationLogEvent__e> logsList =  (List<creationLogEvent__e>)JSON.deserializeStrict(logListRecord,List<creationLogEvent__e>.class);
+        EventBus.publish(logsList);
+    }
+
+    
+    public static creationLogEvent__e  webServiceLogEvtCreate(String responseCode,String requestBody,String name,String responseBody,String recordId,String errorMsg){
+        creationLogEvent__e log = new creationLogEvent__e();
+        log.ResponseCode__c = responseCode;
+        log.ResquestBody__c = requestBody;
+        log.Name__c = name;
+        log.ResponseBody__c = responseBody;
+        log.RecordId__c = recordId;
+        log.ErrorMsg__c = errorMsg;
+        return  log;
+    }
+    
+    
+}

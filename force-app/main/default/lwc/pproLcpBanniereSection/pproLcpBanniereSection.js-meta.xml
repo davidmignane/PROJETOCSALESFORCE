@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+     <masterLabel>PPRO banniere section</masterLabel>
+    <description>PPRO banniere section</description>
+    <targets>
+    <target>lightningCommunity__Page</target>
+    <target>lightningCommunity__Default</target>
+  </targets>
+  <targetConfigs>
+    <targetConfig targets="lightningCommunity__Default">
+      <property name="contentKey" type="ContentReference" label="background image" description="Sélectionnez le contenu CMS à afficher dans la bannière" />
+      <property name="iconImage" type="ContentReference" label="Icône" description="image CMS utilisée comme icône de la nanniere" />
+      <property name="brochureKeyId" type="ContentReference" label="brochure de la page" description="document pdf correspond à la brochure de la page" />
+      <property name="btn1" type="String" default="Contactez-nous" label="label du premier bouton" description="label du premier bouton" />
+    </targetConfig>
+  </targetConfigs>
+</LightningComponentBundle>

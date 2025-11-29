@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Decision_Requalification_Statut</name>
+        <label>Décision Requalification Statut</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Statut_Nouveau</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Nouveau</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UP_Status_Nouvelle</targetReference>
+            </connector>
+            <label>Statut Nouveau</label>
+        </rules>
+        <rules>
+            <name>Trait_non_restitu</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Traité, non restitué</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UP_Status_Cloturee_traitee_non_restituee</targetReference>
+            </connector>
+            <label>Traité, non restitué</label>
+        </rules>
+        <rules>
+            <name>Restitu</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Restitué</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UP_Staut_Cloturee_traitee_restituee</targetReference>
+            </connector>
+            <label>Restitué</label>
+        </rules>
+        <rules>
+            <name>Annul</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Annulé</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UP_Statut_Annulee</targetReference>
+            </connector>
+            <label>Annulé</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Verification_RT_Assainissemnt</name>
+        <label>Verification RT Assainissemnt</label>
+        <locationX>930</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>RT_Assainissement</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Demande Assainissement</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Decision_Requalification_Statut</targetReference>
+            </connector>
+            <label>RT Assainissement</label>
+        </rules>
+    </decisions>
+    <description>Met à jour le statut de la demande venant de proxCité avec les valeurs Iliade</description>
+    <environments>Default</environments>
+    <interviewLabel>BeforeSave Case {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BeforeSave Case</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>UP_Status_Cloturee_traitee_non_restituee</name>
+        <label>UP Status Clôturée traitée non restituée</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Clôturée Traitée non Restituée</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UP_Status_Nouvelle</name>
+        <label>UP Status Nouvelle</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Nouvelle</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UP_Statut_Annulee</name>
+        <label>UP Statut Annulée</label>
+        <locationX>842</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Annulée</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UP_Staut_Cloturee_traitee_restituee</name>
+        <label>UP Staut Clôturée traitée restituée</label>
+        <locationX>578</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Clôturée Traitée Restituée</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>804</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Verification_RT_Assainissemnt</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Origin</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Prox&apos;Cité</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

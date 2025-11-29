@@ -1,0 +1,68 @@
+.slds-modal__container {
+    max-width: 48rem;
+    width: 96%;
+        border-radius: 4px;
+
+}
+
+.section-action {
+    background: transparent;
+    color: var(--Colors-Neutral-expert-blue, #030F40);
+    font-family: 'DinPro-medium';
+    font-size: 12px;
+    font-weight: 550;
+    padding: 8px 12px;
+    border: 1px solid var(--Colors-Neutral-blue-1, #3D466C);
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: right;
+}
+.section-action-reverse {
+    background: var(--Colors-Neutral-expert-blue, #030F40);
+    color: white;
+    font-family: 'DinPro-medium';
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 12px;
+    cursor: pointer;
+    text-align: right;
+    border-radius: 4px;
+}
+:host {
+  /* Brand (normal + hover + active) */
+  --slds-c-button-brand-color-background: var(--cm-color-brand);
+  --slds-c-button-brand-color-background-hover: #0B5CAB; /* SLDS hover */
+  --slds-c-button-brand-color-background-active: #014486; /* SLDS active */
+  --slds-c-button-brand-color-border: transparent;
+}
+
+/* Icône succès (utility:success) */
+.slds-icon-text-success {
+  color: var(--cm-color-success);
+}
+
+/* Optionnel : ajuster la taille visuelle de l’icône dans la media object */
+.cm-confirm .slds-media__figure {
+  margin-right: 0.5rem;
+}
+
+.site-text {
+    /* font-family: DINPro sans-serif;
+    font-weight: 500; */
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: -0.01em;
+    /* color: #030F40;
+    margin: 0; */
+}
+
+
+.modal {
+    border-radius: .5rem;
+}
+
+.cm-modal__header{
+    margin-bottom: 75px;
+}.cm-modal__header2{
+    margin-bottom: 100px;
+}

@@ -1,0 +1,89 @@
+<template>
+    <div class="page-container">
+        <div class="search-bar-container">
+            <div class="site-label">
+                <label class="site-text">{pageTitle}</label>
+            </div>
+            <lightning-input class="search" type="search"
+                placeholder="Rechercher un contrat, un site, un matricule compteur..." value={searchKey}
+                onchange={handleSearch}>
+            </lightning-input>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead class="header">
+                    <tr>
+                        <th class="resizable thClass thClassRefCl">
+                            <span class="refContratTitle titleHeader">Référence contrat</span>
+                            <span class="sort-arrow" onclick={sortByCompte}>↓</span>
+                            <div class="resize-handle" onmousedown={handleResize}></div>
+                        </th>
+                        <th class="resizable thClass thClassEF">
+                            <span class="efTitle titleHeader">Entité</span>
+                            <span class="sort-arrow" onclick={sortByEntite}>↓</span>
+                            <div class="resize-handle" onmousedown={handleResize}></div>
+                        </th>
+
+                        <th class="resizable thClass thClassSite">
+                            <span class="siteTitle titleHeader">Nom/Adresse du site</span>
+                            <span class="sort-arrow" onclick={sortBySite}>↓</span>
+                            <div class="resize-handle" onmousedown={handleResize}></div>
+                        </th>
+
+                        <th class="resizable thClass thClassMatricule">
+                            <span class="matriculeTitle titleHeader">Matricule compteur</span>
+                            <span class="sort-arrow" onclick={sortByMatricule}>↓</span>
+                            <div class="resize-handle" onmousedown={handleResize}></div>
+                        </th>
+
+                        <th class="resizable  thClassStatus">
+                            <span class="statusTitle titleHeader">Statut</span>
+                            <span class="sort-arrow" onclick={sortByStatus}>↓</span>
+                            <div class="resize-handle" onmousedown={handleResize}></div>
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody class="tableau">
+                    <template for:each={paginatedAssets} for:item="asset">
+                        <tr key={asset.Id} class={asset.rowClass}>
+                            <td class='tdClass tdClassRef'>{asset.PPRO_ODY_Compte_Id__c}</td>
+                            <td class='tdClass tdClassEF'>
+                                <span class="truncate" title={asset.EntiteFacturation__r.Name}>
+                                    {asset.EntiteFacturation__r.Name}
+                                </span>
+                            </td>
+                            <td class='tdClass tdClassSite'>
+                                <span class="truncate" title={asset.Site__r.Name}>
+                                    {asset.Site__r.Name}
+                                </span>
+                            </td>
+                            <td class='tdClass tdClassMatricule'>{asset.Matricule_compteur_actif__c}</td>
+                            <td class="tdClass tdClassStatus">
+                                <span class={asset.statusClass}>{asset.StatutService__c}</span>
+                            </td>
+                            <td class="tdClass tdClassSelect">
+                                <span class="select-action" onclick={handleSelect} data-efid={asset.EntiteFacturation__c}
+                                data-id={asset.Id}>
+                                    Sélectionner →
+                                </span>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination">
+            <span class={prevArrowClass} onclick={prevPage}>
+                <span class="classPrevious">&lt;
+                </span>
+            </span>
+            <span class="page-info">{currentPage} / {totalPages}</span>
+
+            <span class={nextArrowClass} onclick={nextPage}>
+                <span class="classPrevious">&gt;
+                </span>
+            </span>
+        </div>
+    </div>
+</template>

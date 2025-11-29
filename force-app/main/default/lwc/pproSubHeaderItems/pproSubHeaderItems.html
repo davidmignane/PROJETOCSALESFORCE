@@ -1,0 +1,16 @@
+<!--
+  @description       : 
+  @author            : 
+  @group             : 
+  @last modified on  : 09-22-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   09-07-2025   david.diop.ext@suez.com   Initial Version
+-->
+<template>
+    <a class={computedClass} key={item.id}  name="item-link" onclick={handleClick}  data-id={item.target}>
+    <img src={icon_house} alt="house" class={ishomePage}>
+        <span class="title-menu">{item.label} </span>
+    </a>
+</template>

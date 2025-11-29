@@ -1,0 +1,812 @@
+@font-face {
+    font-family: 'DinPro';
+    src: url('/resource/dinProFont/DINPro/DINPro.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-black';
+    src: url('/resource/dinProFont/DINPro/DINPro_Black.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-bold';
+    src: url('/resource/dinProFont/DINPro/DINPro_Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'DinPro-light';
+    src: url('/resource/dinProFont/DINPro/DINPro_Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-medium';
+    src: url('/resource/dinProFont/DINPro/DINPro_Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+*, ::after, ::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.tech-card-container2-text{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.tech-icon-container2 {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    overflow: visible;
+    object-fit: none;
+    /*margin-top: 16px;
+    margin-left: 16px;*/
+}
+.tech-card-container2-img {
+    border-radius: 16px;
+}
+.title-baniere{
+       font-size: 36px;
+        line-height: 110.00000000000001%;
+        font-weight: 400;
+        font-family: 'DinPro-bold';
+        color: rgba(255, 255, 255, 1);
+}
+
+.container2 {
+    display: flex;
+    flex-direction: column;
+    /*background-color: #001744;*/
+    color: white;
+    /*padding: 2rem;*/
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    /*height: auto;*/
+    width: 100%;
+    /*max-width: 1440px;*/
+}
+.tech-card-container-block{
+    width: 100%;
+    max-width: 1440px;
+}
+.tech-card-container2 {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    /*height: 424px;*/
+    width: 715px;
+    max-width: 715px;
+    padding-top: 60px;
+    padding-left: 90px;
+    padding-bottom: 45px;
+
+}
+.container2block1{
+    font-size: 24px;
+    margin: 0;
+    line-height: 100%;
+    margin-top: 0;
+    letter-spacing: -0.24px;
+    color: #FFFFFF;
+    font-weight: 500;
+    font-family: 'DinPro-medium';
+}
+.container2block2{
+    font-size: 20px;
+    margin: 0;
+    color: var(--Colors-grayscale-white, rgba(255, 255, 255, 1));
+
+    font-weight: 400;
+
+    font-family: 'DinPro';
+    line-height: 150%;
+    letter-spacing: 0px;
+}
+.container2-allButton{
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    /*width: 356px;*/
+    height: 48px;
+    /*padding-top: 24px;*/
+}
+  .container2-button {
+        padding: 15px 16px 15px 16px;
+        background-color: transparent;
+        color: white;
+        border: 1px solid white;
+        cursor: pointer;
+        font-size: 14px;
+        border-radius: 4px;
+        text-align: center;
+        /*width: 157px;*/
+        height: 48px;
+    }
+    .iconContacterNous{
+    height: 16px;
+    width: 16px;
+}
+
+.learn-more-container2 {
+        font-weight: 500;
+        margin-top: auto;
+        background-color: transparent;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        text-align: center;
+        width: 194px;
+        height: 48px;
+        border: 0px;
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+        font-family: 'DinPro-medium';
+        max-width: 209px;
+        justify-content: center;
+        border: 1px solid white;
+}
+   .banniere-title{
+        font-size: 36px !important;
+        font-weight: 700;
+        font-family: 'DinPro-bold';
+        line-height: 110.00000000000001%;
+        margin-top: 0;
+        letter-spacing: -2px;
+        color: #FFFFFF;
+    }
+@media(max-width: 768px) {
+   /*  .container2{
+        display: none;
+    } */
+    .container2{
+        display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    color: white;
+    width: 100%;
+    max-width: 1440px;
+    padding-bottom: 44px;
+    }
+    .logo {
+    height: 64px;
+    width: 120px;
+
+}
+    .page{
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .left-section{
+        margin-left:  0px;
+    }
+    .right-section{
+        display: none !important;
+    }
+    .right-section-replace{
+        display: block !important;
+        border: none !important;
+        height: 24px;
+        width: 24px;
+        color: #001744;
+
+    }
+    .right-sectionReplace{
+        background-color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px;
+        width: -webkit-fill-available;;
+    }
+    .iconMenuReplace{
+        height: 24px;
+        width: 24px;
+        color: #001744;
+        /*background-color: #001744;*/
+        border: none !important;
+    }
+    .boxConnectYoutube{
+        padding-bottom: 40px;
+        padding-top: 40px;
+    }
+    .tech-card-container2-img {
+    border-radius: 8px;
+    }
+    .subtitle {
+    font-size: 14px;
+    color: #030F40;
+    /*font-weight: 400;
+    font-family: 'DinPro';
+    line-height: 150%;*/
+    }
+    .container{
+        flex-direction: column;
+    }
+    .image-block{
+        order: -1;
+        /*width: 375px;*/
+    }
+    .image-block img {
+        width: 100%;
+        height: auto;
+        border-radius: unset; /* optionnel si vous voulez des coins arrondis */
+    }
+    .text-block1{
+        background-color: #001744;
+        padding-top: 32px;
+        padding-right: 16px;
+        padding-bottom: 32px;
+        padding-left: 16px;
+        gap: 8px;
+        /*max-width:375px;*/
+    }
+    .text-block{
+        order: 0;
+        width: 100%;
+        max-width: 100%;
+        /*text-align: center;
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-top: 32px;
+        padding-bottom: 32px;*/
+    }
+    .text-block h1 {
+        font-size: 30px;
+        text-transform: uppercase;
+        /*margin-bottom: 1rem;
+        text-align: left;*/
+        font-weight: 900;
+        font-family: 'DinPro-black';
+        line-height: 110.00000000000001%;
+        letter-spacing: -0.6px;
+
+   }
+   .text-block p {
+        font-size: 20px;
+        line-height: 150%;
+        font-weight: 400;
+        font-family: 'DinPro';
+        color: #FFFFFF;
+        /*text-align: left;*/
+    }
+   .client-button {
+        padding: 15px 16px 15px 16px;
+        background-color: transparent;
+        color: white;
+        border: 1px solid white;
+        cursor: pointer;
+        font-size: 14px;
+        border-radius: 10px;
+        transition: background-color 0.3s ease;
+    }
+    .suez-tech-section {
+        /*flex-direction: row;*/
+        padding-top: 40px;
+        padding-right: 16px;
+        padding-bottom: 40px;
+        padding-left: 16px;
+        gap: 24px;
+    }
+    .solutionTitle{
+        height: auto;
+    }
+    .suez-tech-section h2 {
+        font-weight: 700;
+        font-family: 'DinPro-bold';
+        font-size: 28px;
+        text-align: center;
+    }
+    .suez-tech-sectionPage {
+        width: 100%;
+        /*max-width: 375px;*/
+        padding-top: 40px;
+        padding-right: 16px;
+        padding-bottom: 40px;
+        padding-left: 16px;
+        gap: 24px;
+    }
+    .suez-tech-sectionPage h2 {
+        font-weight: 700;
+        font-family: 'DinPro-bold';
+        font-size: 28px;
+        line-height: 110.00000000000001%;
+        letter-spacing: -0.56px;
+        text-align: center;
+    }
+    .tech-cards {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+    }
+    .tech-cardsfaq1 {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: column;
+        /*justify-content: center;*/
+        align-items: baseline;
+        /*align-content: center;*/
+    }
+    .suez-tech-sectionFaq{
+        padding-top: 48px;
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-bottom: 48px;
+        /*background-color: #FFFFFF; 
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 64px;
+        padding-right: 200px;
+        padding-bottom: 64px;
+        padding-left: 200px;
+        width: 100%;
+        max-width: 1440px;
+        gap: 32px;*/
+    }
+    .suez-tech-sectionFaq h2{
+        font-weight: 700;
+        font-family: 'DinPro-bold';
+        font-size: 28px;
+        text-align: left;
+        line-height: 110.00000000000001%;
+        width: 285px;
+        height: 62px;
+        /*margin-top: 48px;*/
+        /*margin-left: 16px;*/
+        letter-spacing: -0.56px;
+
+    }
+    .suez-subsection {
+        padding-top: 40px;
+        padding-right: 16px;
+        padding-bottom: 40px;
+        padding-left: 16px;
+        gap: 24px;
+    }
+    .suez-subsection2 {
+        flex-direction: row;
+        align-items: center;
+        padding: 0px;
+        /*width: 343px;
+        max-width: 343px;*/
+    }
+   .suez-subsection h2 {
+        font-size: 28px;       /* Taille idéale pour sous-titre */
+        font-weight: 700;
+        font-family: 'DinPro-bold';
+        margin: 0;
+        color: #030F40;
+        text-align: center;
+        height: auto;
+    }
+
+    .suez-solutions2 {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding-top: 40px;
+        padding-right: 16px;
+        padding-bottom: 40px;
+        padding-left: 16px;
+        gap: 24px;
+
+    }
+    .image-container2{
+        width: 100%;
+        max-width: 100%;
+    }
+    .solution-image2 {
+        width: 100%;
+        height: auto;
+        /*margin-top: 10px;*/
+    }
+    .solution-card2{
+        width: 100%;
+        height: auto;
+        padding-top: 24px;
+        padding-top: 24px;
+    }
+    .text-container{
+        width: auto;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+    }
+    .text-container h3 {
+        font-size: 28px;
+        /*font-weight: 700;
+        font-family: 'DinPro-bold';*/
+    }
+    .text-container ul {
+        font-size: 20px;
+        font-weight: 400;
+        font-family: 'DinPro';
+    }
+    /*--------------------------------------container2*/
+    /*.container2 {
+        display: flex;
+        background-color: #001744;
+        color: white;
+        align-items: center;
+        align-content: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        /*height: 694px;*/
+        /*max-height: 694px;*/
+    /*}*/
+    .container3 {
+        display: flex;
+        background-color: #001744;
+        color: white;
+        align-items: center;
+        align-content: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        /*height: 694px;*/
+        /*max-height: 694px;*/
+    }
+    .container2-allButton{
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        width: 175px;
+       /*  height: 90px; */
+    }
+    .tech-card-container2 {
+        padding-top: 68px;
+        /*height: 582px;*/
+        gap: 24px;
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-bottom: 0px;
+        text-align: left;
+        width: auto;
+    }
+    .tech-icon-container2 {
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+    }
+
+    .tech-card-container2 h3 {
+        font-size: 28px;
+        font-weight: 700;
+        font-family: 'DinPro-bold';
+    } 
+ 
+
+    .container2block1{
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: -0.24px;
+        font-family: 'DinPro-medium';
+        line-height: 100%;
+    }
+    .container2block2{
+        font-size: 20px;
+        font-weight: 400;
+        font-family: 'DinPro';
+        margin-right: 16px;
+    }
+
+    .learn-more-container2 {
+        /*color: #FFFFFF !important;*/
+        text-decoration: none;
+
+        font-weight: 500;
+        font-family: 'DinPro-medium';
+        font-size: 14px;
+        background-color: transparent;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        text-align: center;
+        align-items: baseline;
+        /*width: 157px;*/
+        height: 48px;
+        display: flex;
+        align-items: center;
+    }
+
+    .learn-more-container2:hover {
+        text-decoration: none;
+    }
+
+    .container2-button {
+        padding: 15px 16px 15px 16px;
+        background-color: transparent;
+        color: white;
+        border: 1px solid white;
+        cursor: pointer;
+        font-size: 14px;
+        border-radius: 4px;
+        text-align: center;
+        /*width: 157px;*/
+        height: 48px;
+    }
+    /*---------------------------------------------*/
+    /*--------------------- box -----------------*/
+    .vertical-separator{
+        display: none;
+    }
+    .Horizontal-separator{
+        width: 130px;
+        height: 1px;
+        background-color: #030F40;
+        display: block;
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+    .boxConnect{
+        gap: 10px;
+        padding-top: 40px;
+        padding-right: 16px;
+        padding-bottom: 40px;
+        padding-left: 16px;
+    }
+    .info-boxConnect {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: auto;
+        gap: 24px;
+        /*margin-left: 2px;
+        margin-right: 2px;*/
+    }
+    .info-boxConnect2{
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+        height: auto;
+        width: auto;
+    }
+    .text-sectionConnect {
+        text-align: left;
+        border: 0px ;
+    }
+    .icon-sectionConnect {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        width: auto;
+        height: 24px;
+        align-items: center;
+    }
+    .boxIcon{
+        width: 24px;
+        height: 24px;
+        margin-top: auto;
+        margin-left:auto;
+    }
+    .text-sectionConnectYoutube p{
+        font-size: 28px;
+        color: #FFFFFF;
+        text-align: center;
+    }
+
+    .solution-cardRow {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        gap: 24px;
+    }
+
+    .brochures h2{
+        font-size: 28px;
+        letter-spacing: -0.56px;
+        font-weight: 700;
+        font-family: 'DinPro-bold';
+    }
+    .brochures h3{
+        font-size: 20px;
+        letter-spacing: -0.4px;
+        font-weight: 400;
+        font-family: 'DinPro';
+    }
+    .brochuresConnect{
+        height: auto;
+    }
+    .brochuresConnect h2{
+        font-size: 28px;
+        letter-spacing: -0.56px;
+        font-weight: 700;
+        font-family: 'DinPro-bold';
+    }
+    .brochuresConnect h3{
+        font-size: 20px;
+        letter-spacing: -0.4px;
+        font-weight: 400;
+        font-family: 'DinPro';
+    }
+    .principalDiv{
+        /*width: 824px;*/
+        padding: 10px;
+        /*padding-left: 309px;*/
+    }
+    .brochures-allButton{
+        flex-direction: column;
+        align-items: center;
+    }
+    .brochures-allButtonConnect{
+        flex-direction: column;
+        align-items: center;
+    }
+    .faq-footer-section-content{
+        padding-left: 1rem;
+        padding-right: 1rem;
+        background-color: white;
+        color: #030F40;
+        justify-content: center;
+        width: 375px;
+    }
+    .faq-footer-section-content h2{
+        font-size: 28px;
+        letter-spacing: -0.56px;
+    }
+
+    .faq{
+        color: #030F40;
+        font-size: 20px;
+        letter-spacing: 0%;
+        line-height: 150%;
+    }
+
+    .faq-answer {
+        margin: 8px 0 16px 0;
+        color: #343a40;
+        font-size: 20px;
+        line-height: 150%;
+        font-family: 'DinPro',sans-serif;
+        width: 295px;
+    }
+    .faq-item {
+        width: 343px;
+        max-width: 343px;
+        gap: 8px;;
+        padding-bottom: 16px;
+    }
+    .text-sectionConnectYoutube p{
+        font-size: 28px;
+        width: 343px;
+        color: #FFFFFF;
+        text-align: center;
+    }
+    .text-sectionConnectYoutube{
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+    }
+    .iframeYoutube{
+        /*width:343px; 
+        height:182px;*/
+        width: 343px;
+        height: auto;
+        height: 182.52px;
+        
+    }
+    .card-title_SwitchConnect {
+        text-align: center;
+        font-weight: 700;
+        font-family: 'DinPro-bold';
+        font-size: 28px;
+        line-height: 110.00000000000001%;
+        letter-spacing: -0.56px;
+        /* margin: auto; */
+        display: inline-block;
+    }
+    .switchConnect {
+        background-color: white;
+        padding-top: 40px;
+        padding-right: 16px;
+        padding-bottom: 40px;
+        padding-left: 16px;
+        /*max-width: 1440px;*/
+        display: flex;
+        flex-direction: column;
+        gap:24px;
+    }
+    .card-title_Connect{
+        width: 343px;
+        text-align: center;
+        margin: auto;
+        padding: 5px;
+    }
+    .card-title{
+        font-size: 28px;
+    }
+    .principalDivConnect{
+    /*width: 824px;*/
+        padding: 16px;
+        padding-top: 39.5px;
+        padding-bottom: 40.5px;
+    /*padding-left: 309px;*/
+    }
+    .brochures-allButtonConnect{
+        display: flex;
+        flex-direction:column;
+    }
+
+    .suez-solutions {
+        gap: 1rem;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 1rem;
+        justify-content: flex-start;
+    }
+
+    .solution-card {
+        min-width: 250px; /* ou la largeur souhaitée */
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+    }
+
+    .topbar {
+        padding: 16px 24px;
+        gap: 16px;
+    }
+
+    
+
+    /*footer*/
+    .footer-links {
+        border-top: 1px solid #334;
+        padding-top: 40px;
+        /*flex-direction: row;*/
+        gap: 56px;
+        padding-left: 24px;
+        background-color: #001744;
+        height: 348px;
+    }
+    .footer-top{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 0px;
+    }
+    .footer-logo {
+        padding-left: 0px;
+    }
+    .footer-bottom .links{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding-left: 0px;
+    }
+    .footer-bottom .links a {
+        display: block;
+        /*margin-bottom: 8px; */   
+        font-weight: 500;
+        font-family: 'DinPro-medium';
+    }
+
+}

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>DSC_Verification_Bypass</name>
+        <label>DSC Vérification Bypass</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>GetRecordsEF</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not By Pass</defaultConnectorLabel>
+        <rules>
+            <name>ByPass</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.CP_FLOWAfterSaveCOMPTESirenExistant</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>ByPass</label>
+        </rules>
+    </decisions>
+    <description>Mise à jour du compte SIRET ; NOM DU COMPTE ; CODE NAF ; CLASSE CLIENT à partir du moment ou le code siret à été modifié via la base SIREN &gt;&gt; CodeNaf__c = formule CodeNafSansPoint
+CB - le 03/01 suppression de la mise à jour du compte client dans le subflow</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>propager le code NAF sans le point</description>
+        <name>CodeNafSansPoint</name>
+        <dataType>String</dataType>
+        <expression>LEFT(
+{!RecordEnCours.CodeNAF__c},2
+) &amp;
+RIGHT(
+{!RecordEnCours.CodeNAF__c}, 3
+)</expression>
+    </formulas>
+    <interviewLabel>AULF CUST 000X {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CUST_ALF022_MiseAjourCompte</label>
+    <loops>
+        <description>Liste des Entité de facturation du compte en cours</description>
+        <name>LoopListeEF</name>
+        <label>LP10 - Liste EF</label>
+        <locationX>352</locationX>
+        <locationY>350</locationY>
+        <collectionReference>GetRecordsEF</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>UpDateListeEF</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>obtenir la liste des Entités de facturation du compte de l&apos;enregistrement actuel</description>
+        <name>GetRecordsEF</name>
+        <label>GR10 - Liste EF</label>
+        <locationX>352</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>LoopListeEF</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CompteClient__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>RecordEnCours.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>EntiteFacturation__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Mise à jour des Entités de facturation du compte en cours : NOM DU COMPTE ; C</description>
+        <name>UpDateListeEF</name>
+        <label>UP10 - Liste des EF</label>
+        <locationX>440</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>LoopListeEF</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>LoopListeEF.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>ClasseClient__c</field>
+            <value>
+                <elementReference>RecordEnCours.ClasseClient__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CodeNAF__c</field>
+            <value>
+                <elementReference>CodeNafSansPoint</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SIRET__c</field>
+            <value>
+                <elementReference>RecordEnCours.SIRET__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>EntiteFacturation__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>DSC_Verification_Bypass</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>RecordEnCours</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+</Flow>

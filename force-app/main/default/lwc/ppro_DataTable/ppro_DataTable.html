@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Sélectionner">
+        <div class="search-bar">
+            <lightning-input type="search" label="Recherche" value={searchKey} onchange={handleSearch}></lightning-input>
+        </div>
+
+        <div class="table-container">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th  class="resizable" onclick={sortByCompte}>Référence contrat ↓</th>
+                        <th  class="resizable" onclick={sortByEntite}>Entité ↓</th>
+                        <th class="resizable" onclick={sortBySite}>Nom/Adresse du site ↓</th>
+                        <th class="resizable" onclick={sortByMatricule}>Matricule compteur ↓</th>
+                        <th onclick={sortByStatus}>Statut ↓</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={paginatedAssets} for:item="asset">
+                        <tr key={asset.Id} class={asset.rowClass}>
+                            <td class ='tdClass'>{asset.PPRO_ODY_Compte_Id__c}</td>
+                            <td class ='tdClass'>{asset.EntiteFacturation__c}</td>
+                            <td class ='tdClass'>{asset.Site__c}</td>
+                            <td class ='tdClass'>{asset.Matricule_compteur_actif__c}</td>
+                            <td>
+                                <span class={asset.statusClass}>{asset.StatutService__c}</span>
+                            </td>
+                            <td>
+                                <span class="select-action" onclick={handleSelect} data-id={asset.Id}>
+                                    Sélectionner →
+                                </span>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <span class={prevArrowClass} onclick={prevPage}>&lt;</span>
+            <span class="page-info">{currentPage} / {totalPages}</span>
+            <span class={nextArrowClass} onclick={nextPage}>&gt;</span>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,36 @@
+<template>
+    <div class="page">
+    <div class="suez-tech-sectionFaq">
+        <div class="suez-tech-sectionFaqH2">
+            <h2>Vous avez des questions ?</h2>
+            <div class="tech-cardsfaq1">
+                <template for:each={questions} for:item="item">
+                        <div class="faq-item" key={item.id} data-id={item.id} onclick={handleToggle}>
+                            <div class="faq-item1">
+                                    <span class="faq">{item.question}</span>
+                                    <template if:true={item.isOpen}>
+                                        <div class="faq-answer" key={item.id} >
+                                            {item.answer}
+                                        </div>
+                                    </template>
+                            </div>        
+                                    <template if:false={item.isOpen}>
+                                        <img src={ButtonAccordion} alt="Icône Fluids"  class="slds-m-left_small_up"/>
+                                    </template>
+                                    
+                                    <template if:true={item.isOpen}>
+                                        <img src={buttonAccordionMoins} alt="Icône Fluids"  class="slds-m-left_small_up"/>
+                                    </template>
+                                    
+                            
+                        </div>
+                        
+                </template>
+                <div class="cta-button">
+                    <button onclick={handleEspaceClient}>Accéder à mon espace client</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</template>

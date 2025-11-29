@@ -1,0 +1,22 @@
+<!--
+  @description       : 
+  @author            : David diop
+  @group             : 
+  @last modified on  : 12-27-2023
+  @last modified by  : David DIOP
+-->
+<template>
+    <lightning-modal-header label="Enregistrement des changements">
+        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"
+        onclick={handleClose}></button>
+
+    </lightning-modal-header>
+
+    <lightning-modal-body>
+        <p class="slds-text-align_center">VOULEZ VOUS CONFIRMER VOS CHANGEMENTS</p>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <button class=" slds-button slds-button_destructive" onclick={handleClose}>ANNULER</button>
+        <button  class=" slds-button slds-button_success" onclick={handleConfirm}>CONFIRMER</button>
+    </lightning-modal-footer>
+</template>

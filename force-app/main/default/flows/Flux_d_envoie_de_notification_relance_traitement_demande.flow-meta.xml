@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Notification_de_relance_pour_traitement_demande</name>
+        <label>Notification de relance pour traitement demande</label>
+        <locationX>1084</locationX>
+        <locationY>1103</locationY>
+        <actionName>customNotificationAction</actionName>
+        <actionType>customNotificationAction</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>customNotifTypeId</name>
+            <value>
+                <elementReference>GR0001_GetNotificationRelanceSurDemande.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <elementReference>TexteNotif</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>title</name>
+            <value>
+                <elementReference>TitleNotif</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientIds</name>
+            <value>
+                <elementReference>CaseOwner</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>customNotificationAction</nameSegment>
+    </actionCalls>
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>ASS0001_Destinataires</name>
+        <label>ASS0001_Destinataires</label>
+        <locationX>1084</locationX>
+        <locationY>983</locationY>
+        <assignmentItems>
+            <assignToReference>CaseOwner</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Notification_de_relance_pour_traitement_demande</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Priorit_Basse</name>
+        <label>Priorité Basse</label>
+        <locationX>1986</locationX>
+        <locationY>288</locationY>
+        <defaultConnector>
+            <targetReference>GR0001_GetNotificationRelanceSurDemande</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Priorit_Basse</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Priority</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Low</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR0001_GetNotificationRelanceSurDemande</targetReference>
+            </connector>
+            <label>Priorité Basse</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Priorite_Moyenne</name>
+        <label>Priorité Moyenne</label>
+        <locationX>1546</locationX>
+        <locationY>288</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Priorite_moyenne</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Priority</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Medium</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR0001_GetNotificationRelanceSurDemande</targetReference>
+            </connector>
+            <label>Priorite moyenne</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Choix_du_parcours_en_fonction_de_la_priorit</name>
+        <label>Choix du parcours en fonction de la priorité</label>
+        <locationX>666</locationX>
+        <locationY>288</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Priorit_critique</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Priority</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Critical</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR0001_GetNotificationRelanceSurDemande</targetReference>
+            </connector>
+            <label>Priorité critique</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Priorit_Elevee</name>
+        <label>Priorité Elevée</label>
+        <locationX>1106</locationX>
+        <locationY>288</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Priorite_elevee</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Priority</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>High</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GR0001_GetNotificationRelanceSurDemande</targetReference>
+            </connector>
+            <label>Priorité élevée</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>PrioriteModifie</name>
+        <label>PrioriteModifie</label>
+        <locationX>182</locationX>
+        <locationY>288</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Oui</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Priority</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Tech_DateDeModification</targetReference>
+            </connector>
+            <label>Oui</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>FormuleTextNotif</name>
+        <dataType>String</dataType>
+        <expression>CASE (TEXT({!$Record.Priority}),
+&quot;Critical&quot;, &quot;Critique&quot;,
+&quot;Medium&quot;, &quot;Moyenne&quot;,
+&quot;Low&quot;, &quot;Basse&quot;,
+&quot;High&quot;, &quot;Elevée&quot;,
+&quot;Non défini&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>TexteNotif</name>
+        <dataType>String</dataType>
+        <expression>&apos;Veuillez traiter la demande &apos;&amp;{!$Record.CaseNumber}&amp;&apos; de priorité &apos;&amp;{!FormuleTextNotif}&amp;&apos; dans les plus brefs délais.&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>TitleNotif</name>
+        <dataType>String</dataType>
+        <expression>&apos;Relance traitement de la demande&apos;</expression>
+    </formulas>
+    <interviewLabel>Flux d&apos;envoie de notification relance traitement demande {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Flux d&apos;envoie de notification relance traitement demande</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>GR0001_GetNotificationRelanceSurDemande</name>
+        <label>GR0001-GetNotificationRelanceSurDemande</label>
+        <locationX>1084</locationX>
+        <locationY>863</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>ASS0001_Destinataires</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Relance_traitement_de_la_demande</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>CustomNotificationType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Tech_DateDeModification</name>
+        <label>Tech_DateDeModification</label>
+        <locationX>50</locationX>
+        <locationY>408</locationY>
+        <inputAssignments>
+            <field>Tech_Date_De_Modification__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>958</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>PrioriteModifie</targetReference>
+        </connector>
+        <filterFormula>{!$Record.RecordType.DeveloperName} = &apos;Demande_Assainissement&apos;
+&amp;&amp;
+(
+!ISPICKVAL({!$Record.Status}, &apos;Clôturée Traitée Restituée&apos;)
+||
+!ISPICKVAL({!$Record.Status}, &apos;Annulée&apos;)
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <scheduledPaths>
+            <name>Declenchement_notif_pour_priorite_Critique</name>
+            <connector>
+                <targetReference>Choix_du_parcours_en_fonction_de_la_priorit</targetReference>
+            </connector>
+            <label>Priorité Critique</label>
+            <offsetNumber>1</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Tech_Date_De_Modification__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Declenchement_notif_pour_priorit_Elevee</name>
+            <connector>
+                <targetReference>Priorit_Elevee</targetReference>
+            </connector>
+            <label>Priorité Elevee</label>
+            <offsetNumber>2</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Tech_Date_De_Modification__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Declenchement_notif_pour_priorit_Moyenne</name>
+            <connector>
+                <targetReference>Check_Priorite_Moyenne</targetReference>
+            </connector>
+            <label>Priorité Moyenne</label>
+            <offsetNumber>4</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Tech_Date_De_Modification__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>Declenchement_notif_pour_priorite_Basse</name>
+            <connector>
+                <targetReference>Check_Priorit_Basse</targetReference>
+            </connector>
+            <label>Priorité Basse</label>
+            <offsetNumber>10</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Tech_Date_De_Modification__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <name>CaseOwner</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

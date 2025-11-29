@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <targets>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+
+    <targetConfigs>
+        <!-- Propriétés visibles uniquement dans Experience Builder -->
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="backgroundImageUrl" label="Image Desktop" type="String" />
+            <property name="backgroundImageMobileUrl" label="Image Mobile" type="String" />
+            <property name="pageName" label="Nom de la page" type="String" />
+        </targetConfig>
+
+        <!-- Propriétés spécifiques au Flow -->
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="showSiteName" label="showSiteName" type="String" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

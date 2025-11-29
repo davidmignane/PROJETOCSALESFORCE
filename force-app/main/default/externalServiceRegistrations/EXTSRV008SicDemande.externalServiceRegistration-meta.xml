@@ -1,0 +1,2809 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>EXTSRV008SicDemande</label>
+    <namedCredential>CreationDossier</namedCredential>
+    <namedCredentialReference>NC004_DEMANDE</namedCredentialReference>
+    <operations>
+        <active>true</active>
+        <name>postx20majdemande</name>
+    </operations>
+    <operations>
+        <active>true</active>
+        <name>postx20x2fdemande</name>
+    </operations>
+    <operations>
+        <active>true</active>
+        <name>postx20x2fdossier</name>
+    </operations>
+    <registrationProviderType>Custom</registrationProviderType>
+    <schema>{
+  &quot;openapi&quot;: &quot;3.0.1&quot;,
+  &quot;info&quot;: {
+    &quot;title&quot;: &quot;[REC] - API SIC Demande&quot;,
+    &quot;version&quot;: &quot;1.0 &quot;
+  },
+  &quot;servers&quot;: [{
+    &quot;url&quot;: &quot;/v1&quot;
+  }],
+  &quot;security&quot;: [{
+    &quot;API.Key&quot;: []
+  }],
+  &quot;tags&quot;: [{
+    &quot;name&quot;: &quot;CM-RCLI&quot;,
+    &quot;description&quot;: &quot;rcli&quot;
+  }],
+  &quot;paths&quot;: {
+    &quot;/dossier&quot;: {
+      &quot;post&quot;: {
+        &quot;tags&quot;: [
+          &quot;CM-RCLI&quot;
+        ],
+        &quot;parameters&quot;: [{
+          &quot;name&quot;: &quot;KeyId&quot;,
+          &quot;in&quot;: &quot;header&quot;,
+          &quot;description&quot;: &quot;API Key&quot;,
+          &quot;required&quot;: true,
+          &quot;schema&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }],
+        &quot;summary&quot;: &quot;Création de dossier client&quot;,
+        &quot;description&quot;: &quot;Le script de service permet de créer un dossier client dans Odyssée à partir des informations qu&apos;il a en entrée.\n\nIl renvoie en sortie l&apos;identifiant du dossier créé ainsi que le code Retour. Dans le cas où une erreur a été remontée, il renvoie également un message retour contenant la source de l&apos;erreur.&quot;,
+        &quot;operationId&quot;: &quot;POST /dossier&quot;,
+        &quot;requestBody&quot;: {
+          &quot;content&quot;: {
+            &quot;application/xml&quot;: {
+              &quot;schema&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;CM-RCLI-CDOS&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                      &quot;input&quot;: {
+                        &quot;type&quot;: &quot;object&quot;,
+                        &quot;properties&quot;: {
+                          &quot;idActeur&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idActeur)&quot;
+                          },
+                          &quot;idCompte&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idCompte)&quot;
+                          },
+                          &quot;utilisateur&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(utilisateur)&quot;
+                          },
+                          &quot;idActeuraContacter&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idActeuraContacter)&quot;
+                          },
+                          &quot;idSite&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idSite)&quot;
+                          },
+                          &quot;typeDossier&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(typeDossier)&quot;
+                          },
+                          &quot;origine&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(origine)&quot;
+                          },
+                          &quot;codeSysteme&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(codeSysteme)&quot;
+                          },
+                          &quot;etat&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(etat)&quot;
+                          },
+                          &quot;methodeContact&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(methodeContact)&quot;
+                          },
+                          &quot;commentaire&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(commentaire)&quot;
+                          },
+                          &quot;caracteristique&quot;: {
+                            &quot;type&quot;: &quot;array&quot;,
+                            &quot;items&quot;: {
+                              &quot;type&quot;: &quot;object&quot;,
+                              &quot;properties&quot;: {
+                                &quot;valeurCaracteristique&quot;: {
+                                  &quot;type&quot;: &quot;string&quot;,
+                                  &quot;description&quot;: &quot;(valeurCaracteristique)&quot;
+                                },
+                                &quot;typeCaracteristique&quot;: {
+                                  &quot;type&quot;: &quot;string&quot;,
+                                  &quot;description&quot;: &quot;(typeCaracteristique)&quot;
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;CM-RCLI-CDOS&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                      &quot;input&quot;: {
+                        &quot;type&quot;: &quot;object&quot;,
+                        &quot;properties&quot;: {
+                          &quot;DateDemEmm&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(DateDemEmm)&quot;
+                          },
+                          &quot;idActeur&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idActeur)&quot;
+                          },
+                          &quot;idCompte&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idCompte)&quot;
+                          },
+                          &quot;utilisateur&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(utilisateur)&quot;
+                          },
+                          &quot;idActeuraContacter&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idActeuraContacter)&quot;
+                          },
+                          &quot;idSite&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idSite)&quot;
+                          },
+                          &quot;typeDossier&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(typeDossier)&quot;
+                          },
+                          &quot;origine&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(origine)&quot;
+                          },
+                          &quot;codeSysteme&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(codeSysteme)&quot;
+                          },
+                          &quot;etat&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(etat)&quot;
+                          },
+                          &quot;methodeContact&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(methodeContact)&quot;
+                          },
+                          &quot;commentaire&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(commentaire)&quot;
+                          },
+                          &quot;caracteristique&quot;: {
+                            &quot;type&quot;: &quot;array&quot;,
+                            &quot;items&quot;: {
+                              &quot;type&quot;: &quot;object&quot;,
+                              &quot;properties&quot;: {
+                                &quot;valeurCaracteristique&quot;: {
+                                  &quot;type&quot;: &quot;string&quot;,
+                                  &quot;description&quot;: &quot;(valeurCaracteristique)&quot;
+                                },
+                                &quot;typeCaracteristique&quot;: {
+                                  &quot;type&quot;: &quot;string&quot;,
+                                  &quot;description&quot;: &quot;(typeCaracteristique)&quot;
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;required&quot;: true
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Success response&quot;,
+            &quot;content&quot;: {
+              &quot;application/xml&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;CM-RCLI-CDOS&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;output&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;idDossier&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idDossier)&quot;
+                            },
+                            &quot;codeRetour&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(codeRetour)&quot;
+                            },
+                            &quot;messageRetour&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(messageRetour)&quot;
+                            }
+                          }
+                        },
+                        &quot;input&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;idActeur&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idActeur)&quot;
+                            },
+                            &quot;idCompte&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idCompte)&quot;
+                            },
+                            &quot;utilisateur&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(utilisateur)&quot;
+                            },
+                            &quot;idActeuraContacter&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idActeuraContacter)&quot;
+                            },
+                            &quot;idSite&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idSite)&quot;
+                            },
+                            &quot;typeDossier&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(typeDossier)&quot;
+                            },
+                            &quot;origine&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(origine)&quot;
+                            },
+                            &quot;codeSysteme&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(codeSysteme)&quot;
+                            },
+                            &quot;etat&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(etat)&quot;
+                            },
+                            &quot;methodeContact&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(methodeContact)&quot;
+                            },
+                            &quot;commentaire&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(commentaire)&quot;
+                            },
+                            &quot;caracteristique&quot;: {
+                              &quot;type&quot;: &quot;array&quot;,
+                              &quot;items&quot;: {
+                                &quot;type&quot;: &quot;object&quot;,
+                                &quot;properties&quot;: {
+                                  &quot;valeurCaracteristique&quot;: {
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;(valeurCaracteristique)&quot;
+                                  },
+                                  &quot;typeCaracteristique&quot;: {
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;(typeCaracteristique)&quot;
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;CM-RCLI-CDOS&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;output&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;idDossier&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idDossier)&quot;
+                            },
+                            &quot;codeRetour&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(codeRetour)&quot;
+                            },
+                            &quot;messageRetour&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(messageRetour)&quot;
+                            }
+                          }
+                        },
+                        &quot;input&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;idActeur&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idActeur)&quot;
+                            },
+                            &quot;idCompte&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idCompte)&quot;
+                            },
+                            &quot;utilisateur&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(utilisateur)&quot;
+                            },
+                            &quot;idActeuraContacter&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idActeuraContacter)&quot;
+                            },
+                            &quot;idSite&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idSite)&quot;
+                            },
+                            &quot;typeDossier&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(typeDossier)&quot;
+                            },
+                            &quot;origine&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(origine)&quot;
+                            },
+                            &quot;codeSysteme&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(codeSysteme)&quot;
+                            },
+                            &quot;etat&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(etat)&quot;
+                            },
+                            &quot;methodeContact&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(methodeContact)&quot;
+                            },
+                            &quot;commentaire&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(commentaire)&quot;
+                            },
+                            &quot;caracteristique&quot;: {
+                              &quot;type&quot;: &quot;array&quot;,
+                              &quot;items&quot;: {
+                                &quot;type&quot;: &quot;object&quot;,
+                                &quot;properties&quot;: {
+                                  &quot;valeurCaracteristique&quot;: {
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;(valeurCaracteristique)&quot;
+                                  },
+                                  &quot;typeCaracteristique&quot;: {
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;(typeCaracteristique)&quot;
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;400&quot;: {
+            &quot;description&quot;: &quot;Bad Request&quot;,
+            &quot;content&quot;: {
+              &quot;application/xml&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;500&quot;: {
+            &quot;description&quot;: &quot;Internal Server Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/xml&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/demande&quot;: {
+      &quot;post&quot;: {
+        &quot;tags&quot;: [
+          &quot;CM-RCLI&quot;
+        ],
+        &quot;parameters&quot;: [{
+          &quot;name&quot;: &quot;KeyId&quot;,
+          &quot;in&quot;: &quot;header&quot;,
+          &quot;description&quot;: &quot;API Key&quot;,
+          &quot;required&quot;: true,
+          &quot;schema&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }],
+        &quot;summary&quot;: &quot;Service fonctionnel de Suivi des Demandes Clients&quot;,
+        &quot;description&quot;: &quot;Service fonctionnel de Suivi des Demandes Clients qui permet de renvoyer le détail du ou des dossiers rattachés à la liste fournie en entrée : liste de comptes clients, d&apos;acteurs ou de sites. Il est également possible de demander le détail d&apos;un ou de plusieurs dossiers en particulier. Deux filtres dynamiques optionnels peuvent être utilisés et même combinés afin de raffiner la sélection finale des dossiers qui sont renvoyés : le statut des dossiers (tous ouverts ou tous fermés ou tous les dossiers à renvoyer) et le type de dossier. Attention, ce service fonctionnel filtre automatiquement et systématiquement à l&apos;aide de tables spécifiques configurables les types de dossier et sous-familles de dossier qui sont éligibles au processus final de sélection.&quot;,
+        &quot;operationId&quot;: &quot;POST /demande&quot;,
+        &quot;requestBody&quot;: {
+          &quot;content&quot;: {
+            &quot;application/xml&quot;: {
+              &quot;schema&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;cmRcliSdc&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                      &quot;input&quot;: {
+                        &quot;type&quot;: &quot;object&quot;,
+                        &quot;properties&quot;: {
+                          &quot;dateDebut&quot;: {
+                            &quot;maxLength&quot;: 8,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Date de début de période&quot;
+                          },
+                          &quot;typeObjet&quot;: {
+                            &quot;maxLength&quot;: 8,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Object Type&quot;
+                          },
+                          &quot;idObjets&quot;: {
+                            &quot;type&quot;: &quot;array&quot;,
+                            &quot;items&quot;: {
+                              &quot;type&quot;: &quot;object&quot;,
+                              &quot;properties&quot;: {
+                                &quot;idObjet&quot;: {
+                                  &quot;maxLength&quot;: 10,
+                                  &quot;type&quot;: &quot;string&quot;,
+                                  &quot;description&quot;: &quot;Object ID&quot;
+                                }
+                              }
+                            }
+                          },
+                          &quot;dateFin&quot;: {
+                            &quot;maxLength&quot;: 8,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Date de fin de période&quot;
+                          },
+                          &quot;typeDeDossier&quot;: {
+                            &quot;maxLength&quot;: 12,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Case Type&quot;
+                          },
+                          &quot;critereDeSelection&quot;: {
+                            &quot;maxLength&quot;: 8,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Critere Selection&quot;
+                          },
+                          &quot;codeApplicationExterne&quot;: {
+                            &quot;maxLength&quot;: 30,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Code de l&apos;appl. externe&quot;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;cmRcliSdc&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                      &quot;input&quot;: {
+                        &quot;type&quot;: &quot;object&quot;,
+                        &quot;properties&quot;: {
+                          &quot;dateDebut&quot;: {
+                            &quot;maxLength&quot;: 8,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Date de début de période&quot;
+                          },
+                          &quot;typeObjet&quot;: {
+                            &quot;maxLength&quot;: 8,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Object Type&quot;
+                          },
+                          &quot;idObjets&quot;: {
+                            &quot;type&quot;: &quot;array&quot;,
+                            &quot;items&quot;: {
+                              &quot;type&quot;: &quot;object&quot;,
+                              &quot;properties&quot;: {
+                                &quot;idObjet&quot;: {
+                                  &quot;maxLength&quot;: 10,
+                                  &quot;type&quot;: &quot;string&quot;,
+                                  &quot;description&quot;: &quot;Object ID&quot;
+                                }
+                              }
+                            }
+                          },
+                          &quot;dateFin&quot;: {
+                            &quot;maxLength&quot;: 8,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Date de fin de période&quot;
+                          },
+                          &quot;typeDeDossier&quot;: {
+                            &quot;maxLength&quot;: 12,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Case Type&quot;
+                          },
+                          &quot;critereDeSelection&quot;: {
+                            &quot;maxLength&quot;: 8,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Critere Selection&quot;
+                          },
+                          &quot;codeApplicationExterne&quot;: {
+                            &quot;maxLength&quot;: 30,
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;Code de l&apos;appl. externe&quot;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;required&quot;: true
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Success response&quot;,
+            &quot;content&quot;: {
+              &quot;application/xml&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;cmRcliSdc&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;output&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;typeObjet&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Object Type&quot;,
+                              &quot;enum&quot;: [
+                                &quot;ACTR&quot;,
+                                &quot;CPTE&quot;,
+                                &quot;DOSS&quot;,
+                                &quot;SITE&quot;
+                              ]
+                            },
+                            &quot;codeRetour&quot;: {
+                              &quot;maxLength&quot;: 30,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Return Code&quot;
+                            },
+                            &quot;objets&quot;: {
+                              &quot;type&quot;: &quot;array&quot;,
+                              &quot;items&quot;: {
+                                &quot;type&quot;: &quot;object&quot;,
+                                &quot;properties&quot;: {
+                                  &quot;idObjet&quot;: {
+                                    &quot;maxLength&quot;: 10,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Object ID&quot;
+                                  },
+                                  &quot;dossiers&quot;: {
+                                    &quot;type&quot;: &quot;array&quot;,
+                                    &quot;items&quot;: {
+                                      &quot;type&quot;: &quot;object&quot;,
+                                      &quot;properties&quot;: {
+                                        &quot;ats&quot;: {
+                                          &quot;type&quot;: &quot;array&quot;,
+                                          &quot;items&quot;: {
+                                            &quot;type&quot;: &quot;object&quot;,
+                                            &quot;properties&quot;: {
+                                              &quot;idRap&quot;: {
+                                                &quot;maxLength&quot;: 11,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Geographical Code&quot;
+                                              },
+                                              &quot;idPds&quot;: {
+                                                &quot;maxLength&quot;: 10,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Service Point ID&quot;
+                                              },
+                                              &quot;typeAt&quot;: {
+                                                &quot;maxLength&quot;: 8,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Field Activity Type&quot;
+                                              },
+                                              &quot;codeHexavia&quot;: {
+                                                &quot;maxLength&quot;: 254,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Adhoc Characteristic Value&quot;
+                                              },
+                                              &quot;dateHeurePrevisionnelleAt&quot;: {
+                                                &quot;maxLength&quot;: 30,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Date et heure prévisionnelle de l&apos;AT si elles existent&quot;
+                                              },
+                                              &quot;dateHeureFinRdzVs&quot;: {
+                                                &quot;maxLength&quot;: 30,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Date et heure de fin du rendez-vous de l&apos;AT si elles existen&quot;
+                                              },
+                                              &quot;dateHeureDebutRdzVs&quot;: {
+                                                &quot;maxLength&quot;: 30,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Date et heure du début du rendez-vous de l&apos;AT si elles exist&quot;
+                                              },
+                                              &quot;codeInsee&quot;: {
+                                                &quot;maxLength&quot;: 6,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Number 1&quot;
+                                              },
+                                              &quot;idRdzVs&quot;: {
+                                                &quot;maxLength&quot;: 254,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Adhoc Characteristic Value&quot;
+                                              },
+                                              &quot;idAt&quot;: {
+                                                &quot;maxLength&quot;: 10,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Id activité terrain&quot;
+                                              }
+                                            }
+                                          }
+                                        },
+                                        &quot;dateHeureCreationDossier&quot;: {
+                                          &quot;maxLength&quot;: 30,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Date et heure de création du dossier&quot;
+                                        },
+                                        &quot;codeClasseClient&quot;: {
+                                          &quot;maxLength&quot;: 4,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Contact Class&quot;
+                                        },
+                                        &quot;descrCodeStatutDossier&quot;: {
+                                          &quot;maxLength&quot;: 60,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Status&quot;
+                                        },
+                                        &quot;libelleOrigineDemande&quot;: {
+                                          &quot;maxLength&quot;: 254,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Libellé métier pour la classe de contact entrant&quot;
+                                        },
+                                        &quot;libelleMetierStatutDossier&quot;: {
+                                          &quot;maxLength&quot;: 100,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Descr. du code statut dossier métier&quot;
+                                        },
+                                        &quot;infoTypeDeDossier&quot;: {
+                                          &quot;type&quot;: &quot;object&quot;,
+                                          &quot;properties&quot;: {
+                                            &quot;libelleTypeDeDossier&quot;: {
+                                              &quot;maxLength&quot;: 254,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Libellé métier pour le type de dossier client&quot;
+                                            },
+                                            &quot;descrTypeDeDossier&quot;: {
+                                              &quot;maxLength&quot;: 60,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Description Type De Dossier&quot;
+                                            },
+                                            &quot;typeDeDossier&quot;: {
+                                              &quot;maxLength&quot;: 12,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Case Type&quot;
+                                            }
+                                          }
+                                        },
+                                        &quot;descrCodeClasseClient&quot;: {
+                                          &quot;maxLength&quot;: 60,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Description Code Classe Client&quot;
+                                        },
+                                        &quot;commentaire&quot;: {
+                                          &quot;maxLength&quot;: 300000,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Commentaire du dossier&quot;
+                                        },
+                                        &quot;codeStatutDossier&quot;: {
+                                          &quot;maxLength&quot;: 12,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Status&quot;
+                                        },
+                                        &quot;idDossier&quot;: {
+                                          &quot;maxLength&quot;: 10,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Case ID&quot;
+                                        },
+                                        &quot;dateHeureMajDossier&quot;: {
+                                          &quot;maxLength&quot;: 30,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Date et heure de la dernière màj du dossier&quot;
+                                        },
+                                        &quot;idCompte&quot;: {
+                                          &quot;maxLength&quot;: 10,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Account ID&quot;
+                                        },
+                                        &quot;idActeur&quot;: {
+                                          &quot;maxLength&quot;: 10,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Person ID&quot;
+                                        },
+                                        &quot;codeMetierStatutDossier&quot;: {
+                                          &quot;maxLength&quot;: 30,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Code statut dossier métier&quot;
+                                        },
+                                        &quot;idSite&quot;: {
+                                          &quot;maxLength&quot;: 10,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Premise ID&quot;
+                                        },
+                                        &quot;condStatutDossier&quot;: {
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Case Condition&quot;,
+                                          &quot;enum&quot;: [
+                                            &quot;CLSD&quot;,
+                                            &quot;OPEN&quot;
+                                          ]
+                                        },
+                                        &quot;infoSousFamille&quot;: {
+                                          &quot;type&quot;: &quot;object&quot;,
+                                          &quot;properties&quot;: {
+                                            &quot;cmSoufa&quot;: {
+                                              &quot;maxLength&quot;: 16,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Characteristic Value CM_SOUFA&quot;
+                                            },
+                                            &quot;descrCmSoufa&quot;: {
+                                              &quot;maxLength&quot;: 60,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Description CM_SOUFA&quot;
+                                            },
+                                            &quot;libelleSousFamille&quot;: {
+                                              &quot;maxLength&quot;: 30,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Libellé métier pour la sous-famille de dossier&quot;
+                                            }
+                                          }
+                                        },
+                                        &quot;descrNatureDossier&quot;: {
+                                          &quot;maxLength&quot;: 60,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Description Nature Dossier&quot;
+                                        },
+                                        &quot;natureDossier&quot;: {
+                                          &quot;maxLength&quot;: 16,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Characteristic Value Nature Dossier&quot;
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        &quot;input&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;dateDebut&quot;: {
+                              &quot;maxLength&quot;: 8,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Date de début de période&quot;
+                            },
+                            &quot;typeObjet&quot;: {
+                              &quot;maxLength&quot;: 8,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Object Type&quot;
+                            },
+                            &quot;idObjets&quot;: {
+                              &quot;type&quot;: &quot;array&quot;,
+                              &quot;items&quot;: {
+                                &quot;type&quot;: &quot;object&quot;,
+                                &quot;properties&quot;: {
+                                  &quot;idObjet&quot;: {
+                                    &quot;maxLength&quot;: 10,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Object ID&quot;
+                                  }
+                                }
+                              }
+                            },
+                            &quot;dateFin&quot;: {
+                              &quot;maxLength&quot;: 8,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Date de fin de période&quot;
+                            },
+                            &quot;typeDeDossier&quot;: {
+                              &quot;maxLength&quot;: 12,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Case Type&quot;
+                            },
+                            &quot;critereDeSelection&quot;: {
+                              &quot;maxLength&quot;: 8,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Critere Selection&quot;
+                            },
+                            &quot;codeApplicationExterne&quot;: {
+                              &quot;maxLength&quot;: 30,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Code de l&apos;appl. externe&quot;
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;cmRcliSdc&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;output&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;typeObjet&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Object Type&quot;,
+                              &quot;enum&quot;: [
+                                &quot;ACTR&quot;,
+                                &quot;CPTE&quot;,
+                                &quot;DOSS&quot;,
+                                &quot;SITE&quot;
+                              ]
+                            },
+                            &quot;codeRetour&quot;: {
+                              &quot;maxLength&quot;: 30,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Return Code&quot;
+                            },
+                            &quot;objets&quot;: {
+                              &quot;type&quot;: &quot;array&quot;,
+                              &quot;items&quot;: {
+                                &quot;type&quot;: &quot;object&quot;,
+                                &quot;properties&quot;: {
+                                  &quot;idObjet&quot;: {
+                                    &quot;maxLength&quot;: 10,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Object ID&quot;
+                                  },
+                                  &quot;dossiers&quot;: {
+                                    &quot;type&quot;: &quot;array&quot;,
+                                    &quot;items&quot;: {
+                                      &quot;type&quot;: &quot;object&quot;,
+                                      &quot;properties&quot;: {
+                                        &quot;ats&quot;: {
+                                          &quot;type&quot;: &quot;array&quot;,
+                                          &quot;items&quot;: {
+                                            &quot;type&quot;: &quot;object&quot;,
+                                            &quot;properties&quot;: {
+                                              &quot;idRap&quot;: {
+                                                &quot;maxLength&quot;: 11,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Geographical Code&quot;
+                                              },
+                                              &quot;idPds&quot;: {
+                                                &quot;maxLength&quot;: 10,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Service Point ID&quot;
+                                              },
+                                              &quot;typeAt&quot;: {
+                                                &quot;maxLength&quot;: 8,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Field Activity Type&quot;
+                                              },
+                                              &quot;codeHexavia&quot;: {
+                                                &quot;maxLength&quot;: 254,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Adhoc Characteristic Value&quot;
+                                              },
+                                              &quot;dateHeurePrevisionnelleAt&quot;: {
+                                                &quot;maxLength&quot;: 30,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Date et heure prévisionnelle de l&apos;AT si elles existent&quot;
+                                              },
+                                              &quot;dateHeureFinRdzVs&quot;: {
+                                                &quot;maxLength&quot;: 30,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Date et heure de fin du rendez-vous de l&apos;AT si elles existen&quot;
+                                              },
+                                              &quot;dateHeureDebutRdzVs&quot;: {
+                                                &quot;maxLength&quot;: 30,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Date et heure du début du rendez-vous de l&apos;AT si elles exist&quot;
+                                              },
+                                              &quot;codeInsee&quot;: {
+                                                &quot;maxLength&quot;: 6,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Number 1&quot;
+                                              },
+                                              &quot;idRdzVs&quot;: {
+                                                &quot;maxLength&quot;: 254,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Adhoc Characteristic Value&quot;
+                                              },
+                                              &quot;idAt&quot;: {
+                                                &quot;maxLength&quot;: 10,
+                                                &quot;type&quot;: &quot;string&quot;,
+                                                &quot;description&quot;: &quot;Id activité terrain&quot;
+                                              }
+                                            }
+                                          }
+                                        },
+                                        &quot;dateHeureCreationDossier&quot;: {
+                                          &quot;maxLength&quot;: 30,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Date et heure de création du dossier&quot;
+                                        },
+                                        &quot;codeClasseClient&quot;: {
+                                          &quot;maxLength&quot;: 4,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Contact Class&quot;
+                                        },
+                                        &quot;descrCodeStatutDossier&quot;: {
+                                          &quot;maxLength&quot;: 60,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Status&quot;
+                                        },
+                                        &quot;libelleOrigineDemande&quot;: {
+                                          &quot;maxLength&quot;: 254,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Libellé métier pour la classe de contact entrant&quot;
+                                        },
+                                        &quot;libelleMetierStatutDossier&quot;: {
+                                          &quot;maxLength&quot;: 100,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Descr. du code statut dossier métier&quot;
+                                        },
+                                        &quot;infoTypeDeDossier&quot;: {
+                                          &quot;type&quot;: &quot;object&quot;,
+                                          &quot;properties&quot;: {
+                                            &quot;libelleTypeDeDossier&quot;: {
+                                              &quot;maxLength&quot;: 254,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Libellé métier pour le type de dossier client&quot;
+                                            },
+                                            &quot;descrTypeDeDossier&quot;: {
+                                              &quot;maxLength&quot;: 60,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Description Type De Dossier&quot;
+                                            },
+                                            &quot;typeDeDossier&quot;: {
+                                              &quot;maxLength&quot;: 12,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Case Type&quot;
+                                            }
+                                          }
+                                        },
+                                        &quot;descrCodeClasseClient&quot;: {
+                                          &quot;maxLength&quot;: 60,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Description Code Classe Client&quot;
+                                        },
+                                        &quot;commentaire&quot;: {
+                                          &quot;maxLength&quot;: 300000,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Commentaire du dossier&quot;
+                                        },
+                                        &quot;codeStatutDossier&quot;: {
+                                          &quot;maxLength&quot;: 12,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Status&quot;
+                                        },
+                                        &quot;idDossier&quot;: {
+                                          &quot;maxLength&quot;: 10,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Case ID&quot;
+                                        },
+                                        &quot;dateHeureMajDossier&quot;: {
+                                          &quot;maxLength&quot;: 30,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Date et heure de la dernière màj du dossier&quot;
+                                        },
+                                        &quot;idCompte&quot;: {
+                                          &quot;maxLength&quot;: 10,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Account ID&quot;
+                                        },
+                                        &quot;idActeur&quot;: {
+                                          &quot;maxLength&quot;: 10,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Person ID&quot;
+                                        },
+                                        &quot;codeMetierStatutDossier&quot;: {
+                                          &quot;maxLength&quot;: 30,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Code statut dossier métier&quot;
+                                        },
+                                        &quot;idSite&quot;: {
+                                          &quot;maxLength&quot;: 10,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Premise ID&quot;
+                                        },
+                                        &quot;condStatutDossier&quot;: {
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Case Condition&quot;,
+                                          &quot;enum&quot;: [
+                                            &quot;CLSD&quot;,
+                                            &quot;OPEN&quot;
+                                          ]
+                                        },
+                                        &quot;infoSousFamille&quot;: {
+                                          &quot;type&quot;: &quot;object&quot;,
+                                          &quot;properties&quot;: {
+                                            &quot;cmSoufa&quot;: {
+                                              &quot;maxLength&quot;: 16,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Characteristic Value CM_SOUFA&quot;
+                                            },
+                                            &quot;descrCmSoufa&quot;: {
+                                              &quot;maxLength&quot;: 60,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Description CM_SOUFA&quot;
+                                            },
+                                            &quot;libelleSousFamille&quot;: {
+                                              &quot;maxLength&quot;: 30,
+                                              &quot;type&quot;: &quot;string&quot;,
+                                              &quot;description&quot;: &quot;Libellé métier pour la sous-famille de dossier&quot;
+                                            }
+                                          }
+                                        },
+                                        &quot;descrNatureDossier&quot;: {
+                                          &quot;maxLength&quot;: 60,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Description Nature Dossier&quot;
+                                        },
+                                        &quot;natureDossier&quot;: {
+                                          &quot;maxLength&quot;: 16,
+                                          &quot;type&quot;: &quot;string&quot;,
+                                          &quot;description&quot;: &quot;Characteristic Value Nature Dossier&quot;
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        &quot;input&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;dateDebut&quot;: {
+                              &quot;maxLength&quot;: 8,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Date de début de période&quot;
+                            },
+                            &quot;typeObjet&quot;: {
+                              &quot;maxLength&quot;: 8,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Object Type&quot;
+                            },
+                            &quot;idObjets&quot;: {
+                              &quot;type&quot;: &quot;array&quot;,
+                              &quot;items&quot;: {
+                                &quot;type&quot;: &quot;object&quot;,
+                                &quot;properties&quot;: {
+                                  &quot;idObjet&quot;: {
+                                    &quot;maxLength&quot;: 10,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Object ID&quot;
+                                  }
+                                }
+                              }
+                            },
+                            &quot;dateFin&quot;: {
+                              &quot;maxLength&quot;: 8,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Date de fin de période&quot;
+                            },
+                            &quot;typeDeDossier&quot;: {
+                              &quot;maxLength&quot;: 12,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Case Type&quot;
+                            },
+                            &quot;critereDeSelection&quot;: {
+                              &quot;maxLength&quot;: 8,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Critere Selection&quot;
+                            },
+                            &quot;codeApplicationExterne&quot;: {
+                              &quot;maxLength&quot;: 30,
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;Code de l&apos;appl. externe&quot;
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;400&quot;: {
+            &quot;description&quot;: &quot;Bad Request&quot;,
+            &quot;content&quot;: {
+              &quot;application/xml&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;500&quot;: {
+            &quot;description&quot;: &quot;Internal Server Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/xml&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;/demande/commentaire&quot;: {
+      &quot;post&quot;: {
+        &quot;tags&quot;: [
+          &quot;CM-RCLI&quot;
+        ],
+        &quot;parameters&quot;: [{
+          &quot;name&quot;: &quot;KeyId&quot;,
+          &quot;in&quot;: &quot;header&quot;,
+          &quot;description&quot;: &quot;API Key&quot;,
+          &quot;required&quot;: true,
+          &quot;schema&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }],
+        &quot;summary&quot;: &quot;Mise à jour des dossiers&quot;,
+        &quot;description&quot;: &quot;Le script de service permet de mettre à jour le champ commentaire de dossiers client existants dans Odyssée.&quot;,
+        &quot;operationId&quot;: &quot;Post MajDemande&quot;,
+        &quot;requestBody&quot;: {
+          &quot;content&quot;: {
+            &quot;application/xml&quot;: {
+              &quot;schema&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;cmRcliMajDos&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                      &quot;output&quot;: {
+                        &quot;type&quot;: &quot;object&quot;,
+                        &quot;properties&quot;: {
+                          &quot;codeRetour&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(codeRetour)&quot;
+                          }
+                        }
+                      },
+                      &quot;input&quot;: {
+                        &quot;type&quot;: &quot;object&quot;,
+                        &quot;properties&quot;: {
+                          &quot;idDossier&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idDossier)&quot;
+                          },
+                          &quot;utilisateur&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(utilisateur)&quot;
+                          },
+                          &quot;origine&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(origine)&quot;
+                          },
+                          &quot;codeSysteme&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(codeSysteme)&quot;
+                          },
+                          &quot;commentaire&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(commentaire)&quot;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            &quot;application/json&quot;: {
+              &quot;schema&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;cmRcliMajDos&quot;: {
+                    &quot;type&quot;: &quot;object&quot;,
+                    &quot;properties&quot;: {
+                      &quot;output&quot;: {
+                        &quot;type&quot;: &quot;object&quot;,
+                        &quot;properties&quot;: {
+                          &quot;codeRetour&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(codeRetour)&quot;
+                          }
+                        }
+                      },
+                      &quot;input&quot;: {
+                        &quot;type&quot;: &quot;object&quot;,
+                        &quot;properties&quot;: {
+                          &quot;idDossier&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(idDossier)&quot;
+                          },
+                          &quot;utilisateur&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(utilisateur)&quot;
+                          },
+                          &quot;origine&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(origine)&quot;
+                          },
+                          &quot;codeSysteme&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(codeSysteme)&quot;
+                          },
+                          &quot;commentaire&quot;: {
+                            &quot;type&quot;: &quot;string&quot;,
+                            &quot;description&quot;: &quot;(commentaire)&quot;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;required&quot;: true
+        },
+        &quot;responses&quot;: {
+          &quot;200&quot;: {
+            &quot;description&quot;: &quot;Success response&quot;,
+            &quot;content&quot;: {
+              &quot;application/xml&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;cmRcliMajDos&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;output&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;codeRetour&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(codeRetour)&quot;
+                            }
+                          }
+                        },
+                        &quot;input&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;idDossier&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idDossier)&quot;
+                            },
+                            &quot;utilisateur&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(utilisateur)&quot;
+                            },
+                            &quot;origine&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(origine)&quot;
+                            },
+                            &quot;codeSysteme&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(codeSysteme)&quot;
+                            },
+                            &quot;commentaire&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(commentaire)&quot;
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;cmRcliMajDos&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;output&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;codeRetour&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(codeRetour)&quot;
+                            }
+                          }
+                        },
+                        &quot;input&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;idDossier&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(idDossier)&quot;
+                            },
+                            &quot;utilisateur&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(utilisateur)&quot;
+                            },
+                            &quot;origine&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(origine)&quot;
+                            },
+                            &quot;codeSysteme&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(codeSysteme)&quot;
+                            },
+                            &quot;commentaire&quot;: {
+                              &quot;type&quot;: &quot;string&quot;,
+                              &quot;description&quot;: &quot;(commentaire)&quot;
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;400&quot;: {
+            &quot;description&quot;: &quot;Bad Request&quot;,
+            &quot;content&quot;: {
+              &quot;application/xml&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          &quot;500&quot;: {
+            &quot;description&quot;: &quot;Internal Server Error&quot;,
+            &quot;content&quot;: {
+              &quot;application/xml&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;application/json&quot;: {
+                &quot;schema&quot;: {
+                  &quot;type&quot;: &quot;object&quot;,
+                  &quot;properties&quot;: {
+                    &quot;problemDetailDocument&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;httpStatus&quot;: {
+                          &quot;type&quot;: &quot;integer&quot;
+                        },
+                        &quot;problemInstance&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;serverMessage&quot;: {
+                          &quot;type&quot;: &quot;object&quot;,
+                          &quot;properties&quot;: {
+                            &quot;longDescription&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageText&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageCategory&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;programName&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            },
+                            &quot;messageNbr&quot;: {
+                              &quot;type&quot;: &quot;integer&quot;
+                            },
+                            &quot;callSequence&quot;: {
+                              &quot;type&quot;: &quot;string&quot;
+                            }
+                          }
+                        },
+                        &quot;detail&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;stackTrace&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;title&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        },
+                        &quot;problemType&quot;: {
+                          &quot;type&quot;: &quot;string&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  &quot;components&quot;: {
+    &quot;schemas&quot;: {
+      &quot;cmRcliMajDos_response&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;cmRcliMajDos&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;input&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;origine&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(origine)&quot;
+                  },
+                  &quot;codeSysteme&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(codeSysteme)&quot;
+                  },
+                  &quot;utilisateur&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(utilisateur)&quot;
+                  },
+                  &quot;idDossier&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idDossier)&quot;
+                  },
+                  &quot;commentaire&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(commentaire)&quot;
+                  }
+                }
+              },
+              &quot;output&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;codeRetour&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(codeRetour)&quot;
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;cmRcliSdc_request&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;cmRcliSdc&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;input&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;codeApplicationExterne&quot;: {
+                    &quot;maxLength&quot;: 30,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Code de l&apos;appl. externe&quot;
+                  },
+                  &quot;critereDeSelection&quot;: {
+                    &quot;maxLength&quot;: 8,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Critere Selection&quot;
+                  },
+                  &quot;dateDebut&quot;: {
+                    &quot;maxLength&quot;: 8,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Date de début de période&quot;
+                  },
+                  &quot;dateFin&quot;: {
+                    &quot;maxLength&quot;: 8,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Date de fin de période&quot;
+                  },
+                  &quot;typeObjet&quot;: {
+                    &quot;maxLength&quot;: 8,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Object Type&quot;
+                  },
+                  &quot;typeDeDossier&quot;: {
+                    &quot;maxLength&quot;: 12,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Case Type&quot;
+                  },
+                  &quot;idObjets&quot;: {
+                    &quot;type&quot;: &quot;array&quot;,
+                    &quot;items&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;idObjet&quot;: {
+                          &quot;maxLength&quot;: 10,
+                          &quot;type&quot;: &quot;string&quot;,
+                          &quot;description&quot;: &quot;Object ID&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;CM-RCLI-CDOS_response&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;CM-RCLI-CDOS&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;input&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;origine&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(origine)&quot;
+                  },
+                  &quot;codeSysteme&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(codeSysteme)&quot;
+                  },
+                  &quot;utilisateur&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(utilisateur)&quot;
+                  },
+                  &quot;typeDossier&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(typeDossier)&quot;
+                  },
+                  &quot;idCompte&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idCompte)&quot;
+                  },
+                  &quot;idActeur&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idActeur)&quot;
+                  },
+                  &quot;idSite&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idSite)&quot;
+                  },
+                  &quot;idActeuraContacter&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idActeuraContacter)&quot;
+                  },
+                  &quot;commentaire&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(commentaire)&quot;
+                  },
+                  &quot;methodeContact&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(methodeContact)&quot;
+                  },
+                  &quot;etat&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(etat)&quot;
+                  },
+                  &quot;caracteristique&quot;: {
+                    &quot;type&quot;: &quot;array&quot;,
+                    &quot;items&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;typeCaracteristique&quot;: {
+                          &quot;type&quot;: &quot;string&quot;,
+                          &quot;description&quot;: &quot;(typeCaracteristique)&quot;
+                        },
+                        &quot;valeurCaracteristique&quot;: {
+                          &quot;type&quot;: &quot;string&quot;,
+                          &quot;description&quot;: &quot;(valeurCaracteristique)&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;output&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;idDossier&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idDossier)&quot;
+                  },
+                  &quot;codeRetour&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(codeRetour)&quot;
+                  },
+                  &quot;messageRetour&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(messageRetour)&quot;
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;CM-RCLI-CDOS_error&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;problemDetailDocument&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;problemType&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;httpStatus&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;detail&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;problemInstance&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;stackTrace&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;serverMessage&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;messageCategory&quot;: {
+                    &quot;type&quot;: &quot;integer&quot;
+                  },
+                  &quot;messageNbr&quot;: {
+                    &quot;type&quot;: &quot;integer&quot;
+                  },
+                  &quot;callSequence&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;programName&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;messageText&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;longDescription&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;CM-RCLI-CDOS_request&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;CM-RCLI-CDOS&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;input&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;origine&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(origine)&quot;
+                  },
+                  &quot;codeSysteme&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(codeSysteme)&quot;
+                  },
+                  &quot;utilisateur&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(utilisateur)&quot;
+                  },
+                  &quot;typeDossier&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(typeDossier)&quot;
+                  },
+                  &quot;idCompte&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idCompte)&quot;
+                  },
+                  &quot;idActeur&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idActeur)&quot;
+                  },
+                  &quot;idSite&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idSite)&quot;
+                  },
+                  &quot;idActeuraContacter&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idActeuraContacter)&quot;
+                  },
+                  &quot;commentaire&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(commentaire)&quot;
+                  },
+                  &quot;methodeContact&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(methodeContact)&quot;
+                  },
+                  &quot;etat&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(etat)&quot;
+                  },
+                  &quot;caracteristique&quot;: {
+                    &quot;type&quot;: &quot;array&quot;,
+                    &quot;items&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;typeCaracteristique&quot;: {
+                          &quot;type&quot;: &quot;string&quot;,
+                          &quot;description&quot;: &quot;(typeCaracteristique)&quot;
+                        },
+                        &quot;valeurCaracteristique&quot;: {
+                          &quot;type&quot;: &quot;string&quot;,
+                          &quot;description&quot;: &quot;(valeurCaracteristique)&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;cmRcliSdc_response&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;cmRcliSdc&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;input&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;codeApplicationExterne&quot;: {
+                    &quot;maxLength&quot;: 30,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Code de l&apos;appl. externe&quot;
+                  },
+                  &quot;critereDeSelection&quot;: {
+                    &quot;maxLength&quot;: 8,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Critere Selection&quot;
+                  },
+                  &quot;dateDebut&quot;: {
+                    &quot;maxLength&quot;: 8,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Date de début de période&quot;
+                  },
+                  &quot;dateFin&quot;: {
+                    &quot;maxLength&quot;: 8,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Date de fin de période&quot;
+                  },
+                  &quot;typeObjet&quot;: {
+                    &quot;maxLength&quot;: 8,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Object Type&quot;
+                  },
+                  &quot;typeDeDossier&quot;: {
+                    &quot;maxLength&quot;: 12,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Case Type&quot;
+                  },
+                  &quot;idObjets&quot;: {
+                    &quot;type&quot;: &quot;array&quot;,
+                    &quot;items&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;idObjet&quot;: {
+                          &quot;maxLength&quot;: 10,
+                          &quot;type&quot;: &quot;string&quot;,
+                          &quot;description&quot;: &quot;Object ID&quot;
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              &quot;output&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;codeRetour&quot;: {
+                    &quot;maxLength&quot;: 30,
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Return Code&quot;
+                  },
+                  &quot;typeObjet&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;Object Type&quot;,
+                    &quot;enum&quot;: [
+                      &quot;ACTR&quot;,
+                      &quot;CPTE&quot;,
+                      &quot;DOSS&quot;,
+                      &quot;SITE&quot;
+                    ]
+                  },
+                  &quot;objets&quot;: {
+                    &quot;type&quot;: &quot;array&quot;,
+                    &quot;items&quot;: {
+                      &quot;type&quot;: &quot;object&quot;,
+                      &quot;properties&quot;: {
+                        &quot;idObjet&quot;: {
+                          &quot;maxLength&quot;: 10,
+                          &quot;type&quot;: &quot;string&quot;,
+                          &quot;description&quot;: &quot;Object ID&quot;
+                        },
+                        &quot;dossiers&quot;: {
+                          &quot;type&quot;: &quot;array&quot;,
+                          &quot;items&quot;: {
+                            &quot;type&quot;: &quot;object&quot;,
+                            &quot;properties&quot;: {
+                              &quot;idDossier&quot;: {
+                                &quot;maxLength&quot;: 10,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Case ID&quot;
+                              },
+                              &quot;idActeur&quot;: {
+                                &quot;maxLength&quot;: 10,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Person ID&quot;
+                              },
+                              &quot;idCompte&quot;: {
+                                &quot;maxLength&quot;: 10,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Account ID&quot;
+                              },
+                              &quot;idSite&quot;: {
+                                &quot;maxLength&quot;: 10,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Premise ID&quot;
+                              },
+                              &quot;infoTypeDeDossier&quot;: {
+                                &quot;type&quot;: &quot;object&quot;,
+                                &quot;properties&quot;: {
+                                  &quot;typeDeDossier&quot;: {
+                                    &quot;maxLength&quot;: 12,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Case Type&quot;
+                                  },
+                                  &quot;descrTypeDeDossier&quot;: {
+                                    &quot;maxLength&quot;: 60,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Description Type De Dossier&quot;
+                                  },
+                                  &quot;libelleTypeDeDossier&quot;: {
+                                    &quot;maxLength&quot;: 254,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Libellé métier pour le type de dossier client&quot;
+                                  }
+                                }
+                              },
+                              &quot;infoSousFamille&quot;: {
+                                &quot;type&quot;: &quot;object&quot;,
+                                &quot;properties&quot;: {
+                                  &quot;cmSoufa&quot;: {
+                                    &quot;maxLength&quot;: 16,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Characteristic Value CM_SOUFA&quot;
+                                  },
+                                  &quot;descrCmSoufa&quot;: {
+                                    &quot;maxLength&quot;: 60,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Description CM_SOUFA&quot;
+                                  },
+                                  &quot;libelleSousFamille&quot;: {
+                                    &quot;maxLength&quot;: 30,
+                                    &quot;type&quot;: &quot;string&quot;,
+                                    &quot;description&quot;: &quot;Libellé métier pour la sous-famille de dossier&quot;
+                                  }
+                                }
+                              },
+                              &quot;natureDossier&quot;: {
+                                &quot;maxLength&quot;: 16,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Characteristic Value Nature Dossier&quot;
+                              },
+                              &quot;descrNatureDossier&quot;: {
+                                &quot;maxLength&quot;: 60,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Description Nature Dossier&quot;
+                              },
+                              &quot;codeStatutDossier&quot;: {
+                                &quot;maxLength&quot;: 12,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Status&quot;
+                              },
+                              &quot;descrCodeStatutDossier&quot;: {
+                                &quot;maxLength&quot;: 60,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Status&quot;
+                              },
+                              &quot;condStatutDossier&quot;: {
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Case Condition&quot;,
+                                &quot;enum&quot;: [
+                                  &quot;CLSD&quot;,
+                                  &quot;OPEN&quot;
+                                ]
+                              },
+                              &quot;codeMetierStatutDossier&quot;: {
+                                &quot;maxLength&quot;: 30,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Code statut dossier métier&quot;
+                              },
+                              &quot;libelleMetierStatutDossier&quot;: {
+                                &quot;maxLength&quot;: 100,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Descr. du code statut dossier métier&quot;
+                              },
+                              &quot;dateHeureCreationDossier&quot;: {
+                                &quot;maxLength&quot;: 30,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Date et heure de création du dossier&quot;
+                              },
+                              &quot;dateHeureMajDossier&quot;: {
+                                &quot;maxLength&quot;: 30,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Date et heure de la dernière màj du dossier&quot;
+                              },
+                              &quot;codeClasseClient&quot;: {
+                                &quot;maxLength&quot;: 4,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Contact Class&quot;
+                              },
+                              &quot;descrCodeClasseClient&quot;: {
+                                &quot;maxLength&quot;: 60,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Description Code Classe Client&quot;
+                              },
+                              &quot;commentaire&quot;: {
+                                &quot;maxLength&quot;: 300000,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Commentaire du dossier&quot;
+                              },
+                              &quot;libelleOrigineDemande&quot;: {
+                                &quot;maxLength&quot;: 254,
+                                &quot;type&quot;: &quot;string&quot;,
+                                &quot;description&quot;: &quot;Libellé métier pour la classe de contact entrant&quot;
+                              },
+                              &quot;ats&quot;: {
+                                &quot;type&quot;: &quot;array&quot;,
+                                &quot;items&quot;: {
+                                  &quot;type&quot;: &quot;object&quot;,
+                                  &quot;properties&quot;: {
+                                    &quot;idAt&quot;: {
+                                      &quot;maxLength&quot;: 10,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Id activité terrain&quot;
+                                    },
+                                    &quot;typeAt&quot;: {
+                                      &quot;maxLength&quot;: 8,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Field Activity Type&quot;
+                                    },
+                                    &quot;idRap&quot;: {
+                                      &quot;maxLength&quot;: 11,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Geographical Code&quot;
+                                    },
+                                    &quot;codeInsee&quot;: {
+                                      &quot;maxLength&quot;: 6,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Number 1&quot;
+                                    },
+                                    &quot;codeHexavia&quot;: {
+                                      &quot;maxLength&quot;: 254,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Adhoc Characteristic Value&quot;
+                                    },
+                                    &quot;idPds&quot;: {
+                                      &quot;maxLength&quot;: 10,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Service Point ID&quot;
+                                    },
+                                    &quot;dateHeurePrevisionnelleAt&quot;: {
+                                      &quot;maxLength&quot;: 30,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Date et heure prévisionnelle de l&apos;AT si elles existent&quot;
+                                    },
+                                    &quot;idRdzVs&quot;: {
+                                      &quot;maxLength&quot;: 254,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Adhoc Characteristic Value&quot;
+                                    },
+                                    &quot;dateHeureDebutRdzVs&quot;: {
+                                      &quot;maxLength&quot;: 30,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Date et heure du début du rendez-vous de l&apos;AT si elles exist&quot;
+                                    },
+                                    &quot;dateHeureFinRdzVs&quot;: {
+                                      &quot;maxLength&quot;: 30,
+                                      &quot;type&quot;: &quot;string&quot;,
+                                      &quot;description&quot;: &quot;Date et heure de fin du rendez-vous de l&apos;AT si elles existen&quot;
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;cmRcliMajDos_request&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;cmRcliMajDos&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;input&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;origine&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(origine)&quot;
+                  },
+                  &quot;codeSysteme&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(codeSysteme)&quot;
+                  },
+                  &quot;utilisateur&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(utilisateur)&quot;
+                  },
+                  &quot;idDossier&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(idDossier)&quot;
+                  },
+                  &quot;commentaire&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(commentaire)&quot;
+                  }
+                }
+              },
+              &quot;output&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;codeRetour&quot;: {
+                    &quot;type&quot;: &quot;string&quot;,
+                    &quot;description&quot;: &quot;(codeRetour)&quot;
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;cmRcliSdc_error&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;problemDetailDocument&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;problemType&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;httpStatus&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;detail&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;problemInstance&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;stackTrace&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;serverMessage&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;messageCategory&quot;: {
+                    &quot;type&quot;: &quot;integer&quot;
+                  },
+                  &quot;messageNbr&quot;: {
+                    &quot;type&quot;: &quot;integer&quot;
+                  },
+                  &quot;callSequence&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;programName&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;messageText&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;longDescription&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      &quot;cmRcliMajDos_error&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;problemDetailDocument&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {
+              &quot;problemType&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;title&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;httpStatus&quot;: {
+                &quot;type&quot;: &quot;integer&quot;
+              },
+              &quot;detail&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;problemInstance&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;stackTrace&quot;: {
+                &quot;type&quot;: &quot;string&quot;
+              },
+              &quot;serverMessage&quot;: {
+                &quot;type&quot;: &quot;object&quot;,
+                &quot;properties&quot;: {
+                  &quot;messageCategory&quot;: {
+                    &quot;type&quot;: &quot;integer&quot;
+                  },
+                  &quot;messageNbr&quot;: {
+                    &quot;type&quot;: &quot;integer&quot;
+                  },
+                  &quot;callSequence&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;programName&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;messageText&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  },
+                  &quot;longDescription&quot;: {
+                    &quot;type&quot;: &quot;string&quot;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    &quot;securitySchemes&quot;: {
+      &quot;API.Key&quot;: {
+        &quot;type&quot;: &quot;apiKey&quot;,
+        &quot;description&quot;: &quot;API Key&quot;,
+        &quot;name&quot;: &quot;KeyId&quot;,
+        &quot;in&quot;: &quot;header&quot;
+      }
+    }
+  },
+  &quot;x-axway&quot;: {
+    &quot;serviceType&quot;: &quot;rest&quot;,
+    &quot;basePaths&quot;: [
+      &quot;https://ppr.api.suez.com&quot;,
+      &quot;https://ppr.api.suez.com&quot;
+    ],
+    &quot;expired&quot;: false,
+    &quot;retirementDate&quot;: 0,
+    &quot;corsEnabled&quot;: true,
+    &quot;availableSDK&quot;: {
+      &quot;ios-swift&quot;: &quot;/discovery/sdk/d6bf9910-dcfc-4395-8228-6fcd4cb28651/ios-swift&quot;,
+      &quot;titanium&quot;: &quot;/discovery/sdk/d6bf9910-dcfc-4395-8228-6fcd4cb28651/titanium&quot;,
+      &quot;android&quot;: &quot;/discovery/sdk/d6bf9910-dcfc-4395-8228-6fcd4cb28651/android&quot;,
+      &quot;nodejs&quot;: &quot;/discovery/sdk/d6bf9910-dcfc-4395-8228-6fcd4cb28651/nodejs&quot;
+    },
+    &quot;deprecated&quot;: false,
+    &quot;apiResourceType&quot;: &quot;oas30&quot;,
+    &quot;state&quot;: &quot;published&quot;,
+    &quot;id&quot;: &quot;d6bf9910-dcfc-4395-8228-6fcd4cb28651&quot;,
+    &quot;accessGrantedDate&quot;: 1668694652897
+  }
+}</schema>
+    <schemaType>OpenApi3</schemaType>
+    <serviceBinding>{&quot;host&quot;:&quot;&quot;,&quot;basePath&quot;:&quot;/v1&quot;,&quot;allowedSchemes&quot;:[],&quot;requestMediaTypes&quot;:[],&quot;responseMediaTypes&quot;:[],&quot;compatibleMediaTypes&quot;:{},&quot;extensions&quot;:{}}</serviceBinding>
+    <status>Complete</status>
+    <systemVersion>3</systemVersion>
+</ExternalServiceRegistration>

@@ -1,0 +1,13 @@
+/* 
+*, ::after, ::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+} */
+
+.img_arrow{
+    height: 5px;
+}
+.service_client-button {
+   align-items: center;
+}

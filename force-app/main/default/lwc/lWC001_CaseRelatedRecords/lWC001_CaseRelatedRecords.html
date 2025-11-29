@@ -1,0 +1,198 @@
+<!--
+  @description       : 
+  @author            : David Mignane DIOP
+  @group             : 
+  @last modified on  : 06-18-2025
+  @last modified by  : David DIOP
+-->
+<template>
+
+    <lightning-card title="Liste d'éléments">
+      <lightning-card  class="inner_card slds-grid slds-wrap slds-p-around_x-small" icon-name="custom:custom17" >
+        <header slot="title" class="slds-page-header slds-page-header_record-home"  >
+            Liste d'entités de facturation
+        </header>
+                <template for:each={MyEFListLimit} for:item="EF" for:index="index">
+                        <div class="slds-visual-picker slds-visual-picker_small slds-m-around_small"  key={EF.Id} >
+                            <input type="checkbox" id={EF.Id} onchange={handleEFSelection} value={EF.Id} name="EFItem" checked={EF.checked} data-index={index}/>
+                            <label for={EF.Id}>
+                                <div class="slds-visual-picker__figure slds-visual-picker__text" style="height: 12em;width: 13em;">
+                                    <div class="slds-m-around_small">
+                                     <span style="color: rgb(1, 118, 211);font-size: 12px"  onmouseout={handleMouseout} onmouseover={handleMouseover} data-id={EF.Id} >{EF.Name}</span>
+                                        <div style="display:none;position: absolute;opacity:0" class="ModelTooltip" data-recid={EF.Id} data-id={EF.Id}>
+                                            <div style="position: absolute; opacity: 1">
+                                                <section class="slds-popover slds-popover_panel slds-nubbin_top-left" role="dialog">
+                                                    <div class="slds-popover__header">
+                                                        <header class="slds-media slds-media_center slds-m-bottom_small">
+                                                          <div class="slds-media__body">
+                                                            <h2 class="slds-text-heading_small slds-hyphenate" >{EF.Name}</h2>
+                                                          </div>
+                                                        </header>
+                                                      </div>
+                                                      <div class="slds-popover__body">
+                                                        <span  >Id Compte :{EF.ODYCompteID__c}</span>
+                                                        <span >Id Acteur :{EF.ODYActeurID__c}</span>
+                                                        <span>Client/Prospect :{EF.Client_Prospect__c}</span>
+                                                      </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    
+                                    <span style="font-size: 12px" ><b>Id Compte :</b></span>
+                                    <span class="slds-truncate" style="font-size: 12px" title={EF.ODYCompteID__c}>{EF.ODYCompteID__c}</span>
+                                    <span style="font-size: 12px" ><b>Id Acteur :</b>  </span>
+                                    <span class="slds-truncate" style="font-size: 12px" title={EF.ODYActeurID__c}>{EF.ODYActeurID__c}</span>
+                                    <!-- <span style="font-size: 12px" ><b>Client/Prospect :</b>  </span> -->
+                                    <span class="slds-truncate" style="font-size: 12px"  title={EF.Client_Prospect__c}>{EF.Client_Prospect__c}</span>
+
+                                    <!--<span class="slds-truncate" style="font-size: 12px" title={EF.ODYCompteID__c} ><b>Id Compte :</b> {EF.ODYCompteID__c}  </span>
+                                    <span class="slds-truncate" style="font-size: 12px" title={EF.ODYActeurID__c}><b>Id Acteur :</b> {EF.ODYActeurID__c}  </span>
+                                    <span  style="font-size: 12px" ><b>Client/Prospect :</b>  </span>
+                                    <span class="slds-truncate" style="font-size: 12px"  title={EF.Client_Prospect__c}>{EF.Client_Prospect__c}</span>-->
+                                    <!--<span class="slds-truncate" style="font-size: 12px" title={EF.Client_Prospect__c}><b></b> {EF.Client_Prospect__c}  </span>-->
+                                    
+                                </div>
+                            </div>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <lightning-icon icon-name="utility:check" size="xx-small"
+                                        variant="inverse"></lightning-icon>
+                                </span>
+                            </label>
+                        </div>
+                </template>
+            <template if:false={showButtonVisible}>
+            <lightning-button label="Afficher tout" variant="brand" onclick={openModal} id ="EFLst" class="slds-align_absolute-center" disabled={showButtonVisible}>
+            </lightning-button>
+        </template>
+        </lightning-card>
+        
+
+
+
+
+        <lightning-card class="inner_card slds-grid slds-wrap slds-p-around_x-small" icon-name="custom:custom64">
+            <header slot="title" class="slds-page-header slds-page-header_record-home"  >
+                Liste de sites
+            </header>
+            <template if:false={showListSiteOrLabel}>
+                <template for:each={MySiteListLimit} for:item="site" for:index="index">
+                        <div class="slds-visual-picker slds-visual-picker_small slds-m-around_small" key={site.Id} >
+                            <input type="checkbox" id={site.Id} onchange={handleSiteSelection} value={site.Id} name="SiteItem" checked={site.checked}/>
+                            <label for={site.Id}>
+
+                                <div class="slds-visual-picker__figure slds-visual-picker__text my-visual-picker" style="height: 12em;width: 13em;">
+                                    <div class="slds-m-around_small">
+                                    <span style="color: rgb(1, 118, 211);font-size: 11px" onmouseout={handleMouseout} onmouseover={handleMouseover} data-id={site.Id}>{site.Name}</span>
+                                        <div style="display:none;position: absolute;opacity:0" class="ModelTooltip" data-recid={site.Id} data-id={site.Id}>
+                                            <div style="position: absolute; opacity: 1">
+                                                <section class="slds-popover slds-popover_panel slds-nubbin_top-left" role="dialog">
+                                                    <div class="slds-popover__header">
+                                                        <header class="slds-media slds-media_center slds-m-bottom_small">
+                                                          <div class="slds-media__body">
+                                                            <h2 class="slds-text-heading_small slds-hyphenate" >{site.Name}</h2>
+                                                          </div>
+                                                        </header>
+                                                      </div>
+                                                      <div class="slds-popover__body">
+                                                        <span  >Id Site :{site.ODYSiteID__c}</span>
+                                                        <span >Type :{site.TypeSite__c}</span>
+                                                        <span >Matricule :{site.MatriculeCompteurActif__c}</span>
+                                                        <span >{site.TypePDS__c}</span>
+                                                      </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    
+                                    <span class="slds-truncate" style="font-size: 12px" title={site.ODYSiteID__c}><b>Id Site  :</b> {site.ODYSiteID__c}</span>
+                                    <span class="slds-truncate" style="font-size: 12px" title={site.TypeSite__c}><b>Type :</b> {site.TypeSite__c}  </span>
+                                    <span class="slds-truncate" style="font-size: 12px" title={site.MatriculeCompteurActif__c}><b>Matricule :</b> {site.MatriculeCompteurActif__c}  </span>
+                                    <template if:true= {site.TypePDS}>
+                                        <span class="slds-truncate slds-text-color_error" style="font-size: 12px" title={site.TypePDS__c}><b> {site.TypePDS__c} </b> </span>
+                                    </template>
+                                    <template if:false= {site.TypePDS}>
+                                        <span class="slds-truncate" style="font-size: 12px" title={site.TypePDS__c}><b> {site.TypePDS__c} </b> </span>
+                                    </template>
+                                </div>
+                                </div>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <lightning-icon icon-name="utility:check" size="xx-small"
+                                        variant="inverse"></lightning-icon>
+                                </span>
+                            </label>
+                        </div>
+                </template>
+            </template>
+           <template if:true={showListSiteOrLabel}>{labelSiteListEmpty}     </template>
+        </lightning-card>
+            <template if:false={showButtonSiteVisible}>
+            <lightning-button label="Afficher tout" variant="brand" onclick={openModal} id ="SiteLst" class="slds-align_absolute-center" disabled={showButtonSiteVisible}>
+            </lightning-button>
+        </template>
+
+
+        <lightning-card class="inner_card slds-grid slds-wrap slds-p-horizontal_small" icon-name="custom:custom26">
+            <header slot="title" class="slds-page-header slds-page-header_record-home"  >
+                Liste de PDS
+            </header>
+            <template if:false={showListPDSorLabel}>
+                <template for:each={MyPDSListLimit} for:item="PDS" for:index="index">
+                        <div class="slds-visual-picker slds-visual-picker_small slds-m-around_small" key={PDS.Id}>
+                            <input type="checkbox" id={PDS.Id} onchange={handlePDSSelection} value={PDS.Id} name="PDSItem" checked={PDS.checked}/>
+                            <label for={PDS.Id}>
+                                <div class="slds-visual-picker__figure slds-visual-picker__text" style="height: 12em;width: 13em;">
+                                    <div class="slds-m-around_small">
+                                        <span style="color: rgb(1, 118, 211) ; font-size: 11px" onmouseout={handleMouseout} onmouseover={handleMouseover} data-id={PDS.Id}>{PDS.Name}</span>
+                                            <div style="display:none;position: absolute;opacity:0" class="ModelTooltip" data-recid={PDS.Id} data-id={PDS.Id}>
+                                                <div style="position: absolute; opacity: 1">
+                                                    <section class="slds-popover slds-popover_panel slds-nubbin_top-left" role="dialog">
+                                                        <div class="slds-popover__header">
+                                                            <header class="slds-media slds-media_center slds-m-bottom_small">
+                                                              <div class="slds-media__body">
+                                                                <h2 class="slds-text-heading_small slds-hyphenate" >{PDS.Name}</h2>
+                                                              </div>
+                                                            </header>
+                                                          </div>
+                                                          <div class="slds-popover__body">
+                                                            <span  >Matricule :{PDS.MatriculeCompteurActif__c}</span>
+                                                            <span  >Etat :{PDS.EtatPDSValue}</span>
+                                                            <span  >Etat source :{PDS.EtatSourcePDSValue}</span>
+                                                          </div>
+                                                    </section>
+                                                </div>
+                                            </div>
+                                        <div style="display:flex ; justify-content:center ;gap: 5px">
+                                            <span style="font-size: 12px" ><b>Matricule :</b></span>
+                                            <span class="slds-truncate" style="font-size: 12px" title={PDS.MatriculeCompteurActif__c}>{PDS.MatriculeCompteurActif__c}</span>
+                                        </div>
+                                        <div style="display:flex ; justify-content:center ;gap: 5px">
+                                            <span style="font-size: 12px" ><b>Etat : </b></span>
+                                            <span class= {PDS.EtatPDS} style="font-size: 12px" title={PDS.EtatPDSValue}>{PDS.EtatPDSValue}</span>
+                                        </div>
+                                        <div style="display:flex ; justify-content:center ;gap: 5px">
+                                            <span style="font-size: 12px" ><b>Etat source : </b></span>
+                                            <span class= {PDS.EtatSourcePDS} style="font-size: 12px" title={PDS.EtatSourcePDSValue}>{PDS.EtatSourcePDSValue}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="slds-icon_container slds-visual-picker__text-check">
+                                    <lightning-icon icon-name="utility:check" size="xx-small"
+                                        variant="inverse"></lightning-icon>
+                                </span>
+                            </label>
+                        </div>
+                </template>
+        </template>
+        <template if:true={showListPDSorLabel}>{labelPDSListEmpty}    </template>   
+        </lightning-card>
+        <footer class="slds-card__footer">
+            <template if:false={showButtonPDSVisible}>
+                <lightning-button label="Afficher tout" variant="brand" onclick={openModal} id ="PDSLst" class="slds-align_absolute-center" disabled={showButtonPDSVisible}>
+                </lightning-button>
+            </template>
+        </footer>
+        <div class="slds-clearfix">
+            <lightning-button label="Sauvegarder" variant="brand" onclick={openConfirmModal} class="slds-align_absolute-center" >
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,431 @@
+/*Page*/
+.page-container {
+    gap: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1440px;
+    width: 100%;
+    max-height: 904px;
+    padding-left: 90px;
+    padding-bottom: 40px;
+    padding-right: 90px;
+    padding-top: 40px;
+    margin: 0 auto;
+}
+/*Barre de recherche*/
+.search-bar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 48px;
+    max-width: 1260px;
+    width: 100%;
+}
+
+.site-label {
+    display: flex;
+    align-items: flex-end;
+    height: 31px;
+}
+.site-text {
+    font-family: 'DINPro-medium';
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: -0.01em;
+    color: #030F40;
+    margin: 0;
+}
+/*Recherche*/
+.search {
+    --slds-c-input-color-background: #F4F8FF;
+    --slds-c-input-color-border: #D5D6DE;
+    --slds-c-input-color-text: #3D466C;
+    width: 560px;
+    max-height: 48px;
+    gap: 10px;
+    border: 1px #D5D6DE;
+    opacity: 1;
+    padding-top: 20px;
+    padding-right: 12px;
+    padding-bottom: 12px;
+    padding-left: 16px;
+    border-radius: 4px;
+}
+/*Tableau*/
+.table-container {
+    display: flex;
+    justify-content: center;
+    max-width: 1260px;
+    width: 100%;
+    gap: 24px;
+}
+/*Entete du tableau*/
+.header {
+    flex-direction: row;
+    align-items: center;
+    padding: 0px 0px 0px 16px;
+    gap: 32px;
+    width: 1260px;
+    height: 18px;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+}
+
+.thClass {
+    height: 18px;
+    gap: 8px;
+}
+
+.thClassRefCl {
+    width: 150px;
+    padding-left: 16px;
+}
+.thClassEF {
+    width: 190px;
+    padding-left: 32px;
+}
+.thClassSite {
+    min-width: 340px;
+    width: auto;
+    padding-left: 32px;
+}
+.thClassMatricule {
+    width: 170px;
+    padding-left: 32px;
+}
+.thClassStatus {
+    width: 90px;
+    padding-left: 32px;
+    height: 18px;
+}
+/*Texte des entetes */
+.titleHeader {
+    font-family: 'DINPro-medium';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
+    color: #030F40;
+    height: 18px;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    user-select: none;
+}
+.refContratTitle {
+    max-width: 113px;
+}
+.efTitle {
+    max-width: 38px;
+}
+.siteTitle {
+    max-width: 340px;
+}
+matriculeTitle {
+    max-width: 170px;
+}
+statusTitle {
+    max-width: 90px;
+}
+/*Contenu tableau*/
+.tableau {
+    max-width: 1260px;
+    width: 100%;
+}
+
+table tr {
+    height: 58px;
+    max-height: 58px;
+}
+
+table td {
+    height: 58px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/*Tri*/
+.sort-arrow {
+    padding-left: 8px;
+    padding-right: 8px;
+    cursor: pointer;
+    user-select: none;
+    color: #3D466C;
+    font-size: 12px;
+    align-items: center; 
+}
+.resizable {
+    position: relative;
+    border-right: 1px solid var(--Stroke-stroke-base, #ABAFBF);
+}
+.resize-handle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 1;
+}
+/* Alterner les couleurs des lignes */
+.row-white {
+    background-color: #ffffff;
+    max-width: 1260px;
+    width: auto;
+    height: 24px;
+}
+.row-gray {
+    background-color: #F4F8FF;
+    max-width: 1260px;
+    width: auto;
+    height: 24px;
+}
+.truncate {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/*Défintion des colonnes */
+.tdClass {
+    width: auto;
+    font-family: 'DINPro';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    color: #343A40;
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+    height: 24px;
+    line-height: 24px;
+    font-size: 14px; /* facultatif pour ajuster visuellement */
+    padding-top: 0;
+    padding-bottom: 0;
+
+}
+.tdClassRef {
+    width: 150px;
+    padding-left: 16px;
+}
+.tdClassSite {
+    width: 340px;
+    padding-left: 32px;
+}
+.tdClassEF {
+    width: 190px;
+    padding-left: 32px;
+}
+.tdClassMatricule {
+    width: 170px;
+    padding-left: 32px;
+}
+.tdClassStatus {
+    width: 90px;
+    padding-left: 32px;
+}
+.status-badge {
+    border-radius: 24px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    padding-left: 12px;
+    padding-bottom: 6px;
+    padding-right: 12px;
+    padding-top: 4px;
+    user-select: none;
+    font-family: 'DINPro-bold';
+}
+.status-actif {
+    background-color: #C0F1CC;
+    color: #030F40;
+    max-height: 26px;
+    max-width: 50px;
+}
+.status-inactif {
+    background-color: #F5C4CC;
+    color: #030F40;
+    max-height: 26px;
+    max-width: 59px;
+}
+/* Select  */
+.tdClassSelect {
+    width: 128px;
+    height: 24px;
+    padding-left: 16px;
+    gap: 32px;
+}
+.select-action {
+    font-family: 'DINPro-medium';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 21px;
+    color: #030F40;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    cursor: pointer;
+    user-select: none;
+
+}
+/*Pagination*/
+.arrow-icon {
+width: 7.5px;
+height: 13.5px;
+cursor: pointer;
+position: absolute;
+padding: 0;
+}
+
+.arrow.disabled img {
+    pointer-events: none;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    width: 119px;
+    height: 32px;
+    justify-content: center; 
+    align-items: center;    
+}
+
+.page-info {
+    width: 23px;
+    height: 32px;
+    padding-bottom: 4px;
+    padding-top: 4px;
+}
+.arrow {
+    height: 24px;
+    width: 24px;
+    background-color: #030F40;
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px; 
+    cursor: pointer;
+}
+.classPrevious {
+    color: white;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    padding: 0;
+}
+.disabled {
+    cursor: not-allowed;
+    background-color: #ABAFBF;
+}
+@font-face {
+    font-family: 'DINPro';
+    src: url('/resource/dinProFont/DINPro/DINPro.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+.export-button {
+    --slds-c-button-radius-border: 4px;
+    --slds-c-button-brand-color-background: #030F40;
+    --slds-c-button-brand-color-border: #030F40;
+    --slds-c-button-font-weight: 500;
+    --slds-c-button-font-size: 14px;
+    --slds-c-button-line-height: 32px;
+    --slds-c-button-spacing-inline-start: 16px;
+    --slds-c-button-spacing-inline-end: 16px;
+    --slds-c-button-height: 40px;
+
+    /* Override SLDS var used by .slds-button: var(--dxp-s-button-font-family) */
+    --dxp-s-button-font-family: 'DINPro-medium', Arial, sans-serif;
+    padding-top: 55px;
+}
+
+.search-export-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: nowrap;
+}
+/*Responsive*/
+@media screen and (max-width: 1024px) {
+    .page-container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .search-bar-container {
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+        gap: 16px;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .table-container {
+        flex-direction: column;
+        height: auto;
+        overflow-x: auto;
+    }
+
+    .header,
+    .tableau {
+        width: 100%;
+    }
+
+    .tdClass,
+    .thClass {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .status-badge {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .site-text {
+        font-size: 20px;
+    }
+
+    .titleHeader {
+        font-size: 12px;
+    }
+
+    .tdClass {
+        font-size: 13px;
+    }
+
+    .search {
+        font-size: 14px;
+    }
+
+    .arrow {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+    }
+}

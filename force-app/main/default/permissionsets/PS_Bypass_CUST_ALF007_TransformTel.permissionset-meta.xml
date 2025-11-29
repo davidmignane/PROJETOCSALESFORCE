@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>CP018_TransformTelBypass</name>
+    </customPermissions>
+    <description>Permission set permettant l&apos;implémentation d&apos;un bypass sur le flow CUST_ALF007_TransformTel</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>PS_Bypass_CUST_ALF007_TransformTel</label>
+</PermissionSet>

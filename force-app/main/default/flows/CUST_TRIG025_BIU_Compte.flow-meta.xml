@@ -1,0 +1,940 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Change_from</name>
+        <label>Change from</label>
+        <locationX>622</locationX>
+        <locationY>611</locationY>
+        <defaultConnector>
+            <targetReference>UR002_Statut_Siret</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>ChangeFromIliade</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.TECH_Date_Flux_Acteur_Message__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_ID_Flux_Acteur_Message__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR003_Statut_Siret</targetReference>
+            </connector>
+            <label>ChangeFromIliade</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>check_if_RT_Change</name>
+        <label>check if RT Change</label>
+        <locationX>908</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Odyss_e</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>RT_Change</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordTypeId</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>PM_or_PP</targetReference>
+            </connector>
+            <label>RT Change</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>checkIfEntrepriseSansSiretTrue</name>
+        <label>checkIfEntrepriseSansSiretTrue</label>
+        <locationX>908</locationX>
+        <locationY>1487</locationY>
+        <defaultConnector>
+            <targetReference>UR011_PAYS_UE</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>non</defaultConnectorLabel>
+        <rules>
+            <name>yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Copropriete__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR012_MAJ_RECORD</targetReference>
+            </connector>
+            <label>yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Coch_Grand_Compte</name>
+        <label>Coché Grand Compte</label>
+        <locationX>908</locationX>
+        <locationY>1187</locationY>
+        <defaultConnector>
+            <targetReference>checkIfEntrepriseSansSiretTrue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>classe_client_admin_collec</name>
+            <conditionLogic>(1 OR 2)  AND (3 OR (4 AND 3))</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ClasseClient__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>ADM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ClasseClient__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>COLLEC</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.GrandCompte__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.GrandCompte__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_GC</targetReference>
+            </connector>
+            <label>classe client admin collec</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DCS_VerificationBypassFlow</name>
+        <label>DCS_VerificationBypassFlow</label>
+        <locationX>908</locationX>
+        <locationY>1787</locationY>
+        <defaultConnector>
+            <targetReference>Get_SynchroOdySwitch_ProfileBypass</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Pass in</defaultConnectorLabel>
+        <rules>
+            <name>Bypass</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Permission.CP_Compte_Bypass_Flow</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Bypass</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_EF</name>
+        <label>Has EF ?</label>
+        <locationX>182</locationX>
+        <locationY>611</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_UR020_Statut_Siret</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Résultat par défaut</defaultConnectorLabel>
+        <rules>
+            <name>EF_ok</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.NombreEntiteFacturation__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_EF</targetReference>
+            </connector>
+            <label>EF ok</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Odyss_e</name>
+        <label>Odyssée</label>
+        <locationX>1414</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Coch_Grand_Compte</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>OUI</name>
+            <conditionLogic>1 AND ((2 AND 3 ) OR ((4 OR 5)  AND 6))</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EntrepriseCollectivite</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_Date_Flux_Acteur_Message__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_Date_Flux_Acteur_Message__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_ID_Flux_Acteur_Message__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SIRET__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR020_Statut_Siret</targetReference>
+            </connector>
+            <label>OUI</label>
+        </rules>
+        <rules>
+            <name>NON_modification</name>
+            <conditionLogic>(((1 OR 8 OR  (2 AND 10 )) AND (3 OR 4 OR 5 OR 6 )) OR (9 AND 10 AND 2)) AND 7</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ClasseClient__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.VerificationSiretisation__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_Date_Flux_Acteur_Message__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_Date_Flux_Compte_Message__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_ID_Flux_Acteur_Message__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.TECH_ID_Flux_Compte_Message__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EntrepriseCollectivite</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Copropriete__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Name</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.VerificationSiretisation__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>oui</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR030_Statut_Siret</targetReference>
+            </connector>
+            <label>NON + modification</label>
+        </rules>
+        <rules>
+            <name>NON_Creation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EntrepriseCollectivite</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.CreatedDate</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UR010_Statut_Siret</targetReference>
+            </connector>
+            <label>NON + Creation</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>PM_or_PP</name>
+        <label>PM or PP</label>
+        <locationX>402</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Change_from</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>RT PM to PP</defaultConnectorLabel>
+        <rules>
+            <name>RT_PP_to_PM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EntrepriseCollectivite</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Has_EF</targetReference>
+            </connector>
+            <label>RT PP to PM</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SynchroOdySwitch_ProfileBypass_Test</name>
+        <label>SynchroOdySwitch_ProfileBypass?</label>
+        <locationX>1106</locationX>
+        <locationY>2003</locationY>
+        <defaultConnector>
+            <targetReference>Update_Account</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>StopOdySynchro</defaultConnectorLabel>
+        <rules>
+            <name>ContinueOdySynchro</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_SynchroOdySwitch_ProfileBypass.Valeur__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>$Profile.Name</elementReference>
+                </rightValue>
+            </conditions>
+            <label>ContinueOdySynchro</label>
+        </rules>
+    </decisions>
+    <description>MZ - 363027 - Ajout de la décision Odyssée et l&apos;UR020/UR010/UR030
+MZ - 363027 - Ajout des record type
+MZ - 363027 - MAJ de la vérification Siret si bénévole = true et recordprior bénévole = false
+MZ - 368243 - Remplacement du champ Bénévole par Copropriété
+NK - 379496 - 21032025 - Rendre la valeur du champ Statut SIRET sur sirétisé, lors de la validation du parcours modifier siret, sans changer ce dernier.
+ATA - 379495 - 26/03/2025 - Correction des branches pour le calcul de Statut_Siret
+04/04/2025 - DD - 379880 - Siretisation K.O sur changement de record type
+14/04/2025 -SBH - Status siret changé lors de changement arrivée de odyssée
+06/05/2025 -DD-  381567 - Status siret changé lors de la création depuis  odyssée
+SBH - DFF - Ajout shipping country par defaut FR a la création
+05/06/2025 - DD - 382357 - Champ code Pays de livraison à rendre non modifiable et valeur par défaut FR
+24/06/2025 - DD - 382702 - Un compte &quot;Siretisé&quot; repasse &quot;A sirétiser&quot; sur une mise à jour &quot;Interface RCD&quot; sans modification du SIRET
+23/07/2025 - DD - 383453 - MCO - TECH : le changement de record type sur Compte PM &gt; PP add statut siret and verification siret
+12/08/2025 : DD - 383505 - Vider TVA intraco et ID FISCAL pour entreprise sans SIRET / copro
+26/08/2025 - DYA - 384479-Ne plus concaténer civilité + nom à la bascule de RT PP =&gt; PM
+26/08/2025 - SBH - 383352 - affecter grand compte pour admin et collectivité
+24/09/2025 - ME - 385498 - Qualification d&apos;un compte PM en Entreprise sans siret - copro remplace entreprise sans siret
+08/10/2025 - SBH -388178 - Un utilisateur MTC peut modifier le compte taggé GC
+SBH - 24/11/2025 - 390466 - MCO - TECH - Effet Yoyo Correctif #1</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>champPaysUE</name>
+        <dataType>Boolean</dataType>
+        <expression>IF({!getTranscoCodePays.output1__c} = &quot;true&quot;, true, false)</expression>
+    </formulas>
+    <formulas>
+        <name>ChampSiret</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    {!$Record.Copropriete__c} = TRUE,
+    NULL,
+    {!$Record.SIRET__c}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ChampStatutSiret</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    AND(
+        {!$Record.VerificationSiretisation__c} = &quot;oui&quot;,
+        NOT(ISPICKVAL({!$Record.ClasseClient__c}, &quot;PART&quot;)),
+        {!$Record.Copropriete__c} = FALSE
+    ),
+    &quot;Siretisé&quot;,
+    IF(
+        AND(
+            OR(
+                {!$Record.VerificationSiretisation__c} = &quot;non&quot;,
+                ISBLANK({!$Record.VerificationSiretisation__c})
+            ),
+            NOT(ISPICKVAL({!$Record.ClasseClient__c}, &quot;CLIPAS&quot;)),
+            {!$Record.Copropriete__c} = FALSE
+        ),
+        &quot;En cours d&apos;immatriculation&quot;,
+        NULL
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ChampStatutSiretModification</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    AND(
+        {!$Record.VerificationSiretisation__c} = &quot;oui&quot;,
+        NOT(ISPICKVAL({!$Record.ClasseClient__c}, &quot;PART&quot;)),
+        NOT({!$Record.Copropriete__c})
+    ),
+    &quot;Siretisé&quot;,
+    IF(
+    AND(
+        ISPICKVAL({!$Record.ClasseClient__c}, &quot;SYNDIC&quot;),
+        {!$Record.Copropriete__c} = TRUE
+    ),
+    &quot;&quot;,  
+    IF(
+        AND(
+            NOT(ISPICKVAL({!$Record.ClasseClient__c}, &quot;CLIPAS&quot;)),
+            {!$Record.Copropriete__c} = FALSE,
+            {!$Record__Prior.Statut_SIRET__c} = &quot;En cours d&apos;immatriculation&quot;
+        ),
+        &quot;En cours d&apos;immatriculation&quot;,  
+   IF(
+            AND(
+                NOT(ISPICKVAL({!$Record.ClasseClient__c}, &quot;CLIPAS&quot;)),
+                {!$Record__Prior.Statut_SIRET__c} = &quot;A siretiser&quot;,
+ OR(
+                    ISBLANK({!$Record.VerificationSiretisation__c}),
+                    {!$Record.VerificationSiretisation__c} = &quot;non&quot;
+                )
+            ),
+            &quot;A siretiser&quot;,
+IF(
+    AND(
+        NOT(ISPICKVAL({!$Record.ClasseClient__c}, &quot;PART&quot;)),
+        {!$Record.VerificationSiretisation__c} = &quot;oui&quot;,
+        {!$Record__Prior.Statut_SIRET__c} = &quot;Siretisé&quot;
+    ),
+    &quot;Siretisé&quot;,
+            IF(
+                AND(
+                    ISPICKVAL({!$Record.ClasseClient__c}, &quot;CLIPAS&quot;),
+                    {!$Record__Prior.Statut_SIRET__c} &lt;&gt; &quot;Siretisé&quot;
+                ),
+                &quot;&quot;,  
+                IF(
+                    AND(
+                        NOT(ISPICKVAL({!$Record.ClasseClient__c}, &quot;PART&quot;)),
+                        {!$Record.Copropriete__c} = FALSE,
+                        ISBLANK({!$Record__Prior.Statut_SIRET__c}),
+                        {!$Record.VerificationSiretisation__c} &lt;&gt; &quot;oui&quot;
+                    ),
+                    &quot;A siretiser&quot;, &quot; &quot;
+
+                )
+            )
+        )
+)
+)
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ChampStatutSiretOdyssee</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    AND(
+        {!$Record.Copropriete__c} = FALSE,
+        NOT(ISPICKVAL({!$Record.ClasseClient__c}, &quot;CLIPAS&quot;))
+    ),
+    &quot;A siretiser&quot;,
+    &quot; &quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ChampTvaIntraCommunautaire</name>
+        <dataType>String</dataType>
+        <expression>IF(AND(ISPICKVAL({!$Record.Pays_de_l_acteur__c}, &quot;FR&quot;),{!$Record.SIRET__c} &lt;&gt; null) , &quot;FR&quot; &amp; TEXT( MOD( 12 + 3 * MOD(VALUE( LEFT({!$Record.SIRET__c, 9}) ),97),97) ) &amp; LEFT({!$Record.SIRET__c, 9}),{!$Record.TVAIntracommunautaire__c} )</expression>
+    </formulas>
+    <formulas>
+        <name>ChampVerificationSiret</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    AND(
+        {!$Record__Prior.Copropriete__c} = FALSE,
+        {!$Record.Copropriete__c} = TRUE,
+        {!$Record.VerificationSiretisation__c} = &quot;oui&quot;
+    ),
+    &quot;non&quot;,
+ {!$Record.VerificationSiretisation__c}
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ClasseClientPro</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!$Record.ClasseClient__c},&apos;PART&apos;),&apos;PRO&apos;, TEXT({!$Record.ClasseClient__c}))</expression>
+    </formulas>
+    <formulas>
+        <name>FormuleCiviliteInterlocuteurToEfRtChanged</name>
+        <dataType>String</dataType>
+        <expression>IF( ISPICKVAL( {!$Record.InterlocuteurPrincipal__r.Salutation}, &apos;Mr.&apos;), 
+&quot;M&quot;, 
+IF( ISPICKVAL( {!$Record.InterlocuteurPrincipal__r.Salutation}, &apos;Mrs.&apos;), 
+&quot;MME&quot;, 
+
+&quot;M&quot;))</expression>
+    </formulas>
+    <interviewLabel>CUST_TRIG0025_BIU_Compte {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CUST_TRIG025_BIU_Compte</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_EF</name>
+        <label>Get EF</label>
+        <locationX>50</locationX>
+        <locationY>719</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Copy_1_of_UR020_Statut_Siret</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CompteClient__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>EntiteFacturation__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_SynchroOdySwitch_ProfileBypass</name>
+        <label>Get_SynchroOdySwitch_ProfileBypass</label>
+        <locationX>1106</locationX>
+        <locationY>1895</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>SynchroOdySwitch_ProfileBypass_Test</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SynchroOdySwitch_ProfileBypass</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>SYNC_MDT001_ParametrageSynchro__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>getTranscoCodePays</name>
+        <label>getTranscoCodePays</label>
+        <locationX>908</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>check_if_RT_Change</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>PaysUE</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>input1__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Pays_de_l_acteur__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Transcodification__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Copy_1_of_UR020_Statut_Siret</name>
+        <label>Copy 1 of UR020 Statut Siret</label>
+        <locationX>182</locationX>
+        <locationY>911</locationY>
+        <connector>
+            <targetReference>Coch_Grand_Compte</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ClasseClient__c</field>
+            <value>
+                <elementReference>ClasseClientPro</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Get_EF.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Statut_SIRET__c</field>
+            <value>
+                <elementReference>ChampStatutSiretOdyssee</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_appelSiren__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TypeOrganisation__c</field>
+            <value>
+                <elementReference>FormuleCiviliteInterlocuteurToEfRtChanged</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>VerificationSiretisation__c</field>
+            <value>
+                <stringValue>non</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Account</name>
+        <label>Update Account</label>
+        <locationX>1238</locationX>
+        <locationY>2111</locationY>
+        <inputAssignments>
+            <field>SynchroOdy__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_GC</name>
+        <label>Update GC</label>
+        <locationX>776</locationX>
+        <locationY>1295</locationY>
+        <connector>
+            <targetReference>checkIfEntrepriseSansSiretTrue</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>GrandCompte__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR002_Statut_Siret</name>
+        <label>UR002 Statut Siret</label>
+        <locationX>754</locationX>
+        <locationY>719</locationY>
+        <connector>
+            <targetReference>Coch_Grand_Compte</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Statut_SIRET__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_appelSiren__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>VerificationSiretisation__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR003_Statut_Siret</name>
+        <label>UR003 Statut Siret</label>
+        <locationX>490</locationX>
+        <locationY>719</locationY>
+        <connector>
+            <targetReference>Coch_Grand_Compte</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Autre_telephone__c</field>
+            <value>
+                <elementReference>$Record.InterlocuteurPrincipal__r.OtherPhone</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Civilite__c</field>
+            <value>
+                <elementReference>FormuleCiviliteInterlocuteurToEfRtChanged</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ClasseClient__c</field>
+            <value>
+                <stringValue>PART</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Email__c</field>
+            <value>
+                <elementReference>$Record.InterlocuteurPrincipal__r.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Phone</field>
+            <value>
+                <elementReference>$Record.InterlocuteurPrincipal__r.Phone</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Statut_SIRET__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_appelSiren__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Telephone_mobile__c</field>
+            <value>
+                <elementReference>$Record.InterlocuteurPrincipal__r.MobilePhone</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TypeOrganisation__c</field>
+            <value>
+                <elementReference>FormuleCiviliteInterlocuteurToEfRtChanged</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>VerificationSiretisation__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR010_Statut_Siret</name>
+        <label>UR010 Statut Siret</label>
+        <locationX>1546</locationX>
+        <locationY>611</locationY>
+        <connector>
+            <targetReference>Coch_Grand_Compte</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ShippingCountry</field>
+            <value>
+                <stringValue>FR</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Statut_SIRET__c</field>
+            <value>
+                <elementReference>ChampStatutSiret</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR011_PAYS_UE</name>
+        <label>UR011 PAYS UE</label>
+        <locationX>1040</locationX>
+        <locationY>1595</locationY>
+        <connector>
+            <targetReference>DCS_VerificationBypassFlow</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>PaysUE__c</field>
+            <value>
+                <elementReference>champPaysUE</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TVAIntracommunautaire__c</field>
+            <value>
+                <elementReference>ChampTvaIntraCommunautaire</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR012_MAJ_RECORD</name>
+        <label>UR012 MAJ RECORD</label>
+        <locationX>776</locationX>
+        <locationY>1595</locationY>
+        <connector>
+            <targetReference>DCS_VerificationBypassFlow</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>IdFiscal__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PaysUE__c</field>
+            <value>
+                <elementReference>champPaysUE</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>TVAIntracommunautaire__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR020_Statut_Siret</name>
+        <label>UR020 Statut Siret</label>
+        <locationX>1018</locationX>
+        <locationY>611</locationY>
+        <connector>
+            <targetReference>Coch_Grand_Compte</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Statut_SIRET__c</field>
+            <value>
+                <elementReference>ChampStatutSiretOdyssee</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tech_appelSiren__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>VerificationSiretisation__c</field>
+            <value>
+                <stringValue>non</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UR030_Statut_Siret</name>
+        <label>UR030 Statut Siret</label>
+        <locationX>1282</locationX>
+        <locationY>611</locationY>
+        <connector>
+            <targetReference>Coch_Grand_Compte</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Statut_SIRET__c</field>
+            <value>
+                <elementReference>ChampStatutSiretModification</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>VerificationSiretisation__c</field>
+            <value>
+                <elementReference>ChampVerificationSiret</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>782</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>getTranscoCodePays</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>AccountRecordToUpdate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+</Flow>

@@ -1,0 +1,124 @@
+@font-face {
+    font-family: 'DinPro';
+    src: url('/resource/dinProFont/DINPro/DINPro.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-black';
+    src: url('/resource/dinProFont/DINPro/DINPro_Black.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-bold';
+    src: url('/resource/dinProFont/DINPro/DINPro_Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'DinPro-light';
+    src: url('/resource/dinProFont/DINPro/DINPro_Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'DinPro-medium';
+    src: url('/resource/dinProFont/DINPro/DINPro_Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+/*David*/
+
+.container{
+    display: flex;
+    flex-direction: column;
+}
+.bannier{
+    position: relative;
+    width: 100%;
+}
+.container-bannier{
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 40px;
+    align-items: center;
+}
+.titre{
+    font-family: "DinPro-black";
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 110.00000000000001%;
+    color: rgba(255, 255, 255, 1);
+    padding-left: 5.625rem;
+    text-transform: uppercase;
+}
+
+.separator{
+  width: 1px;
+  height: 42px;
+  background: #ABAFBF;
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+.siteName {
+  width: auto;
+  height: 22px;
+  font-family: 'DinPro-medium';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 110%;
+  color: #FFFFFF;
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+}
+/*mobile*/
+@media(max-width: 768px) {
+    .container-bannier{
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 1440px;
+        width: 100%;
+        margin: 0 auto;
+        padding-top: 40px;
+        padding-left: 16px;
+        padding-right: 16px;
+        align-items: baseline;
+    }
+    .titre{
+        font-family: "DinPro-black";font-variant: normal;
+        font-size: 30px;
+        letter-spacing: -2px;
+        line-height: 110.00000000000001%;
+        padding-left: 0px;
+    }
+    .bannier{
+        position: relative;
+        height: 184px;
+        width: 100%;
+}
+.siteName {
+    height: auto;
+    font-weight: 500;
+    font-size: 20px;
+  }
+  .separator{
+    width: 32px;
+    height: 1px;
+  }
+
+}

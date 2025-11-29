@@ -1,0 +1,56 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header fixe */
+.custom-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+ 
+    color: white;
+    padding: 15px 20px;
+    font-size: 18px;
+    z-index: 1000;
+}
+
+/* Main avec espace pour header et footer */
+main {
+    flex: 1;
+    padding: 80px 20px 60px; /* espace pour header et footer */
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+}
+
+/* Footer collé en bas */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .custom-header, footer {
+        font-size: 16px;
+        padding: 10px;
+    }
+    main {
+        padding: 70px 10px 50px;
+    }
+}

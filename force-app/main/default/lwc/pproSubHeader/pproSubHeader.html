@@ -1,0 +1,24 @@
+<!--
+  @description       : 
+  @author            : 
+  @group             : 
+  @last modified on  : 09-22-2025
+  @last modified by  : David mignane DIOP 
+  Modifications Log
+  Ver   Date         Author                    Modification
+  1.0   09-07-2025   Madicke BALDE   Initial Version
+-->
+<template>
+    <div class="page" data-id="page-id">
+         <nav class="navigation-bar" onitemselected={handleItemSelected}>
+            <ul class="navigation">
+                <template for:each={menuItems} for:item="item">
+                        <li key={item.Id} data-id={item.target} class={navstyle}>
+                            <c-ppro-sub-header-items item={item}></c-ppro-sub-header-items>
+                        </li>
+                </template>
+            </ul>
+
+         </nav>
+    </div>
+</template>

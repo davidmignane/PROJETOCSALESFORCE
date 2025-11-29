@@ -1,0 +1,73 @@
+<template>
+  <div class="frame46">
+    <!-- Barre d'en-tête alignée horizontalement -->
+    <div class="header-bar">
+      <div class="tabs">
+        <div class="tabs-text">
+          Historique des factures
+        </div>
+      </div>
+      <template if:false={noData}>
+      <div class="frame81">
+        <div class="search">
+          <lightning-input class="searchInput"
+                           type="search"
+                           placeholder="Rechercher une facture par son numéro"
+                           onchange={handleSearch}>
+          </lightning-input>
+        </div>
+      </div>
+      <div class="button">
+        <lightning-button label="Exporter mes données"
+                          icon-name="utility:download"
+                          onclick={handleDownload}
+                          class="export-button">
+        </lightning-button>
+      </div>
+    </template>
+
+    </div>
+
+    <!-- Message d'erreur si pas de données -->
+    <template if:true={noData}>
+      <c-ppro-lcp-msg-error-p-d-s class="noDataClass"></c-ppro-lcp-msg-error-p-d-s>
+    </template>
+
+    <!-- Tableau et pagination si données présentes -->
+    <template if:false={noData}>
+      <div class="tableau">
+        <lightning-datatable key-field="idFacture"
+                             data={pagedFactures}
+                             columns={columns}
+                             onrowaction={handleRowAction}
+                             hide-checkbox-column>
+        </lightning-datatable>
+      </div>
+
+      <div class="Navigation-step">
+        <div class="slds-align_absolute-center slds-m-top_small">
+          <lightning-button-icon icon-name="utility:chevronleft"
+                                 onclick={handlePrevious}
+                                 disabled={disablePrevious}>
+          </lightning-button-icon>
+          <span class="slds-m-horizontal_small">Page {currentPage} / {totalPages}</span>
+          <lightning-button-icon icon-name="utility:chevronright"
+                                 onclick={handleNext}
+                                 disabled={disableNext}>
+          </lightning-button-icon>
+        </div>
+      </div>
+    </template>
+  </div>
+
+<!--   AJR new  -->
+ <div class="tableau">
+        <lightning-datatable
+            key-field="idFacture"
+            data={pagedFactures}
+            columns={columns}
+            onrowaction={handleRowAction}
+            hide-checkbox-column>
+        </lightning-datatable>
+    </div>  
+</template>
